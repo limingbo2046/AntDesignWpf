@@ -18,7 +18,7 @@
 
     <!-- ============ NuGet 包元数据 / Package metadata ============ -->
     <PackageId>AntDesignWpf</PackageId>
-    <Version>1.0.6</Version>
+    <Version>1.0.7</Version>
     <Title>Ant Design for WPF</Title>
     <Authors>limin</Authors>
     <Company>AntDesign.Wpf</Company>
@@ -31,7 +31,7 @@ English: Ant Design implementation for WPF — 114 ready-to-run controls coverin
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>1.0.6：补 PackageProjectUrl（NuGet 页面「Project website」指向 GitHub 仓库）；修正包说明中图标数量（996：447 Outlined + 249 Filled + 300 TwoTone）与公共类型数量（165 个类 / 1298 个属性）。1.0.5：截图下补直链。1.0.4：截图改用 cdn.jsdelivr.net，页面正常显示。1.0.2：补 RepositoryUrl。1.0.1：修正安装命令。1.0.0：114 个控件全量可用，图表 25 大类。
+    <PackageReleaseNotes>1.0.7：包说明加 NuGet 版本 / 下载量 / 源码 / 许可徽章。1.0.6：补 PackageProjectUrl（NuGet 页面「Project website」指向 GitHub 仓库）；修正包说明中图标数量（996：447 Outlined + 249 Filled + 300 TwoTone）与公共类型数量（165 个类 / 1298 个属性）。1.0.5：截图下补直链。1.0.4：截图改用 cdn.jsdelivr.net，页面正常显示。1.0.2：补 RepositoryUrl。1.0.1：修正安装命令。1.0.0：114 个控件全量可用，图表 25 大类。
 English: 1.0.6 — adds PackageProjectUrl (Project website → GitHub) and corrects icon count (996) and type/property counts (165 classes / 1298 properties) in the readme.</PackageReleaseNotes>
     <IsPackable>true</IsPackable>
     <IncludeSymbols>true</IncludeSymbols>
@@ -59,6 +59,7 @@ English: 1.0.6 — adds PackageProjectUrl (Project website → GitHub) and corre
   </ItemGroup>
 
 </Project>
+
 
 
 

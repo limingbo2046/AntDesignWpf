@@ -168,9 +168,12 @@ POST /git/refs         refs/tags/vX.Y.Z
 | 包版本 | 变更 | 备注 |
 | --- | --- | --- |
 | 1.0.0 | 首版 | 包说明里安装命令写错成 `AntDesign.Wpf` |
-| 1.0.1 | 修正安装命令 | 仓库提交 `fe6771b` + tag `v1.0.1` |
+| 1.0.1 | 修正安装命令 | tag `v1.0.1` |
 | 1.0.2 | 加 `RepositoryUrl`、包内 5 张截图 | 截图用相对路径，页面不显示 |
-| 1.0.4 | 截图改成白名单域 `cdn.jsdelivr.net` | tag `v1.0.4`，NuGet 页面 6 张图全部正常渲染 |
+| 1.0.4 | 截图改用白名单域 `cdn.jsdelivr.net` | 页面 6 张图正常渲染 |
+| 1.0.5 | 截图下补 5 条直链 | tag `v1.0.5` |
+| 1.0.6 | 加 `PackageProjectUrl`；修正图标数（996）与类型数（165 类 / 1298 属性） | 双向关联建立 |
+| 1.0.7 | 包说明加 NuGet 版本 / 下载量 / 源码 / 许可徽章 | tag `v1.0.7`，GitHub Release 附 nupkg |
 
 ## 10. 坑：NuGet 页面图片只认白名单域
 
@@ -187,4 +190,20 @@ https://cdn.jsdelivr.net/gh/<user>/<repo>@main/docs/images/<file>.png
 另外两个相关事实：
 
 - 本机 `raw.githubusercontent.com` 与 `cdn.jsdelivr.net` 的 TLS 握手会被拦（`gcore.jsdelivr.net` 可通），但**页面渲染由 NuGet 服务端决定**、图片由读者浏览器加载，因此不影响 nuget.org 上的显示。
-- 用 `dotnet nuget delete` 下架旧版本需要 API key 具备 *Unlist* 权限；本项目 key 只有 Push，返回 403。要下架 1.0.0–1.0.3 只能在 nuget.org 网页端手动 Unlist。
+- 用 `dotnet nuget delete` 下架旧版本需要 API key 具备 *Unlist* 权限；本项目 key 只有 Push，返回 403。要下架旧版本只能在 nuget.org 网页端手动 Unlist。
+
+## 11. GitHub 与 NuGet 的双向关联
+
+nuget.org 页面的右侧信息栏由 nuspec 元数据驱动，仓库页面的链接由 README 徽章与 Releases 提供：
+
+| 方向 | 载体 | 值 |
+| --- | --- | --- |
+| NuGet → GitHub（源码） | `RepositoryUrl` + `RepositoryType` | `https://github.com/limingbo2046/AntDesignWpf`，页面显示「Source repository」 |
+| NuGet → GitHub（项目主页） | `PackageProjectUrl` | 同上，页面显示「Project website」 |
+| NuGet 页面 → 代码示例 | 包说明 `README.md` 的 Samples 段 | GitHub 链接 + 5 张截图 + 图片直链 |
+| GitHub → NuGet（版本/下载量） | `img.shields.io/nuget/v` / `nuget/dt` 徽章 | 仓库 README 与包说明均带 |
+| GitHub → NuGet（可下载包） | Release `v1.0.x` 附件 | `AntDesignWpf.1.0.x.nupkg` 直接挂在 Release 上 |
+
+GitHub Release 通过 Git Data API + `uploads.github.com` 创建（本机 `github.com:443` 不通，但 `api.github.com`、`uploads.github.com` 通，附件上传可用）：`temp/create_release.ps1`。
+
+> 仓库描述 / 主页 / Topics 属于仓库设置，需要 Token 具备 **Administration** 权限；当前 Token 只有 Contents，`PATCH /repos/{owner}/{repo}` 返回 403，这三项在网页端设置。

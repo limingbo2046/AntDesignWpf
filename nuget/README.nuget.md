@@ -2,6 +2,8 @@
 
 ![AntDesign.Wpf](https://cdn.jsdelivr.net/gh/limingbo2046/AntDesignWpf@main/src/AntDesign.Wpf/Assets/icon.png)
 
+[![NuGet](https://img.shields.io/nuget/v/AntDesignWpf.svg?label=NuGet)](https://www.nuget.org/packages/AntDesignWpf) [![Downloads](https://img.shields.io/nuget/dt/AntDesignWpf.svg)](https://www.nuget.org/packages/AntDesignWpf) [![GitHub](https://img.shields.io/badge/source-limingbo2046%2FAntDesignWpf-24292f)](https://github.com/limingbo2046/AntDesignWpf) [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/limingbo2046/AntDesignWpf/blob/main/LICENSE)
+
 面向 **WPF + .NET 9** 的 Ant Design 风格组件库，零第三方依赖，控件全部自绘（`FrameworkElement` + `OnRender`）。
 English: An Ant Design styled control library for WPF on .NET 9. Zero third-party dependencies; every control is custom drawn.
 
