@@ -1,0 +1,227 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:adw="clr-namespace:AntDesign.Wpf">
+
+    <!-- ================= Tooltip ================= -->
+    <Style TargetType="adw:AntTooltip">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="adw:AntTooltip">
+                    <Grid Background="Transparent">
+                        <ContentPresenter />
+                        <Popup x:Name="PART_Popup"
+                               IsOpen="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                               Placement="Top" VerticalOffset="-6" StaysOpen="True"
+                               AllowsTransparency="True" PopupAnimation="Fade" IsHitTestVisible="False">
+                            <Grid Margin="0,0,0,6">
+                                <Border x:Name="PART_Bubble" Background="#D9000000" CornerRadius="6" Padding="8,6" MaxWidth="280">
+                                    <ContentPresenter Content="{TemplateBinding Title}"
+                                                      TextElement.Foreground="White"
+                                                      TextElement.FontSize="12" />
+                                </Border>
+                                <Path x:Name="TipArrow" Data="M 0,0 L 5,5 L 10,0 Z" Width="10" Height="5"
+                                      Stretch="Fill" Fill="#D9000000" IsHitTestVisible="False"
+                                      HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-4" />
+                            </Grid>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ShowArrow" Value="False">
+                            <Setter TargetName="TipArrow" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= Image ================= -->
+    <Style TargetType="adw:AntImage">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="adw:AntImage">
+                    <Grid ClipToBounds="True">
+                        <Border Background="{DynamicResource AntFillSecondaryBrush}"
+                                CornerRadius="{TemplateBinding CornerRadius}" />
+                        <Border CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True">
+                            <Image Source="{TemplateBinding Source}" Stretch="{TemplateBinding Stretch}" />
+                        </Border>
+                        <Border x:Name="Mask" Background="#66000000" CornerRadius="{TemplateBinding CornerRadius}"
+                                Visibility="Collapsed">
+                            <Path Data="M2,10 C5,4 13,4 16,10 C13,16 5,16 2,10 Z M9,7.4 A2.6,2.6 0 1 0 9,12.6 A2.6,2.6 0 1 0 9,7.4 Z"
+                                  Stroke="White" StrokeThickness="1.2" Width="20" Height="20"
+                                  Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True" />
+                                <Condition Property="adw:AntImage.Preview" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Mask" Property="Visibility" Value="Visible" />
+                        </MultiTrigger>
+                        <Trigger Property="adw:AntImage.Preview" Value="False">
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= GifImage（动图） ================= -->
+    <Style TargetType="adw:AntGifImage">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="adw:AntGifImage">
+                    <Border Background="{DynamicResource AntFillSecondaryBrush}"
+                            CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True">
+                        <Image Source="{TemplateBinding CurrentFrame}"
+                               Stretch="{TemplateBinding Stretch}"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= Listy（虚拟列表） ================= -->
+    <Style x:Key="AntListyItemStyle" TargetType="ListBoxItem">
+        <Setter Property="Height" Value="{Binding ItemHeight, RelativeSource={RelativeSource AncestorType=adw:AntListy}}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Row" Background="Transparent" BorderThickness="0,0,0,1"
+                            BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <ContentPresenter Margin="16,0" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource AntFillSecondaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource AntPrimaryBgBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="adw:AntListy">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource AntListyItemStyle}" />
+        <Setter Property="Background" Value="{DynamicResource AntBgContainerBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource AntTextBrush}" />
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="adw:AntListy">
+                    <Border Background="{TemplateBinding Background}" ClipToBounds="True">
+                        <ScrollViewer Focusable="False" CanContentScroll="True" Padding="0,0,2,0"
+                                      HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <ItemsPresenter />
+                        </ScrollViewer>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel VirtualizingPanel.IsVirtualizing="True"
+                                            VirtualizingPanel.VirtualizationMode="Recycling"
+                                            VirtualizingPanel.ScrollUnit="Pixel" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= Calendar ================= -->
+    <Style x:Key="AntCalendarCellStyle" TargetType="Border">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <Style TargetType="adw:AntCalendar">
+        <Setter Property="Background" Value="{DynamicResource AntBgContainerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AntTextBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="adw:AntCalendar">
+                    <Border x:Name="PART_Card" Background="{TemplateBinding Background}" BorderThickness="1"
+                            BorderBrush="{DynamicResource AntBorderSecondaryBrush}"
+                            CornerRadius="{DynamicResource AntCornerRadiusLG}" Padding="16,12,16,16">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock x:Name="PART_Title" Visibility="Collapsed" FontSize="14" FontWeight="SemiBold"
+                                           VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" />
+                                <StackPanel x:Name="PART_Header" Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button x:Name="PART_Prev" Content="‹" Width="24" Height="24" Padding="0"
+                                            FontSize="14" adw:Ant.ButtonSize="Small" Margin="0,0,4,0" Visibility="Collapsed" />
+                                    <Button x:Name="PART_Next" Content="›" Width="24" Height="24" Padding="0"
+                                            FontSize="14" adw:Ant.ButtonSize="Small" Margin="0,0,8,0" Visibility="Collapsed" />
+                                    <ComboBox x:Name="PART_Year" Width="96" Height="30" FontSize="13" VerticalContentAlignment="Center" />
+                                    <ComboBox x:Name="PART_Month" Width="80" Height="30" FontSize="13" Margin="8,0,0,0" VerticalContentAlignment="Center" />
+                                    <adw:AntButtonGroup x:Name="PART_Mode" Margin="8,0,0,0" VerticalAlignment="Center"
+                                                        Compact="False" Spacing="2">
+                                        <Button x:Name="PART_ModeMonth" Content="月" Height="30" MinWidth="52"
+                                                Padding="12,0" FontSize="13" adw:Ant.Variant="Text" Panel.ZIndex="1" />
+                                        <Button x:Name="PART_ModeYear" Content="年" Height="30" MinWidth="52"
+                                                Padding="12,0" FontSize="13" adw:Ant.Variant="Text" />
+                                    </adw:AntButtonGroup>
+                                </StackPanel>
+                            </Grid>
+
+                            <UniformGrid x:Name="PART_WeekHeader" Columns="7" Margin="0,12,0,0">
+                                <TextBlock Text="一" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                                <TextBlock Text="二" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                                <TextBlock Text="三" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                                <TextBlock Text="四" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                                <TextBlock Text="五" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                                <TextBlock Text="六" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                                <TextBlock Text="日" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                            </UniformGrid>
+
+                            <Grid Margin="0,4,0,0">
+                                <UniformGrid x:Name="PART_Days" Columns="7" Rows="6" />
+                                <Grid x:Name="PART_Spans" IsHitTestVisible="False" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Fullscreen, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                            <Setter TargetName="PART_Card" Property="Padding" Value="12,8,12,10" />
+                            <Setter TargetName="PART_Year" Property="Width" Value="90" />
+                            <Setter TargetName="PART_Year" Property="Height" Value="24" />
+                            <Setter TargetName="PART_Year" Property="FontSize" Value="11" />
+                            <Setter TargetName="PART_Month" Property="Width" Value="70" />
+                            <Setter TargetName="PART_Month" Property="Height" Value="24" />
+                            <Setter TargetName="PART_Month" Property="FontSize" Value="11" />
+                            <Setter TargetName="PART_Month" Property="Margin" Value="4,0,0,0" />
+                            <Setter TargetName="PART_Mode" Property="Width" Value="74" />
+                            <Setter TargetName="PART_Mode" Property="Height" Value="24" />
+                            <Setter TargetName="PART_Mode" Property="Margin" Value="4,0,0,0" />
+                            <Setter TargetName="PART_ModeMonth" Property="Height" Value="24" />
+                            <Setter TargetName="PART_ModeMonth" Property="MinWidth" Value="34" />
+                            <Setter TargetName="PART_ModeMonth" Property="FontSize" Value="11" />
+                            <Setter TargetName="PART_ModeYear" Property="Height" Value="24" />
+                            <Setter TargetName="PART_ModeYear" Property="MinWidth" Value="34" />
+                            <Setter TargetName="PART_ModeYear" Property="FontSize" Value="11" />
+                            <Setter TargetName="PART_WeekHeader" Property="Margin" Value="0,8,0,0" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ShowLunar, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                            <Setter TargetName="PART_Year" Property="Width" Value="238" />
+                            <Setter TargetName="PART_Month" Property="Width" Value="136" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
+

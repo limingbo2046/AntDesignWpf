@@ -1,0 +1,208 @@
+<UserControl x:Class="AntDesign.Wpf.Gallery.Pages.NavigationPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ant="clr-namespace:AntDesign.Wpf;assembly=AntDesign.Wpf">
+    <StackPanel>
+
+        <!-- Anchor -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Anchor 锚点" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="点击左侧锚点跳到对应区块，滚动时自动高亮当前区块；每个锚点对应右侧一屏。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="16" Margin="0,12,0,0">
+                <Grid Height="320">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="170" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <ant:AntAnchor x:Name="AnchorDemo" Grid.Column="0" OffsetTop="8"
+                                   VerticalAlignment="Top" />
+
+                    <ScrollViewer x:Name="AnchorScroll" Grid.Column="1" Height="318"
+                                  VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Border x:Name="AnchorSection1" Height="286"
+                                    CornerRadius="6" Margin="0,0,0,8" Background="{DynamicResource AntFillSecondaryBrush}" Padding="16">
+                                <StackPanel>
+                                    <TextBlock Text="基础信息" Foreground="{DynamicResource AntTextBrush}" FontWeight="SemiBold" />
+                                    <TextBlock Text="第一个区块，占满右侧面板高度。" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource AntTextSecondaryBrush}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border x:Name="AnchorSection2" Height="286"
+                                    CornerRadius="6" Margin="0,0,0,8" Background="{DynamicResource AntFillSecondaryBrush}" Padding="16">
+                                <StackPanel>
+                                    <TextBlock Text="成员权限" Foreground="{DynamicResource AntTextBrush}" FontWeight="SemiBold" />
+                                    <TextBlock Text="第二个区块，左侧锚点随滚动位置切换高亮。" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource AntTextSecondaryBrush}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border x:Name="AnchorSection3" Height="286"
+                                    CornerRadius="6" Margin="0,0,0,8" Background="{DynamicResource AntFillSecondaryBrush}" Padding="16">
+                                <StackPanel>
+                                    <TextBlock Text="危险操作" Foreground="{DynamicResource AntTextBrush}" FontWeight="SemiBold" />
+                                    <TextBlock Text="第三个区块，点击锚点即可整屏定位。" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource AntTextSecondaryBrush}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="Direction=&quot;Horizontal&quot;：锚点横排置于内容上方，选中项显示底部色条。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,20,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="16" Margin="0,12,0,0">
+                <StackPanel>
+                    <ant:AntAnchor x:Name="HorizontalAnchor" Direction="Horizontal" OffsetTop="8"
+                                   HorizontalAlignment="Left" Margin="0,0,0,12" />
+                    <ScrollViewer x:Name="HorizontalScroll" Height="220" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Border x:Name="HorizontalSection1" Height="220" CornerRadius="6" Margin="0,0,0,8"
+                                    Background="{DynamicResource AntFillSecondaryBrush}" Padding="16">
+                                <StackPanel>
+                                    <TextBlock Text="概览" Foreground="{DynamicResource AntTextBrush}" FontWeight="SemiBold" />
+                                    <TextBlock Text="横向锚点的第一个区块，点击上方标题即可定位。" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource AntTextSecondaryBrush}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border x:Name="HorizontalSection2" Height="220" CornerRadius="6" Margin="0,0,0,8"
+                                    Background="{DynamicResource AntFillSecondaryBrush}" Padding="16">
+                                <StackPanel>
+                                    <TextBlock Text="成员" Foreground="{DynamicResource AntTextBrush}" FontWeight="SemiBold" />
+                                    <TextBlock Text="滚动到第二个区块时，上方对应标题自动变为品牌色。" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource AntTextSecondaryBrush}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border x:Name="HorizontalSection3" Height="220" CornerRadius="6"
+                                    Background="{DynamicResource AntFillSecondaryBrush}" Padding="16">
+                                <StackPanel>
+                                    <TextBlock Text="日志" Foreground="{DynamicResource AntTextBrush}" FontWeight="SemiBold" />
+                                    <TextBlock Text="横向与纵向共用同一套跳转与高亮逻辑，只是指示条方向不同。" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource AntTextSecondaryBrush}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Dropdown -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Dropdown 下拉菜单" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="点击触发器展开菜单浮层，选择后自动关闭" Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <ant:AntDropdown x:Name="DropdownDemo" Content="更多操作" VerticalAlignment="Center" />
+                    <TextBlock Text="浮层复用 Menu 的项模板，支持图标与选中态"
+                               Foreground="{DynamicResource AntTextTertiaryBrush}" FontSize="12"
+                               Margin="16,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Menu -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Menu 导航菜单" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="纵向菜单，选中态显示左侧色条与浅色底" Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <ant:AntMenu Width="240" HorizontalAlignment="Left" SelectedIndex="0">
+                    <ant:AntMenuItem Text="仪表盘" Icon="HomeOutlined" />
+                    <ant:AntMenuItem Text="组件库" Icon="FileOutlined" />
+                    <ant:AntMenuItem Text="设计令牌" Icon="SettingOutlined" />
+                    <ant:AntMenuItem Text="发布记录" Icon="StarOutlined" />
+                </ant:AntMenu>
+            </Border>
+        </StackPanel>
+
+        <!-- Pagination -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Pagination 分页" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="总数为 120，每页 10 条，自动生成页码" Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <ant:AntPagination Total="120" PageSize="10" PageIndex="3" HorizontalAlignment="Left" />
+                    <TextBlock Text="支持上下页与直接点击页码" Style="{DynamicResource AntTextTertiary}" Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Steps -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Steps 步骤条" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="状态色 + 圆形节点，完成态显示勾选" Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <ant:AntSteps Current="1" Margin="0,4,0,0">
+                    <ant:AntStepItem Title="创建项目" Description="填写名称与描述" Status="Finish" />
+                    <ant:AntStepItem Title="配置环境" Description="选择主题与依赖" Status="Process" />
+                    <ant:AntStepItem Title="构建组件" Description="编写控件模板" Status="Wait" />
+                    <ant:AntStepItem Title="发布" Description="打包并归档" Status="Wait" />
+                </ant:AntSteps>
+            </Border>
+        </StackPanel>
+
+        <!-- Tabs -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Tabs 标签页" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="line 型标签，选中态使用品牌色下划线" Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <TabControl>
+                    <TabItem Header="设计令牌">
+                        <StackPanel>
+                            <TextBlock Text="颜色、字号、圆角、阴影与动效全部集中在 Theme/Tokens 下。" />
+                            <TextBlock Text="换肤只替换令牌字典，控件模板使用 DynamicResource 自动响应。"
+                                       Style="{DynamicResource AntTextSecondary}" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </TabItem>
+                    <TabItem Header="控件样式">
+                        <TextBlock Text="Button / TextBox / ComboBox 等原生控件通过重写 ControlTemplate 获得 Ant 观感。" TextWrapping="Wrap" />
+                    </TabItem>
+                    <TabItem Header="自定义控件">
+                        <TextBlock Text="Card / Tag / Steps / Segmented / Result 等派生自 Control 或 ItemsControl。" TextWrapping="Wrap" />
+                    </TabItem>
+                </TabControl>
+            </Border>
+        </StackPanel>
+
+        <!-- Breadcrumb -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Breadcrumb 面包屑" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="层级路径，首项自动隐藏分隔符" Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <ant:AntBreadcrumb>
+                    <TextBlock Text="首页" />
+                    <TextBlock Text="组件库" />
+                    <TextBlock Text="导航" />
+                    <TextBlock Text="Breadcrumb" Foreground="{DynamicResource AntTextBrush}" />
+                </ant:AntBreadcrumb>
+            </Border>
+        </StackPanel>
+
+        <!-- Segmented -->
+        <StackPanel>
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Segmented 分段控制器" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="等宽分段，选中项为品牌色滑块" Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <ant:AntSegmented SelectedIndex="1" HorizontalAlignment="Left">
+                        <TextBlock Text="列表" />
+                        <TextBlock Text="卡片" />
+                        <TextBlock Text="看板" />
+                    </ant:AntSegmented>
+                    <TextBlock Text="当前选中：卡片" Style="{DynamicResource AntTextTertiary}" Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,421 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ant="clr-namespace:AntDesign.Wpf"
+    xmlns:conv="clr-namespace:AntDesign.Wpf">
+
+    <conv:BoolToVisibilityConverter x:Key="AntNavBoolToVisibility" />
+
+    <!-- ================= Breadcrumb ================= -->
+    <Style TargetType="ant:AntBreadcrumb">
+        <Setter Property="Foreground" Value="{DynamicResource AntTextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource AntFontSize}" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntBreadcrumb">
+                    <ItemsPresenter />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ant:AntBreadcrumbItem">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntBreadcrumbItem">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Separator, RelativeSource={RelativeSource AncestorType=ant:AntBreadcrumb}, FallbackValue=/}"
+                                   Margin="8,0" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}"
+                                   Visibility="{Binding ShowSeparator, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource AntNavBoolToVisibility}}" />
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          VerticalAlignment="Center" />
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= Steps ================= -->
+    <Style TargetType="ant:AntSteps">
+        <Setter Property="ItemTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Grid Margin="0,0,36,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="Circle" Width="24" Height="24" CornerRadius="12"
+                                Background="{DynamicResource AntFillSecondaryBrush}"
+                                BorderBrush="{DynamicResource AntBorderBrush}" BorderThickness="1">
+                            <Grid>
+                                <TextBlock x:Name="IndexText" Text="" FontSize="12"
+                                           Foreground="{DynamicResource AntTextSecondaryBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Ellipse x:Name="ProcessDot" Width="8" Height="8" Fill="#FFFFFF"
+                                         HorizontalAlignment="Center" VerticalAlignment="Center"
+                                         Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="8,2,0,0">
+                            <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="Medium" />
+                            <TextBlock Text="{Binding Description}" FontSize="12" Margin="0,2,0,0"
+                                       TextWrapping="Wrap" Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                        </StackPanel>
+                    </Grid>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Status}" Value="Process">
+                            <Setter TargetName="Circle" Property="Background" Value="{DynamicResource AntPrimaryBrush}" />
+                            <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource AntPrimaryBrush}" />
+                            <Setter TargetName="IndexText" Property="Text" Value="" />
+                            <Setter TargetName="ProcessDot" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Status}" Value="Finish">
+                            <Setter TargetName="Circle" Property="Background" Value="Transparent" />
+                            <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource AntPrimaryBrush}" />
+                            <Setter TargetName="IndexText" Property="Text" Value="✓" />
+                            <Setter TargetName="IndexText" Property="Foreground" Value="{DynamicResource AntPrimaryBrush}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Status}" Value="Error">
+                            <Setter TargetName="Circle" Property="Background" Value="{DynamicResource AntErrorBrush}" />
+                            <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource AntErrorBrush}" />
+                            <Setter TargetName="IndexText" Property="Foreground" Value="#FFFFFF" />
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntSteps">
+                    <ItemsPresenter />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= Segmented ================= -->
+    <Style x:Key="AntSegmentedItem" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Root" Background="Transparent" Padding="{TemplateBinding Padding}"
+                            CornerRadius="5" Cursor="Hand">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True" />
+                                <Condition Property="IsSelected" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource AntBgContainerBrush}" />
+                        </MultiTrigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Foreground" Value="#FFFFFF" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding Shape, RelativeSource={RelativeSource AncestorType=ant:AntSegmented}}" Value="Round">
+                            <Setter TargetName="Root" Property="CornerRadius" Value="999" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ant:AntSegmented">
+        <Setter Property="Foreground" Value="{DynamicResource AntTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource AntFillSecondaryBrush}" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="ThumbBrush" Value="{DynamicResource AntPrimaryBrush}" />
+        <Setter Property="ThumbCornerRadius" Value="5" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource AntSegmentedItem}" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntSegmented">
+                    <Border x:Name="Chrome" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                            BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}"
+                            CornerRadius="{DynamicResource AntCornerRadius}">
+                        <Grid>
+                            <Border x:Name="PART_Thumb" Background="{TemplateBinding ThumbBrush}"
+                                    CornerRadius="{TemplateBinding ThumbCornerRadius}" Margin="{TemplateBinding ThumbMargin}"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    IsHitTestVisible="False" Visibility="Collapsed" />
+                            <ItemsPresenter />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Shape" Value="Round">
+                            <Setter TargetName="Chrome" Property="CornerRadius" Value="999" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Shape" Value="Round">
+                <Setter Property="ThumbCornerRadius" Value="999" />
+            </Trigger>
+            <Trigger Property="Block" Value="True">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            </Trigger>
+            <Trigger Property="IsVertical" Value="True">
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical" />
+                        </ItemsPanelTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="SegmentSize" Value="Small">
+                <Setter Property="FontSize" Value="12" />
+            </Trigger>
+            <Trigger Property="SegmentSize" Value="Large">
+                <Setter Property="FontSize" Value="16" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ================= Menu ================= -->
+    <Style x:Key="AntMenuItemStyle" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="12,9" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Root" Background="Transparent" Padding="{TemplateBinding Padding}"
+                            BorderBrush="Transparent" BorderThickness="0" CornerRadius="4" Margin="0,0,0,2">
+                        <Grid>
+                            <ContentPresenter />
+                            <Border x:Name="Bar" Width="3" Background="{DynamicResource AntPrimaryBrush}"
+                                    HorizontalAlignment="Left" Margin="-12,0,0,0" Visibility="Collapsed"
+                                    CornerRadius="2" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource AntBgSpotlightBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource AntPrimaryBgBrush}" />
+                            <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
+                            <Setter Property="Foreground" Value="{DynamicResource AntPrimaryBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ant:AntMenu">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource AntTextBrush}" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource AntMenuItemStyle}" />
+        <Setter Property="ItemTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <ant:AntIcon Icon="{Binding Icon}" FontSize="16" Margin="0,0,10,0"
+                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                        <TextBlock Text="{Binding Text}" FontSize="14" VerticalAlignment="Center" />
+                    </StackPanel>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntMenu">
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+                            <ItemsPresenter />
+                        </ScrollViewer>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= Pagination ================= -->
+    <Style x:Key="AntPagerButton" TargetType="Button">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0,0,8,0" />
+        <Setter Property="Background" Value="{DynamicResource AntBgContainerBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AntBorderBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AntTextBrush}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                            CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AntPrimaryBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource AntPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource AntTextDisabledBrush}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AntBorderSecondaryBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ant:AntPagination">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntPagination">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="PART_Prev" Style="{StaticResource AntPagerButton}" Content="‹" />
+                        <StackPanel x:Name="PART_PagesPanel" Orientation="Horizontal" VerticalAlignment="Center" />
+                        <Button x:Name="PART_Next" Style="{StaticResource AntPagerButton}" Content="›" />
+                        <TextBlock x:Name="PART_Total" Text="{Binding Total, RelativeSource={RelativeSource TemplatedParent}, StringFormat=共 {0} 条}"
+                                   Margin="8,0,0,0" FontSize="13" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= Tabs ================= -->
+    <Style TargetType="TabItem">
+        <Setter Property="Foreground" Value="{DynamicResource AntTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource AntFontSize}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="Root" Background="Transparent" Padding="12,8" Margin="0,0,16,0">
+                        <Grid>
+                            <ContentPresenter ContentSource="Header" VerticalAlignment="Center" />
+                            <Border x:Name="Line" Height="2" Background="{DynamicResource AntPrimaryBrush}"
+                                    VerticalAlignment="Bottom" Margin="-12,0,-12,-8" Visibility="Collapsed"
+                                    CornerRadius="1" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource AntPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource AntPrimaryBrush}" />
+                            <Setter TargetName="Line" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="TabControl">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border BorderBrush="{DynamicResource AntBorderSecondaryBrush}"
+                                BorderThickness="0,0,0,1">
+                            <TabPanel IsItemsHost="True" Margin="0,0,0,-1" />
+                        </Border>
+                        <ContentPresenter Grid.Row="1" Margin="0,16,0,0"
+                                          Content="{TemplateBinding SelectedContent}"
+                                          ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <!-- ================= Dropdown ================= -->
+    <Style TargetType="ant:AntDropdown">
+        <Setter Property="Foreground" Value="{DynamicResource AntTextBrush}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntDropdown">
+                    <Grid>
+                        <Border x:Name="PART_Trigger" Background="Transparent" CornerRadius="4" Padding="4,2">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <ContentPresenter Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  VerticalAlignment="Center" />
+                                <ant:AntIcon Icon="DownOutlined" FontSize="10" Margin="6,0,0,0"
+                                             VerticalAlignment="Center"
+                                             Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Popup x:Name="PART_Popup"
+                               IsOpen="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                               Placement="{TemplateBinding Placement}"
+                               PlacementTarget="{Binding ElementName=PART_Trigger}"
+                               StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                            <Grid Margin="8" MinWidth="160">
+                                <Border Background="{DynamicResource AntBgElevatedBrush}" CornerRadius="8"
+                                        Effect="{DynamicResource AntShadowPopup}" />
+                                <Border Background="{DynamicResource AntBgElevatedBrush}" CornerRadius="8"
+                                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" BorderThickness="1"
+                                        Padding="4">
+                                    <ant:AntMenu x:Name="PART_Menu" ItemsSource="{TemplateBinding ItemsSource}"
+                                                 MinWidth="152" />
+                                </Border>
+                            </Grid>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="PART_Trigger" Property="Background" Value="{DynamicResource AntFillTertiaryBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

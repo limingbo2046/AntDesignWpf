@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <FontFamily x:Key="AntFontFamily">Segoe UI, Microsoft YaHei UI, Microsoft YaHei, Arial</FontFamily>
+
+    <sys:Double x:Key="AntFontSizeSm">12</sys:Double>
+    <sys:Double x:Key="AntFontSize">14</sys:Double>
+    <sys:Double x:Key="AntFontSizeLg">16</sys:Double>
+    <sys:Double x:Key="AntFontSizeXl">20</sys:Double>
+    <sys:Double x:Key="AntFontSizeXxl">24</sys:Double>
+    <sys:Double x:Key="AntFontSizeTitle1">38</sys:Double>
+    <sys:Double x:Key="AntFontSizeTitle2">30</sys:Double>
+    <sys:Double x:Key="AntFontSizeTitle3">24</sys:Double>
+    <sys:Double x:Key="AntFontSizeTitle4">20</sys:Double>
+    <sys:Double x:Key="AntFontSizeTitle5">16</sys:Double>
+
+    <sys:Double x:Key="AntLineHeight">22</sys:Double>
+    <sys:Double x:Key="AntLineHeightSm">20</sys:Double>
+    <sys:Double x:Key="AntLineHeightLg">24</sys:Double>
+    <sys:Double x:Key="AntLineHeightTitle">1.4</sys:Double>
+
+    <!-- ============ Typography 文本样式 ============ -->
+    <Style x:Key="AntTitle1" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{DynamicResource AntFontSizeTitle1}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource AntTextHeadingBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="AntTitle2" TargetType="TextBlock" BasedOn="{StaticResource AntTitle1}">
+        <Setter Property="FontSize" Value="{DynamicResource AntFontSizeTitle2}" />
+    </Style>
+    <Style x:Key="AntTitle3" TargetType="TextBlock" BasedOn="{StaticResource AntTitle1}">
+        <Setter Property="FontSize" Value="{DynamicResource AntFontSizeTitle3}" />
+    </Style>
+    <Style x:Key="AntTitle4" TargetType="TextBlock" BasedOn="{StaticResource AntTitle1}">
+        <Setter Property="FontSize" Value="{DynamicResource AntFontSizeTitle4}" />
+    </Style>
+    <Style x:Key="AntTitle5" TargetType="TextBlock" BasedOn="{StaticResource AntTitle1}">
+        <Setter Property="FontSize" Value="{DynamicResource AntFontSizeTitle5}" />
+    </Style>
+
+    <Style x:Key="AntText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{DynamicResource AntFontSize}" />
+        <Setter Property="Foreground" Value="{DynamicResource AntTextBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="AntTextSecondary" TargetType="TextBlock" BasedOn="{StaticResource AntText}">
+        <Setter Property="Foreground" Value="{DynamicResource AntTextSecondaryBrush}" />
+    </Style>
+    <Style x:Key="AntTextTertiary" TargetType="TextBlock" BasedOn="{StaticResource AntText}">
+        <Setter Property="FontSize" Value="{DynamicResource AntFontSizeSm}" />
+        <Setter Property="Foreground" Value="{DynamicResource AntTextTertiaryBrush}" />
+    </Style>
+    <Style x:Key="AntTextStrong" TargetType="TextBlock" BasedOn="{StaticResource AntText}">
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style x:Key="AntTextDisabled" TargetType="TextBlock" BasedOn="{StaticResource AntText}">
+        <Setter Property="Foreground" Value="{DynamicResource AntTextDisabledBrush}" />
+    </Style>
+
+    <!-- 全局默认文本 -->
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource AntFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource AntFontSize}" />
+        <!-- 不设 Foreground：让文本继承父级（主按钮白字、提示条彩色文字都依赖继承） -->
+    </Style>
+
+    <Style TargetType="Window">
+        <Setter Property="FontFamily" Value="{DynamicResource AntFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource AntFontSize}" />
+        <Setter Property="Foreground" Value="{DynamicResource AntTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource AntBgContainerBrush}" />
+    </Style>
+
+</ResourceDictionary>

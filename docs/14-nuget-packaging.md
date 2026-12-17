@@ -1,0 +1,140 @@
+# NuGet 打包与发布
+
+> 代号：`AntDesignWpf`　版本：`1.0.1`　目标框架：`net9.0-windows`
+> 产物：`artifacts/nuget/AntDesignWpf.1.0.1.nupkg` + `AntDesignWpf.1.0.1.snupkg`
+
+## 1. 图标
+
+| 阶段 | 说明 |
+| --- | --- |
+| 原始素材 | 用户提供的黑白线稿橙子（1440×1440，WebP 实为 `.png` 扩展名，右下角带「豆包 AI 生成」水印） |
+| 解码 | `ffmpeg -i icon-source.webp icon-full.png`（System.Drawing 不支持 WebP） |
+| 裁切 | 取 `150,230,1120,1120` 的正方形区域，去掉水印与多余留白 |
+| 输出 | `src/AntDesign.Wpf/Assets/icon.png`（256×256，包图标）、`icon.ico`（16/24/32/48/64/128/256 七档，PNG 压缩帧） |
+
+产物位置：
+
+- NuGet 包图标：`icon.png`（打包时置于包根目录，`<PackageIcon>icon.png</PackageIcon>`）
+- 应用图标：`src/AntDesign.Wpf.Gallery/Assets/icon.ico`（Gallery `<ApplicationIcon>`，exe / 任务栏 / 标题栏图标）
+- Gallery 总览页 Hero 展示：`Assets/icon.png`（68×68 圆角容器）
+
+![图标](images/14-icon.png)
+
+![Gallery Hero](images/14-gallery-hero.png)
+
+重新生成图标的脚本（PowerShell + System.Drawing）：
+
+```powershell
+ffmpeg -y -loglevel error -i src\AntDesign.Wpf\Assets\icon-source.webp temp\icon-full.png
+# 裁切 + 缩放 256，生成 ICO 的 7 个尺寸并组装（见 temp\make_icon.ps1）
+```
+
+## 2. 包元数据（`src/AntDesign.Wpf/AntDesign.Wpf.csproj`）
+
+```xml
+<PackageId>AntDesignWpf</PackageId>
+<Version>1.0.1</Version>
+<Title>Ant Design for WPF</Title>
+<Authors>limin</Authors>
+<Description>中英双语描述</Description>
+<PackageTags>wpf;antdesign;ant-design;ui;controls;components;charts;net9.0-windows;dotnet</PackageTags>
+<PackageLicenseExpression>MIT</PackageLicenseExpression>
+<PackageIcon>icon.png</PackageIcon>
+<PackageReadmeFile>README.md</PackageReadmeFile>
+<PackageReleaseNotes>1.0.0 变更摘要</PackageReleaseNotes>
+<IncludeSymbols>true</IncludeSymbols>
+<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+<GenerateDocumentationFile>true</GenerateDocumentationFile>
+```
+
+打包资源：
+
+```xml
+<None Update="Assets\icon.png"><Pack>true</Pack><PackagePath>icon.png</PackagePath></None>
+<None Include="..\..\LICENSE" Pack="true" PackagePath="" />
+<None Include="..\..\nuget\README.nuget.md" Pack="true" PackagePath="README.md" />
+```
+
+> 注意：`PackagePath="\"` 在本工程会触发 `NU5046 包中不存在图标文件`，必须写成具体文件名或空串；`Update` 的 `PackagePath` 也要用元素形式（属性形式在本 SDK 下未生效）。
+
+## 3. 打包
+
+```powershell
+dotnet pack src\AntDesign.Wpf\AntDesign.Wpf.csproj -c Release -o artifacts\nuget
+```
+
+包内容（`AntDesignWpf.1.0.1.nupkg`，约 726 KB）：
+
+```
+icon.png                                  95 KB   ← 包图标
+README.md                                  4 KB   ← 包说明（nuget/README.nuget.md）
+LICENSE                                    1 KB
+lib/net9.0-windows7.0/AntDesign.Wpf.dll   1.6 MB
+lib/net9.0-windows7.0/AntDesign.Wpf.xml  359 KB   ← 中英双语 XML 注释
+AntDesign.Wpf.nuspec
+```
+
+## 4. 校验（已实测通过）
+
+1. **本地源安装**：`temp/nuget-test` 工程 `nuget.config` 指向 `artifacts/nuget`，`PackageReference Include="AntDesign.Wpf" Version="1.0.0"`。
+2. **编译**：`dotnet build -p:RestorePackagesPath=temp\nuget-pkgs` → 成功（主题 pack URI、Tag / Progress / Alert / LineChart 全部解析）。
+3. **运行**：exe 启动无异常（主题字典从包内 `Theme/AntDesignTheme.Light.xaml` 正确加载）。
+4. **文档**：包内 `AntDesign.Wpf.xml` 含 `F:AntDesign.Wpf.TagColor.Processing` 等条目，验证注释随包分发。
+
+同版本号重复打包时，消费端要清缓存或换 `RestorePackagesPath`，否则会命中 `~/.nuget/packages` 的旧包。
+
+## 5. 发布到 nuget.org
+
+```powershell
+# 1) 在 nuget.org 生成 API Key（Scope: Push new packages and package versions）
+dotnet nuget push artifacts\nuget\AntDesignWpf.1.0.1.nupkg `
+  --api-key $env:NUGET_API_KEY `
+  --source https://api.nuget.org/v3/index.json
+```
+
+符号包可一并推送（`.snupkg`，nuget.org 自动接收）。
+
+包 ID 可用性已核对：`antdesignwpf` 在 nuget.org 上可用（未被占用），现已用于正式发布。
+
+## 6. 版本迭代清单
+
+1. 改 `Version`（语义化：修 bug 打 patch，加控件打 minor，破坏性改动打 major）。
+2. 更新 `PackageReleaseNotes`。
+3. `dotnet pack` → 本地源回归 → `dotnet nuget push`。
+4. nuget.org 上包一旦发布不可覆盖同版本号，只能发新版本。
+
+## 7. 发布记录与两个坑
+
+已发布：<https://www.nuget.org/packages/AntDesignWpf>
+
+| 版本 | 内容 | 时间 |
+| --- | --- | --- |
+| 1.0.0 | 首版：114 控件、25 类图表、双语 XML 注释、包图标 | 2026-12-17 |
+| 1.0.1 | 修正包说明里的安装命令（原写成 `AntDesign.Wpf`） | 2026-12-17 |
+
+**坑 1：`AntDesign.Wpf` 推不上去（409）**
+
+```
+This package ID has been reserved ... reserved prefix
+```
+
+Ant Design 官方在 nuget.org 预留了 `AntDesign.` 前缀，任何 `AntDesign.*` 形式的新包都只能由该前缀所有者发布，因此改用无点号的 `AntDesignWpf`。
+
+**坑 2：API Key 的 Glob pattern 限定了前缀（403）**
+
+```
+The specified API key is invalid, has expired, or does not have permission to access the specified package.
+```
+
+`dotnet nuget push` 的 401 表示 Key 无效/过期，**403 表示 Key 有效但 Glob 不覆盖该包 ID**。到 nuget.org → API Keys 把 Glob pattern 改成 `*`、Scopes 勾选 *Push new packages and package versions* 后即可。
+
+**装包验证**
+
+```powershell
+dotnet add package AntDesignWpf --version 1.0.1
+```
+
+已实测：从 nuget.org 还原 `AntDesignWpf 1.0.1` 成功，落到 `~/.nuget/packages/antdesignwpf/1.0.1/lib/net9.0-windows7.0/AntDesign.Wpf.dll`。
+
+
+

@@ -1,0 +1,2281 @@
+<UserControl x:Class="AntDesign.Wpf.Gallery.Pages.ChartPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ant="clr-namespace:AntDesign.Wpf;assembly=AntDesign.Wpf">
+    <StackPanel>
+
+        <!-- ===== 大类：折线图 Line ===== -->
+        <StackPanel x:Name="LineCategory" Margin="0,0,0,4">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="折线图 Line" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="图表大类之一。Ant Design Charts 的 Line 配置项在这里逐条映射成依赖属性，下面按功能分成若干子类演示，每个子类都可单独查看效果与代码用法。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,6,0,0" />
+            <Border Height="1" Background="{DynamicResource AntBorderSecondaryBrush}" Margin="0,16,0,0" />
+        </StackPanel>
+
+        <!-- 子类：基础折线 -->
+        <StackPanel x:Name="BasicSection" Margin="0,20,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="基础折线" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="xField / yField 指定字段映射，数据点、线宽、颜色都可配置；鼠标在绘图区内移动时，数据面板跟随光标平滑平移，上下空间不够会自动翻到另一侧。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="方形数据点 · PointShape = Square · PointSize = 4"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="BasicChart" Height="260" XField="year" YField="value"
+                                      ShowPoint="True" PointShape="Square" PointSize="4" LineWidth="2" />
+
+                    <TextBlock Text="圆形数据点 + 轴标题 · XAxisTitle / YAxisTitle"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                    <ant:AntLineChart x:Name="CirclePointChart" Height="260" XField="year" YField="value"
+                                      ShowPoint="True" PointShape="Circle" PointSize="4" LineWidth="2"
+                                      XAxisTitle="年份" YAxisTitle="销量（万）" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 子类：形状与填充 -->
+        <StackPanel x:Name="ShapeSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="折线形状与面积填充" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="shapeField 支持 line / smooth / vh / hv / hvh；Area 为折线下方填充，AreaBrush 接受任意画刷，这里用线性渐变。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="平滑曲线 · Shape = Smooth · YMin = 0"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="SmoothChart" Height="240" XField="year" YField="value"
+                                      Shape="Smooth" YMin="0" LineWidth="2" ShowPoint="True" PointSize="3" />
+
+                    <TextBlock Text="阶梯折线 · Shape = Vh（先竖后横）"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                    <ant:AntLineChart x:Name="StepChart" Height="220" XField="year" YField="value"
+                                      Shape="Vh" LineWidth="2" YMin="0" />
+
+                    <TextBlock Text="横-竖-横阶梯 · Shape = Hvh"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                    <ant:AntLineChart x:Name="MidStepChart" Height="220" XField="year" YField="value"
+                                      Shape="Hvh" LineWidth="2" YMin="0" />
+
+                    <TextBlock Text="面积填充 · Area = True · AreaBrush 线性渐变"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                    <ant:AntLineChart x:Name="AreaChart" Height="260" XField="year" YField="value"
+                                      Area="True" Shape="Smooth" YMin="0" LineWidth="2">
+                        <ant:AntLineChart.AreaBrush>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#8021B57A" Offset="0" />
+                                <GradientStop Color="#0521B57A" Offset="1" />
+                            </LinearGradientBrush>
+                        </ant:AntLineChart.AreaBrush>
+                    </ant:AntLineChart>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 子类：变宽折线 -->
+        <StackPanel x:Name="TrailSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="变宽折线" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="Shape = Trail 时线宽随数值变化：数值越大线越粗，用两侧偏移点围成多边形填充，配合 TrailMinWidth / TrailMaxWidth 控制粗细两端。适合表达“量”的强弱，比等宽折线更有分量感。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="变宽折线 · Shape = Trail · TrailMinWidth = 2 · TrailMaxWidth = 14"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="TrailChart" Height="260" XField="year" YField="value"
+                                      Shape="Trail" TrailMinWidth="2" TrailMaxWidth="14" YMin="0" ShowPoint="True" PointSize="3" />
+
+                    <TextBlock Text="变宽 + 面积 · Trail 与 Area 叠加，底色用同色淡渐变"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                    <ant:AntLineChart x:Name="TrailAreaChart" Height="240" XField="year" YField="value"
+                                      Shape="Trail" Area="True" TrailMinWidth="1.5" TrailMaxWidth="12" YMin="0">
+                        <ant:AntLineChart.AreaBrush>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#335B8FF9" Offset="0" />
+                                <GradientStop Color="#085B8FF9" Offset="1" />
+                            </LinearGradientBrush>
+                        </ant:AntLineChart.AreaBrush>
+                    </ant:AntLineChart>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 子类：多系列 -->
+        <StackPanel x:Name="SeriesSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="多系列与图例" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="seriesField / colorField 按字段分组，每组一条折线；Palette 指定配色，图例可点击隐藏或显示系列。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="标题与副标题 + 顶部图例 · 点击图例切换系列"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="MultiChart" Height="340" XField="month" YField="value" SeriesField="series"
+                                      Title="各渠道访问量" Subtitle="单位：万次 · 2026 年逐月"
+                                      LineWidth="2" ShowPoint="False" ShowLegend="True" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 线型与格式 -->
+        <StackPanel x:Name="StyleSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="按系列设置线型" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="SeriesStyle 用「系列名 → ChartSeriesStyle」的字典一次下发颜色、线宽、虚线、透明度和线形，等价于 Web 端 style 回调；SeriesDash / SeriesOpacity 是它的快捷版本，YLabelFormat 控制轴标签格式。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="按系列设色与线形 · 实线 / 虚线 / 点线，三条线各自颜色与线宽"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="SeriesStyleChart" Height="320" XField="month" YField="value" SeriesField="series"
+                                      LineWidth="2" ShowLegend="True" ShowPoint="True" PointSize="3" />
+
+                    <TextBlock Text="注册量虚线、其余系列 50% 透明 · Y 轴千分位"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                    <ant:AntLineChart x:Name="DashChart" Height="320" XField="month" YField="value" SeriesField="series"
+                                      YLabelFormat="N0" LineWidth="2" ShowLegend="True" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 交互 -->
+        <StackPanel x:Name="InteractionSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="交互：框选过滤与点击取值" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="BrushFilter 沿横轴拖选区间过滤数据：拖的时候压暗未选段、标出起止日期；松开后横轴缩到该区间并重算纵轴量程。双击绘图区、或点右上角提示条即可恢复完整范围，也可以直接调 ResetXFilter()。ElementClick 对应 Web 的 plot:click：点击绘图区任意位置（不必点在中点上）都会落到最近的横轴刻度，回传该位置的横轴值与全部可见系列取值，并在图上留下竖线 + 实心点 + 顶部刻度标签；GetDataAt(point, shared) 是事件版取值的函数式写法，等价于 getDataByXY({x,y},{shared:true})。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="框选过滤 · BrushFilter = True · 时间轴 · 双击复位"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="BrushChart" Height="260" XField="date" YField="value" SeriesName="成交额"
+                                      BrushFilter="True" LineWidth="2" XPad="0" ShowPoint="False"
+                                      XRangeChanged="OnBrushRangeChanged" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="恢复完整范围" ant:Ant.ButtonSize="Small" ant:Ant.Variant="Dashed"
+                                Click="OnResetBrush" />
+                        <TextBlock x:Name="BrushResult" VerticalAlignment="Center" FontSize="12" Margin="12,0,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}"
+                                   Text="当前显示全部时间段" />
+                    </StackPanel>
+
+                    <TextBlock Text="点击取值 · ElementClick 事件（shared：同一横轴位置取全部系列）"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                    <ant:AntLineChart x:Name="ClickChart" Height="230" XField="month" YField="value"
+                                      SeriesField="series" LineWidth="2" ShowPoint="True" PointSize="3"
+                                      ElementClick="OnChartClick" />
+                    <Border Background="{DynamicResource AntFillTertiaryBrush}" CornerRadius="6"
+                            Padding="12,8" Margin="0,10,0,0" MinHeight="34">
+                        <StackPanel x:Name="ClickResult" />
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 缺失值与末端标注 -->
+        <StackPanel x:Name="NullSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="跨过缺失值" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="数值为 NaN 的点不画，折线在该处断开。ConnectNulls 跨过缺失值，把断口两端有效数据点连起来，连接段默认灰 #AAA，可用 ConnectStroke / ConnectDash 换成别的颜色或虚线。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="断线 · ConnectNulls = False（4—6 月缺失）"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="NullChart" Height="220" XField="month" YField="value"
+                                      LineWidth="2" ShowPoint="True" PointSize="3" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,20,0,6">
+                        <TextBlock Text="跨过缺失值 · ConnectNulls = True" VerticalAlignment="Center"
+                                   Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,12,0" />
+                        <Button Content="切换连接 / 断开" ant:Ant.ButtonSize="Small" ant:Ant.Variant="Dashed"
+                                Click="OnToggleConnect" />
+                        <TextBlock x:Name="ConnectState" VerticalAlignment="Center" FontSize="11" Margin="12,0,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                    <ant:AntLineChart x:Name="ConnectChart" Height="230" XField="month" YField="value" SeriesName="收盘价"
+                                      LineWidth="2" ConnectNulls="True" ConnectStroke="#AAAAAA"
+                                      ShowPoint="True" PointSize="3" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 同色多折线 -->
+        <StackPanel x:Name="SameColorSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="同色多折线" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="colorField 不写字段名而写一个颜色（colorField: 'steelblue'）时，它就是一个统一色：所有系列共用同一种描边，SeriesField 只负责把数据分成几条线。WPF 侧等价于把 LineColor 设成同一个画刷。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="各地区失业率 · ColorField = &quot;steelblue&quot; · 同色四条线"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />                    <ant:AntLineChart x:Name="SameChart" Height="320" XField="month" YField="value"
+                                      SeriesField="series" ColorField="steelblue"
+                                      Title="各地区失业率" Subtitle="2010—2016 · 单位：%"
+                                      LineWidth="2" ShowLegend="True" ShowPoint="False" YLabelFormat="0.0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 指数归一化 -->
+        <StackPanel x:Name="NormalizeSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="指数归一化折线" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="不同指数的绝对点位差着量级（三千 / 一万五 / 两万），画在一起只会看到三条平行线。Normalize 按每个系列自己的基准点（默认第一点）缩放到 100，相当于把起点对齐，纵轴就变成了相对涨跌百分比；NormalizeBasis 可选 First / Last / Max / Min / Mean。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="归一化前 · 三个指数直接画在一起，量级差被压平"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="RawIndexChart" Height="250" XField="month" YField="value" SeriesField="series"
+                                      LineWidth="2" ShowPoint="False" YAxisTitle="点位" />
+
+                    <TextBlock Text="归一化后 · Normalize = True · 起点对齐 100 · 末端标注系列名"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                    <ant:AntLineChart x:Name="NormalizeChart" Height="280" XField="month" YField="value" SeriesField="series"
+                                      LineWidth="2" ShowPoint="False" Normalize="True" ShowEndLabel="True"
+                                      YAxisTitle="相对涨跌（起点 = 100）" YLabelFormat="0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 按天气分色 -->
+        <StackPanel x:Name="WeatherSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="折线按天气分色" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="一条折线，颜色随分类变化：SegmentField 指定分类字段，相邻两点之间的那一段用前一点的分类值取色，图例自动切成分类图例。SegmentColors 可以给「晴 / 多云 / 小雨 / 阴」显式指定颜色。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="气温走势 · SegmentField = &quot;weather&quot; · 颜色表示天气"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="WeatherChart" Height="300" XField="date" YField="value" SeriesName="气温"
+                                      Title="近两周气温与天气" Subtitle="一段一色：晴 / 多云 / 小雨 / 阴"
+                                      LineWidth="2.5" ShowPoint="True" PointSize="3" ShowLegend="True"
+                                      YAxisTitle="℃" SegmentField="weather" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 阈值分色 -->
+        <StackPanel x:Name="ThresholdSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="折线阈值分色" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="Threshold 设一个阈值，纵轴值超过它的那部分折线换成 ThresholdColor（默认 #F4664A）。跨过阈值的那一段会在交点处切开，两截各用各的色，所以红蓝交界正好落在阈值线上；ShowThresholdLine 顺便画一条参考虚线并标出阈值。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="月均气温 · Threshold = 55℃ · 超过阈值显示为红色"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="ThresholdChart" Height="300" XField="month" YField="value" SeriesName="气温"
+                                      Title="全年气温" Subtitle="阈值 55℃：超出的部分标红"
+                                      LineWidth="2.5" ShowPoint="True" PointSize="3"
+                                      Threshold="55" YAxisTitle="℃" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 末端文字标注 -->
+        <StackPanel x:Name="EndLabelSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="折线末端文字标注" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="ShowEndLabel 在每条折线的最后一个有效点上直接写文字，对应 label.text + selector: &apos;last&apos;——图例可以省掉，读者顺着线尾就读到名字。EndLabelField 换文字来源（比如写最后一点的数值），多条线靠得近时标注会自动上下让位，不会叠在一起。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="末端标注系列名 · 图例关掉也能认出三条线"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="EndLabelChart" Height="280" XField="month" YField="value" SeriesField="series"
+                                      Title="各业务线增长" Subtitle="线尾直接标注系列名 · ShowEndLabel"
+                                      LineWidth="2" ShowLegend="False" ShowEndLabel="True" EndLabelFontSize="12" />
+
+                    <TextBlock Text="末端标注数值 · EndLabelField = &quot;value&quot;"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                    <ant:AntLineChart x:Name="EndValueChart" Height="240" XField="month" YField="value" SeriesField="series"
+                                      LineWidth="2" ShowPoint="True" PointSize="3" ShowLegend="False"
+                                      ShowEndLabel="True" EndLabelField="value" EndLabelFontSize="11"
+                                      YAxisTitle="万次" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 图上标注 -->
+        <StackPanel x:Name="AnnotationSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="折线图上标注" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="Annotations 对应 Web 端 annotations 配置：给一个数据位置（横轴值 + 可选纵轴值）和一段文字，控件就画一个灰底文字块、一条细引线和落点小圆。文字块默认在落点左上方，左边放不下翻到右侧、上边放不下翻到下方；横轴值走和折线同一套比例尺，拖滑块或框选聚焦时标注会跟着走。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="标注峰值事件 · annotations 指到具体数据点"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="AnnotationChart" Height="320" XField="date" YField="value" SeriesField="series"
+                                      Title="区块链与 NLP 热度指数" Subtitle="峰值处钉一条事件说明 · Annotations"
+                                      LineWidth="1.6" ShowPoint="False" ShowXGrid="False" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 范围滑块 -->
+        <StackPanel x:Name="SliderSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="折线图范围滑块" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="ShowSlider 在图下方加一条缩略轨道，拖动窗口或两侧把手即可把横轴聚焦到某段日期区间，主图与纵轴量程同步缩放；窗口两端到底（即全选）自动视为未过滤，双击绘图区或滑块也能恢复完整范围。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="拖滑块聚焦区间 · slider: { x: true }"
+                               Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntLineChart x:Name="SliderChart" Height="330" XField="date" YField="value" SeriesName="访问量"
+                                      Title="近一百天访问量" Subtitle="拖动下方滑块聚焦某段区间"
+                                      LineWidth="2" ShowPoint="False" XPad="0" ShowSlider="True"
+                                      XRangeChanged="OnSliderRangeChanged" />
+                    <TextBlock x:Name="SliderResult" Margin="0,8,0,0" FontSize="12"
+                               Foreground="{DynamicResource AntTextTertiaryBrush}" Text="当前显示完整区间" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 图表方法 -->
+        <StackPanel x:Name="MethodSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="图表方法" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="对标 Web 端的 downloadImage / toDataURL / changeData：截图走 RenderTargetBitmap，导出为 PNG 或 base64。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                <StackPanel>
+                    <ant:AntLineChart x:Name="ExportChart" Height="240" XField="month" YField="value" SeriesName="订单量"
+                                      LineWidth="2" ShowPoint="True" PointSize="3" />
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Content="导出 PNG" ant:Ant.Variant="Primary" ant:Ant.ButtonSize="Small"
+                                Margin="0,0,8,0" Click="OnExportPng" />
+                        <Button Content="取 base64" ant:Ant.ButtonSize="Small" Margin="0,0,8,0" Click="OnCopyBase64" />
+                        <Button Content="换一批数据" ant:Ant.ButtonSize="Small" ant:Ant.Variant="Dashed"
+                                Click="OnChangeData" />
+                        <TextBlock x:Name="ExportResult" VerticalAlignment="Center" FontSize="12" Margin="12,0,0,0"
+                                   TextTrimming="CharacterEllipsis"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <StackPanel x:Name="HandDrawnSection" Margin="0,0,0,32">
+                <TextBlock Text="手绘风格折线图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="HandDrawn 给每个顶点加确定性抖动，再在偏移位置叠一条半透明描边，得到手绘草稿的双线感；抖动按点索引固定，重绘不会乱跳。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntLineChart x:Name="HandSketchChart" Height="280" XField="date" YField="value"
+                                      HandDrawn="True" ShowPoint="True" PointSize="3" LineWidth="2" Title="手绘收盘价" />
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <!-- ================= 柱状图大类 ================= -->
+        <StackPanel x:Name="ColumnCategory" Margin="0,8,0,32">
+            <TextBlock Text="柱状图 Column" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="用矩形条的高度表达大小，横向按类别分带。分组、堆叠、百分比、区间柱、背景柱、按值着色、数值标签、转化率、连接带、区间标注、滑块与滚动、点击取值，都收在同一个控件里。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <!-- 基础柱状图 -->
+            <StackPanel x:Name="ColumnBasicSection" Margin="0,0,0,32">
+                <TextBlock Text="字母频率柱状图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="单系列、类别轴：xField 决定类别的先后顺序（按数据出现顺序），yField 决定柱高，纵轴自动 nice 取整。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntColumnChart x:Name="BasicColumnChart" Height="300" XField="x" YField="y" SeriesName="频率"
+                                        Title="字母频率" Subtitle="按字母统计出现次数" ColumnWidthRatio="0.55" />
+                </Border>
+            <StackPanel x:Name="ColumnTooltipSection" Margin="0,0,0,32">
+                <TextBlock Text="自定义提示框模板" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="TooltipTemplate 支持 {name} 系列名、{value} 数值、{category} 类目、{percent} 占比四个占位符，悬停即可看到拼好的文案。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntColumnChart x:Name="TooltipTemplateChart" Height="300" XField="month" YField="value" SeriesField="series"
+                                        Stack="True" TooltipTemplate="{}{category} · {name} 售出 {value}（占 {percent}）" Title="堆叠柱 + 自定义提示" />
+                </Border>
+            </StackPanel>
+            </StackPanel>
+
+            <!-- 分组与堆叠 -->
+            <StackPanel x:Name="ColumnGroupSection" Margin="0,0,0,32">
+                <TextBlock Text="分组柱与堆叠柱" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="给了 seriesField 就按系列拆柱：Stack=false 时同一类别内并排（Group），Stack=true 时上下累加。GroupPadding 控制组内间隙，ColumnWidthRatio 控制整组占一个类别的比例。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="分组 · group: true" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                        <ant:AntColumnChart x:Name="GroupColumnChart" Height="280" XField="month" YField="value" SeriesField="series"
+                                            Title="降雨量对比" Subtitle="各季度两组并排" ColumnWidthRatio="0.7" GroupPadding="0.06" />
+
+                        <TextBlock Text="堆叠 · stack: true" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                        <ant:AntColumnChart x:Name="StackColumnChart" Height="280" XField="month" YField="value" SeriesField="series"
+                                            Stack="True" Title="订单构成" Subtitle="按月堆叠各品类" ColumnWidthRatio="0.55" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 百分比堆叠 -->
+            <StackPanel x:Name="ColumnPercentSection" Margin="0,0,0,32">
+                <TextBlock Text="百分比堆叠柱状图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Stack + Percent：纵轴固定为 0~100，各段按总量归一化，用来比较构成比例而不是绝对量。悬浮提示里仍给原始数值。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntColumnChart x:Name="PercentColumnChart" Height="300" XField="year" YField="value" SeriesField="series"
+                                        Stack="True" Percent="True" Title="各国占比" Subtitle="每年构成百分比"
+                                        ColumnWidthRatio="0.5" ShowLabel="True" />
+                </Border>
+            </StackPanel>
+
+            <!-- 柱宽与留白 -->
+            <StackPanel x:Name="ColumnWidthSection" Margin="0,0,0,32">
+                <TextBlock Text="柱宽上限与并排留白" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="MaxColumnWidth 限制柱子最大宽度，避免类别很少时柱子被拉得过粗；GroupPadding 只影响同组内相邻柱的间隙，组与组之间的距离由 ColumnWidthRatio 决定。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="MinColumnHeight 保证小值也看得见（4 个类别）" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                        <ant:AntColumnChart x:Name="WidthColumnChart" Height="260" XField="x" YField="y" SeriesName="得分"
+                                            ColumnWidthRatio="0.9" MaxColumnWidth="54" MinColumnHeight="3"
+                                            ShowLabel="True" LabelFormat="{}{0:0.##}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 背景柱与按值着色 -->
+            <StackPanel x:Name="ColumnBackgroundSection" Margin="0,0,0,32">
+                <TextBlock Text="背景柱与按数值着色" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="ShowBackground 在每根柱底下垫一条满高的底柱（markBackground），衬出完成度；ValueColors 给一组颜色，控件按数值在最小最大之间插值取色（按数值着色）。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="背景柱 · markBackground" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                        <ant:AntColumnChart x:Name="BgColumnChart" Height="260" XField="x" YField="y" SeriesName="时长占比"
+                                            ShowBackground="True" BackgroundValue="100" YMax="100" ColumnWidthRatio="0.5" ShowLabel="True" />
+
+                        <TextBlock Text="按数值着色 · style.fill 回调" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                        <ant:AntColumnChart x:Name="ValueColorChart" Height="260" XField="x" YField="y" SeriesName="销量"
+                                            ColumnWidthRatio="0.55" ShowLabel="True" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 区间柱 -->
+            <StackPanel x:Name="ColumnRangeSection" Margin="0,0,0,32">
+                <TextBlock Text="区间柱状图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Y1Field 给出区间另一端：每根柱从 y1 画到 y，正负都能表达，相当于 Web 端 yField: ['start','end']。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntColumnChart x:Name="RangeColumnChart" Height="300" XField="month" YField="close" Y1Field="open"
+                                        Title="每月涨跌区间" Subtitle="从开盘画到收盘" ColumnWidthRatio="0.45" />
+                </Border>
+            </StackPanel>
+
+            <!-- 转化率 -->
+            <StackPanel x:Name="ColumnConversionSection" Margin="0,0,0,32">
+                <TextBlock Text="柱状图转化率" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="ConversionTag 在相邻两步之间画一条虚线和占比标签（后一步总量 ÷ 前一步总量），用来读漏斗式衰减。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntColumnChart x:Name="ConversionColumnChart" Height="300" XField="x" YField="y"
+                                        ConversionTag="True" ShowLabel="True" ColumnWidthRatio="0.45"
+                                        Title="转化漏斗" Subtitle="访问 → 加购 → 下单 → 支付" />
+                </Border>
+            </StackPanel>
+
+            <!-- 连接带与总量 -->
+            <StackPanel x:Name="ColumnBandSection" Margin="0,0,0,32">
+                <TextBlock Text="堆叠连接带与总量标注" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="StackBand 把相邻类别的同一系列连成半透明带子，便于追踪构成变化；ShowTotal 在堆叠柱顶写出合计。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntColumnChart x:Name="BandColumnChart" Height="300" XField="year" YField="value" SeriesField="series"
+                                        Stack="True" StackBand="True" ShowTotal="True" TotalFormat="{}合计 {0}"
+                                        Title="人口构成" Subtitle="按年龄组堆叠" ColumnWidthRatio="0.5" />
+                </Border>
+            </StackPanel>
+
+            <!-- 区间标注 -->
+            <StackPanel x:Name="ColumnAnnotateSection" Margin="0,0,0,32">
+                <TextBlock Text="柱状图区间标注" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="BandAnnotations 用背景色把一段类别框起来，可带文字。区间按类别序号给出，滑块移动时跟着走。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntColumnChart x:Name="AnnotatedColumnChart" Height="300" XField="x" YField="y" SeriesName="销售额"
+                                        ColumnWidthRatio="0.5" ShowLabel="True"
+                                        Title="月度销售额" Subtitle="灰色区间是促销季" />
+                </Border>
+            </StackPanel>
+
+            <!-- 滑块与滚动 -->
+            <StackPanel x:Name="ColumnScrollSection" Margin="0,0,0,32">
+                <TextBlock Text="柱状图范围滑块与横向滚动" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="ShowSlider 在图下方给出缩略轨道，拖动窗口或两侧把手只画区间内的类别，纵轴按可见数据重算；ShowScrollbar 用 VisibleCount 限定一屏类别数，滚轮或拖动滑杆平移。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="范围滑块 · slider: { x: true }" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                        <ant:AntColumnChart x:Name="SliderColumnChart" Height="320" XField="x" YField="y" SeriesName="销售额"
+                                            ShowSlider="True" VisibleCount="12" ColumnWidthRatio="0.5"
+                                            Title="城市销售额" Subtitle="拖动滑块筛选城市区间" />
+
+                        <TextBlock Text="横向滚动 · scrollbar" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                        <ant:AntColumnChart x:Name="ScrollColumnChart" Height="300" XField="x" YField="y" SeriesName="销售额"
+                                            ShowScrollbar="True" VisibleCount="10" ColumnWidthRatio="0.5"
+                                            Title="城市销售额" Subtitle="滚轮或拖动手柄查看未显示的城市" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 点击取值与实时更新 -->
+            <StackPanel x:Name="ColumnClickSection" Margin="0,0,0,32">
+                <TextBlock Text="点击取值与实时更新" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="点击某根柱会选中整个类别（浅色背景 + 边框），并抛出 ElementClick，带上该类别下所有系列的取值；ChangeData 换数据时柱子重跑生长动画。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntColumnChart x:Name="ClickColumnChart" Height="280" XField="month" YField="value" SeriesField="series"
+                                            ColumnWidthRatio="0.6" ElementClick="OnColumnClick" />
+                        <TextBlock x:Name="ColumnClickResult" Margin="0,8,0,0" FontSize="12" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Text="点击任意一组柱查看取值" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                            <Button Content="换一批数据" ant:Ant.ButtonSize="Small" ant:Ant.Variant="Dashed"
+                                    Click="OnColumnChangeData" />
+                            <TextBlock x:Name="ColumnLiveState" VerticalAlignment="Center" FontSize="12" Margin="12,0,0,0"
+                                       Foreground="{DynamicResource AntTextTertiaryBrush}" Text="共 0 次更新" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 立体柱 -->
+            <StackPanel x:Name="Column3DSection" Margin="0,0,0,32">
+                <TextBlock Text="立体柱状图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="用带透视的柱形呈现各时长区间。ThreeD 把每根柱画成正视等轴测的长方体：正面竖棱在柱子正中，左右侧面从竖棱向后上方收，顶面是一块菱形，底边在基线处收成向下的尖角；ThreeDDepth 控制菱形的进深。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntColumnChart x:Name="ThreeDColumnChart" Height="300" XField="x" YField="y"
+                                        ThreeD="True" ThreeDDepth="9" ColumnWidthRatio="0.72" ColumnFill="#A6D9F3"
+                                        YLabelFormat="{}{0:0.00}"
+                                        Title="使用时长分布" Subtitle="用带透视的柱形呈现各时长区间。" />
+                </Border>
+            </StackPanel>
+
+            <!-- 图片图例 -->
+            <StackPanel x:Name="ColumnImageLegendSection" Margin="0,0,0,32">
+                <TextBlock Text="图片图例" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="SeriesImages 给每个系列配一张图（ImageSource、本地路径或 URI 都行），图例就用品图代替色块；取不到图自动退回色块，不影响其余布局。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntColumnChart x:Name="ImageLegendChart" Height="300" XField="month" YField="value" SeriesField="series"
+                                        ColumnWidthRatio="0.62" Title="品牌销量" Subtitle="图例用品图标记" />
+                </Border>
+            </StackPanel>
+
+            <!-- 图标轴标签 -->
+            <StackPanel x:Name="ColumnIconAxisSection" Margin="0,0,0,32">
+                <TextBlock Text="带图标的轴标签" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="AxisIcons（或 AxisIconField 指向数据里的图片字段）给类别配图标，横轴上「图标 + 文字」作为整体居中；FormattedText 不能内联图片，所以图标是单独 DrawImage 再和文字一起算宽度。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntColumnChart x:Name="IconAxisColumnChart" Height="300" XField="x" YField="y" SeriesName="得分"
+                                        ColumnWidthRatio="0.5" ShowLabel="True"
+                                        Title="渠道排名" Subtitle="前三名带奖牌图标" />
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="ColumnStackPeopleSection" Margin="0,0,0,32">
+                <TextBlock Text="堆叠人口柱状图与并排留白" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="各州人口按年龄堆叠，ShowTotal 在柱顶标总量、TotalFormat 控制写法；下拉的并排图用 GroupPadding 拉开组内间距。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntColumnChart x:Name="StackPeopleColumnChart" Height="320" XField="state" YField="population" SeriesField="age"
+                                            Stack="True" ShowTotal="True" TotalFormat="{}{0:0}万"
+                                            ShowScrollbar="True" VisibleCount="12" />
+                        <ant:AntColumnChart x:Name="GroupGapColumnChart" Height="240" Margin="0,20,0,0" XField="month" YField="value" SeriesField="series"
+                                            GroupPadding="0.45" CornerRadius="2" ShowLegend="True" Title="并排柱留白" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="ColumnLiveSection" Margin="0,0,0,32">
+                <TextBlock Text="实时更新" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="点「开始 / 暂停」用 DispatcherTimer 每秒改一次各月数据并重绘；数值列在右侧同步刷新，用来演示数据源持续变化的场景。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button x:Name="ColumnLiveButton" Content="开始" Click="ColumnLiveButton_Click" Width="88" />
+                            <TextBlock x:Name="ColumnLiveStatus" Text="已暂停" VerticalAlignment="Center" Margin="12,0,0,0"
+                                       Style="{DynamicResource AntTextSecondary}" />
+                        </StackPanel>
+                        <ant:AntColumnChart x:Name="ColumnLiveChart" Height="280" XField="x" YField="y" SeriesName="实时"
+                                            Title="每分钟采样值" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <!-- ================= 条形图大类 ================= -->
+        <StackPanel x:Name="BarCategory" Margin="0,8,0,32">
+            <TextBlock Text="条形图 Bar" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="配置与柱状图一致，只是坐标转置：类别在纵轴、数值在横轴。分组、堆叠、百分比堆叠、背景条、区间条、空心条、按类别着色、数值标签、转化率、倒影（ReverseX）、纵向滚动、图例筛选、悬停提示与点击取值。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <!-- 基础条形图 -->
+            <StackPanel x:Name="BarBasicSection" Margin="0,0,0,32">
+                <TextBlock Text="字母频率条形图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="用水平条长比较不同字母的出现频率。SortDescending 对应 Web 端 sort.reverse，频率高的排在最上面；XLabelFormat 把横轴格式化成百分比，标签放在条内（白字）。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntBarChart x:Name="BasicBarChart" Height="360" XField="X" YField="Y" SeriesName="频率"
+                                     SortDescending="True" ShowLabel="True" LabelFormat="{}{0:0.0%}"
+                                     XLabelFormat="{}{0:0%}" BarHeightRatio="0.7" />
+                </Border>
+            </StackPanel>
+
+            <!-- 带背景 -->
+            <StackPanel x:Name="BarBackgroundSection" Margin="0,0,0,32">
+                <TextBlock Text="带背景的条形图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="用等长背景衬托实际值和完成比例。ShowBackground 先画一条到 BackgroundValue（缺省取横轴上限）的底条，BackgroundLabelFormat 在底条右侧写「占比 | 实际值」，RightPadding 给这段文字留位。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntBarChart x:Name="BgBarChart" Height="260" XField="Label" YField="Value"
+                                     ShowBackground="True" BackgroundValue="1000" XMax="1000" MaxBarHeight="25"
+                                     BackgroundLabelFormat="{}{1:0}% | {0}" RightPadding="80" BarHeightRatio="0.6" />
+                </Border>
+            </StackPanel>
+
+            <!-- 分组 -->
+            <StackPanel x:Name="BarGroupSection" Margin="0,0,0,32">
+                <TextBlock Text="分组条形图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="按星期并排展示两个系列的数值。SeriesField 拆系列后，同一类别内上下并排；MaxBarHeight 把条压到 10px，更像官网的细条风格。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntBarChart x:Name="GroupBarChart" Height="300" XField="Month" YField="Value" SeriesField="Series"
+                                     MaxBarHeight="10" GroupPadding="0.15" />
+                </Border>
+            </StackPanel>
+
+            <!-- 转化率 -->
+            <StackPanel x:Name="BarConversionSection" Margin="0,0,0,32">
+                <TextBlock Text="条形图转化率" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="在相邻条形间标出各步骤的转化率。ConversionTag 在较长条的末端右侧画一条竖向虚线连到下一条，ConversionFormat 决定百分比写法（下一步 ÷ 本步）。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntBarChart x:Name="ConversionBarChart" Height="300" XField="Action" YField="Pv"
+                                     ShowLabel="True" ConversionTag="True" ConversionFormat="{}{0:0.0}%"
+                                     MaxBarHeight="20" LabelFormat="{}{0:#,0}" />
+                </Border>
+            </StackPanel>
+
+            <!-- 倒影 -->
+            <StackPanel x:Name="BarMirrorSection" Margin="0,0,0,32">
+                <TextBlock Text="带倒影的条形图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="为销售条形添加镜像倒影。ReverseX 把数值轴反向（0 在右、向左增长），类别标签随之移到右侧，横轴刻度从左到右递减。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntBarChart x:Name="MirrorBarChart" Height="320" XField="Type" YField="Sales"
+                                     ReverseX="True" MaxBarHeight="30" SortDescending="True" />
+                </Border>
+            </StackPanel>
+
+            <!-- 时间区间 -->
+            <StackPanel x:Name="BarRangeSection" Margin="0,0,0,32">
+                <TextBlock Text="任务时间区间" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="用横条标出每项任务的起止时间。YField / Y1Field 给出起止，ColorField 按类别各取一色，图例列出全部任务（点击可隐藏）。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntBarChart x:Name="RangeBarChart" Height="320" XField="Name" YField="End" Y1Field="Start"
+                                     ColorField="Name" />
+                </Border>
+            </StackPanel>
+
+            <!-- 空心 -->
+            <StackPanel x:Name="BarHollowSection" Margin="0,0,0,32">
+                <TextBlock Text="空心条形图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="只绘制条形轮廓，比较各年数值。Hollow 改为描边不填充，HollowStrokeWidth 控制线宽，颜色仍走 ColorField / 调色板。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntBarChart x:Name="HollowBarChart" Height="280" XField="Year" YField="Value"
+                                     Hollow="True" ColorField="Year" HollowStrokeWidth="2" BarHeightRatio="0.6" />
+                </Border>
+            </StackPanel>
+
+            <!-- 堆叠 / 百分比堆叠 -->
+            <StackPanel x:Name="BarStackSection" Margin="0,0,0,32">
+                <TextBlock Text="堆叠人口与百分比堆叠条形图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="按年龄堆叠各州人口，显示总量和构成；Percent 把各州总人口归一为 100%，比较年龄构成。类别名较长时标签列会自动加宽（上限 35% 宽度），ShowScrollbar + VisibleCount 做纵向滚动。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="堆叠 · stack: true" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                        <ant:AntBarChart x:Name="StackBarChart" Height="360" XField="State" YField="Population" SeriesField="Age"
+                                         Stack="True" SortDescending="True" ShowScrollbar="True" VisibleCount="10"
+                                         XLabelFormat="{}{0:0,,0}M" />
+                        <TextBlock Text="百分比堆叠 · stack + percent" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,20,0,6" />
+                        <ant:AntBarChart x:Name="PercentBarChart" Height="360" XField="State" YField="Population" SeriesField="Age"
+                                         Stack="True" Percent="True" SortDescending="True" ShowScrollbar="True" VisibleCount="10"
+                                         XLabelFormat="{}{0:0}%" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+        </StackPanel>
+        <!-- ================= 面积图大类 ================= -->
+        <StackPanel x:Name="AreaCategory" Margin="0,8,0,32">
+            <TextBlock Text="面积图 Area" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="在折线之下填充颜色表达累计量。Shape 切换直线 / 平滑 / 两种阶梯，Gradient 竖向渐变，Stack 堆叠，Percent 归一为百分比，Symmetry 做流图，Y1Field 画平滑区间。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="AreaBasicSection" Margin="0,0,0,32">
+                <TextBlock Text="收盘价与百分比堆叠面积图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="上图为每日收盘价（平滑 + 渐变 + 数据点），下图为三个系列的百分比堆叠，比较每天各来源的占比。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntAreaChart x:Name="AreaCloseChart" Height="260" XField="date" YField="value" XDate="True"
+                                          Shape="Smooth" Gradient="True" ShowPoint="True" LineThickness="2" Title="每日收盘价" />
+                        <ant:AntAreaChart x:Name="AreaPercentChart" Height="260" Margin="0,20,0,0" XField="date" YField="value"
+                                          SeriesField="series" Stack="True" Percent="True" Shape="Smooth" ShowLegend="True"
+                                          Title="流量来源占比" YFormat="{}{0:0}%" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="AreaStreamSection" Margin="0,0,0,32">
+                <TextBlock Text="区间面积与流图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="YField / Y1Field 给出每日最低 / 最高气温形成区间带；Symmetry 让各系列围绕中轴对称展开，像官网的流图。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntAreaChart x:Name="AreaRangeChart" Height="240" XField="date" YField="low" Y1Field="high"
+                                          Shape="Smooth" FillOpacity="0.5" Title="两地温差区间" />
+                        <ant:AntAreaChart x:Name="AreaStreamChart" Height="240" Margin="0,20,0,0" XField="date" YField="value"
+                                          SeriesField="series" Symmetry="True" Shape="Smooth" Title="行业流入流图" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="AreaShapeSection" Margin="0,0,0,32">
+                <TextBlock Text="阶梯、缺口与数据点" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Shape 取 StepVh 得到阶梯面积；ConnectNulls=False 让缺失日期留出缺口；ShowPoint 在拐点画标记。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntAreaChart x:Name="AreaStepChart" Height="220" XField="date" YField="value" XDate="True"
+                                          Shape="StepVh" Gradient="True" Title="阶梯面积图" />
+                        <ant:AntAreaChart x:Name="AreaGapChart" Height="220" Margin="0,20,0,0" XField="date" YField="value" XDate="True"
+                                          Shape="Smooth" ConnectNulls="False" ShowPoint="True" Title="带缺口的面积图（每周缺两天）" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="AreaStackShapeSection" Margin="0,0,0,32">
+                <TextBlock Text="堆叠与分层堆叠" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Stack=True 累加各系列；FillOpacity 拉开层次，Gradient=True 给每层加竖向渐变，更像官网的分层堆叠。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntAreaChart x:Name="AreaStackChart" Height="220" XField="date" YField="value" XDate="True"
+                                          SeriesField="series" Stack="True" Shape="Smooth" FillOpacity="0.6" Title="堆叠面积图" />
+                        <ant:AntAreaChart x:Name="AreaLayerChart" Height="220" Margin="0,20,0,0" XField="date" YField="value" XDate="True"
+                                          SeriesField="series" Stack="True" Shape="Smooth" Gradient="True" FillOpacity="0.75"
+                                          LineThickness="1.5" Title="分层堆叠面积图" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="AreaIndustrySection" Margin="0,0,0,32">
+                <TextBlock Text="行业面积图与点击取值" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="多个行业按周堆叠、不做对称展开；点击图内任意位置通过 ElementClick 抛出行下标与数值。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntAreaChart x:Name="AreaIndustryChart" Height="240" XField="date" YField="value" XDate="True"
+                                          SeriesField="series" Stack="True" Shape="Smooth" FillOpacity="0.55" ShowLegend="True"
+                                          Title="行业流入" />
+                        <ant:AntAreaChart x:Name="AreaClickChart" Height="220" Margin="0,20,0,0" XField="date" YField="value" XDate="True"
+                                          Shape="Smooth" ShowPoint="True" ElementClick="OnAreaClick" Title="点击面积图取值" />
+                        <TextBlock x:Name="AreaClickTip" Text="点击上图任意位置取值" Style="{DynamicResource AntTextTertiary}"
+                                   FontSize="11" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <StackPanel x:Name="PieCategory" Margin="0,8,0,32">
+            <TextBlock Text="饼图 Pie" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="分类占比。InnerRadius 变环图并在中心写标题 / 数值，Rose 变玫瑰图，StartAngle / EndAngle 切四分之一圆，CornerRadius 圆角扇区，LabelPosition 切换内 / 外 / 蜘蛛标签。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="PieBasicSection" Margin="0,0,0,32">
+                <TextBlock Text="分类占比饼图与蜘蛛标签" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="官网示例数据 27 / 25 / 18 / 15 / 10 / 5。左图标签在扇区内部，右图用蜘蛛标签把类别和百分比引到外侧，避免小扇区文字压住。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntPieChart x:Name="PieInsideChart" Grid.Column="0" Height="300" CategoryField="type" ValueField="value"
+                                         LabelPosition="Inside" ShowPercent="True" Title="分类占比" />
+                        <ant:AntPieChart x:Name="PieSpiderChart" Grid.Column="1" Height="360" CategoryField="type" ValueField="value"
+                                         LabelPosition="Spider" ShowPercent="True" Title="蜘蛛标签" />
+                    </Grid>
+                </Border>
+            <StackPanel x:Name="RoseGroupedSection" Margin="0,0,0,32">
+                <TextBlock Text="分组玫瑰图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Grouped=True 把同一分类的角度再按系列均分，每个系列各用半径编码数值；与 Stack 的「同角度内径向堆叠」正好互补。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntPieChart x:Name="RoseGroupedChart" Height="320" CategoryField="type" ValueField="value" SeriesField="series"
+                                     Rose="True" Grouped="True" InnerRadius="0.3" LabelPosition="Hidden" ShowPercent="False" />
+                </Border>
+            </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="PieRingSection" Margin="0,0,0,32">
+                <TextBlock Text="环图、玫瑰图与四分之一圆" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="InnerRadius 留出中心并显示 CenterTitle / CenterValue；Rose 让扇区半径按数值变化；StartAngle -90 / EndAngle 0 只画四分之一。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntPieChart x:Name="PieDonutChart" Grid.Column="0" Height="260" CategoryField="type" ValueField="value"
+                                         InnerRadius="0.6" CornerRadius="6" CenterTitle="总计" CenterValue="100" LabelPosition="Hidden" Title="圆角环图" />
+                        <ant:AntPieChart x:Name="PieRoseChart" Grid.Column="1" Height="260" CategoryField="type" ValueField="value"
+                                         Rose="True" LabelPosition="Outside" Title="玫瑰图" />
+                        <ant:AntPieChart x:Name="PieQuarterChart" Grid.Column="2" Height="260" CategoryField="type" ValueField="value"
+                                         StartAngle="-90" EndAngle="0" InnerRadius="0.3" LabelPosition="Outside" Title="四分之一圆" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="RoseExtraSection" Margin="0,0,0,32">
+                <TextBlock Text="环形玫瑰图与堆叠玫瑰图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Rose 与 InnerRadius 组合得到环形玫瑰；再打开 Stack 并给 SeriesField，按人口段堆叠成带环的玫瑰。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntPieChart x:Name="RosePlainChart" Grid.Column="0" Height="260" CategoryField="type" ValueField="value" Rose="True" LabelPosition="Hidden" />
+                        <ant:AntPieChart x:Name="RoseRingChart" Grid.Column="1" Height="260" CategoryField="type" ValueField="value" Rose="True"
+                                         LabelPosition="Hidden" InnerRadius="0.45" CornerRadius="3" />
+                        <ant:AntPieChart x:Name="RoseStackChart" Grid.Column="2" Height="260" CategoryField="type" ValueField="value" SeriesField="series"
+                                         Rose="True" Stack="True" InnerRadius="0.3" LabelPosition="Hidden" ShowPercent="False" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="PieAdvancedSection" Margin="0,0,0,32">
+                <TextBlock Text="自定义标签、纹理填充、自定义提示框与双饼联动" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="LabelTemplate 用 {0} 类别 / {1} 数值 / {2} 百分比拼标签；Texture 给扇区铺斜线、点阵或网格；TooltipFormat 改提示框文字；LinkedGroup 让同组饼图悬停同一类别时互相高亮。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntPieChart x:Name="PieTemplateChart" Grid.Column="0" Height="280" CategoryField="type" ValueField="value"
+                                         LabelPosition="Outside" LabelTemplate="{}{0} · {1}" ShowLegend="False" />
+                        <ant:AntPieChart x:Name="PieTextureChart" Grid.Column="1" Height="280" CategoryField="type" ValueField="value"
+                                         Texture="Hatch" LabelPosition="Outside" InnerRadius="0.4" />
+                        <ant:AntPieChart x:Name="PieTooltipChart" Grid.Column="2" Height="280" CategoryField="type" ValueField="value"
+                                         TooltipFormat="{}{0}：{1}，占比 {2}%" LabelPosition="Outside" InnerRadius="0.4" />
+                    </Grid>
+                </Border>
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntPieChart x:Name="PieLinkLeft" Grid.Column="0" Height="280" CategoryField="type" ValueField="value"
+                                         InnerRadius="0.5" LinkedGroup="pie-link" ShowLegend="False" />
+                        <ant:AntPieChart x:Name="PieLinkRight" Grid.Column="1" Height="280" CategoryField="type" ValueField="value"
+                                         InnerRadius="0.5" LinkedGroup="pie-link" ShowLegend="False" Texture="Dots" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="RoseWindSection" Margin="0,0,0,32">
+                <TextBlock Text="风向与风速" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="等角玫瑰：EqualAngle=True 时每个风向占相同角度，只用半径编码风速，方向维度不会被数值大小抢走角度。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntPieChart x:Name="RoseWindChart" Height="520" CategoryField="dir" ValueField="speed"
+                                     Rose="True" EqualAngle="True" InnerRadius="0" LabelPosition="Spider" LabelTemplate="{}{0} {1} m/s" ShowLegend="False" />
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <!-- ================= 散点图大类 ================= -->
+        <StackPanel x:Name="ScatterCategory" Margin="0,8,0,32">
+            <TextBlock Text="散点图 Scatter" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="X / Y 两维数值分布。ColorField 按类别着色，SizeField 把第三维映射成气泡大小，ShapeField 多形状，Jitter 做单变量分布，ShowTrendLine 叠加线性趋势线，ZeroLine 画零值参考线。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="ScatterBasicSection" Margin="0,0,0,32">
+                <TextBlock Text="身高体重分布与趋势线" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="按性别着色的身高体重散点，ShowTrendLine 用最小二乘拟合一条虚线趋势。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntScatterChart x:Name="ScatterHeightChart" Height="320" XField="height" YField="weight" ColorField="gender"
+                                        ShowTrendLine="True" XTitle="身高 (cm)" YTitle="体重 (kg)" PointSize="6" Title="身高体重分布" />
+                </Border>
+            <StackPanel x:Name="ScatterExtraSection" Margin="0,0,0,32">
+                <TextBlock Text="对数气泡与堆叠散点" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="SizeLog=True 用对数压缩极端值，避免一个超大气泡吃掉全部差异；Stack=True 把同一 X 上的 Y 逐层累加，画出堆叠散点。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntScatterChart x:Name="ScatterLogChart" Grid.Column="0" Height="300" XField="gdp" YField="life" ColorField="continent"
+                                             SizeField="population" SizeLog="True" BubbleScale="1" Title="对数气泡" />
+                        <ant:AntScatterChart x:Name="ScatterStackChart" Grid.Column="1" Height="300" XField="x" YField="y" ColorField="series"
+                                             Stack="True" PointSize="7" XTitle="月份" YTitle="累计值" Title="堆叠散点" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="ScatterBubbleSection" Margin="0,0,0,32">
+                <TextBlock Text="气泡图与单变量分布" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="SizeField 把人口映射成气泡半径，ShapeField 按大洲切形状；只给 X 时 Jitter 让点在纵向随机散开，形成一维分布。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntScatterChart x:Name="ScatterBubbleChart" Height="280" XField="gdp" YField="life" ColorField="continent"
+                                             SizeField="population" ShapeField="shape" BubbleScale="1" Title="GDP · 寿命 · 人口" />
+                        <ant:AntScatterChart x:Name="ScatterJitterChart" Height="200" Margin="0,20,0,0" XField="score" Jitter="True"
+                                             ColorField="grade" PointSize="6" Title="单变量分数分布" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="ScatterLabelSection" Margin="0,0,0,32">
+                <TextBlock Text="带标签的散点图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="LabelField 指向姓名，ShowLabel 在每个点上方写一行小字；点密集时可只给重点样本加标签。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntScatterChart x:Name="ScatterLabelChart" Height="300" XField="height" YField="weight" ColorField="gender"
+                                         LabelField="name" ShowLabel="True" XTitle="身高 cm" YTitle="体重 kg" />
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="ScatterColorSection" Margin="0,0,0,32">
+                <TextBlock Text="按值着色" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="ColorByValue=True 把 ColorField 当连续数值，用蓝→黄→红色阶映射，右上角给出色标与取值范围；对比分类着色的离散色块。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntScatterChart x:Name="ScatterColorChart" Height="320" XField="height" YField="weight"
+                                             ColorField="score" ColorByValue="True" XTitle="身高 (cm)" YTitle="体重 (kg)" />
+                        <ant:AntScatterChart x:Name="ScatterColorBubble" Height="320" Margin="0,16,0,0"
+                                             XField="height" YField="weight" ColorField="score" ColorByValue="True"
+                                             SizeField="score" BubbleScale="0.9" XTitle="身高 (cm)" YTitle="体重 (kg)" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ================= 漏斗图大类 ================= -->
+        <StackPanel x:Name="FunnelCategory" Margin="0,8,0,32">
+            <TextBlock Text="漏斗图 Funnel" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="逐级递减的流程转化。宽度按数值缩放，标注每级数值和相对上一级的转化率；Pyramid 收成金字塔，Orientation 横排，SeriesField 做两个站点的镜像对比。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="FunnelSection" Margin="0,0,0,32">
+                <TextBlock Text="简历筛选漏斗与镜像对比" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="官网示例：浏览 253 → 打开 151 → interested 113 → applied 87 → passed 59。右侧用 SeriesField 把站点 1 / 站点 2 左右对称排列。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntFunnelChart x:Name="ResumeFunnel" Grid.Column="0" Height="300" LabelField="stage" ValueField="number" Pyramid="True" />
+                        <ant:AntFunnelChart x:Name="MirrorFunnel" Grid.Column="1" Height="300" LabelField="stage" ValueField="number" SeriesField="site" Orientation="Horizontal" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="FunnelShapeSection" Margin="0,0,0,32">
+                <TextBlock Text="转化漏斗与横向漏斗" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Pyramid=False 画逐级收窄的转化漏斗；Orientation=Horizontal 把漏斗横过来，标签落在条末端。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntFunnelChart x:Name="FunnelBasicChart" Grid.Column="0" Height="280" LabelField="stage" ValueField="number" ShowPercent="True" />
+                        <ant:AntFunnelChart x:Name="FunnelHorizontalChart" Grid.Column="1" Height="280" LabelField="stage" ValueField="number"
+                                            Orientation="Horizontal" ShowPercent="True" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ================= 热力图大类 ================= -->
+        <StackPanel x:Name="HeatmapCategory" Margin="0,8,0,32">
+            <TextBlock Text="热力图 Heatmap" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="两维类别 + 数值映射颜色。Shape 切方块 / 圆点，SizeByValue 让标记大小也随数值变化，LowBrush / HighBrush 定义色阶两端。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="HeatmapSection" Margin="0,0,0,32">
+                <TextBlock Text="一周 24 小时活跃度" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="横轴星期、纵轴小时，颜色越深活跃度越高；右图改用圆点并按数值缩放半径。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntHeatmap x:Name="HourHeatmap" Grid.Column="0" Height="360" XField="weekday" YField="hour" ValueField="value" />
+                        <ant:AntHeatmap x:Name="CircleHeatmap" Grid.Column="1" Height="360" XField="weekday" YField="hour" ValueField="value"
+                                        Shape="Circle" SizeByValue="True" />
+                    </Grid>
+                </Border>
+            <StackPanel x:Name="HeatmapShapeSection" Margin="0,0,0,32">
+                <TextBlock Text="三角 / 菱形 / 六边形标记" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Shape 支持 Rect / Circle / Triangle / Diamond / Hexagon，多边形按格子中心画正多边形，面积随格子缩放。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntHeatmap x:Name="HeatTriangle" Grid.Column="0" Height="260" XField="weekday" YField="hour" ValueField="value" Shape="Triangle" Title="三角" />
+                        <ant:AntHeatmap x:Name="HeatDiamond" Grid.Column="1" Height="260" XField="weekday" YField="hour" ValueField="value" Shape="Diamond" Title="菱形" />
+                        <ant:AntHeatmap x:Name="HeatHexagon" Grid.Column="2" Height="260" XField="weekday" YField="hour" ValueField="value" Shape="Hexagon" Title="六边形" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="HeatmapCalendarSection" Margin="0,0,0,32">
+                <TextBlock Text="连续色阶与日历热力图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="LowBrush / HighBrush 之间按数值连续插值，数值跨度越大颜色差异越明显；日历版把横轴换成周序号，纵轴仍是星期。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntHeatmap x:Name="ContinuousHeatmap" Height="220" XField="weekday" YField="hour" ValueField="value"
+                                        LowBrush="#E6F4FF" HighBrush="#0958D9" Title="连续色阶（浅蓝 → 深蓝）" />
+                        <ant:AntHeatmap x:Name="CalendarHeatmap" Height="200" Margin="0,20,0,0" XField="week" YField="weekday" ValueField="value"
+                                        Shape="Circle" SizeByValue="True" Title="日历热力图（12 周 × 7 天）" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <!-- ================= 直方图大类 ================= -->
+        <StackPanel x:Name="HistogramCategory" Margin="0,8,0,32">
+            <TextBlock Text="直方图 Histogram" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="对连续数值自动分箱统计频数。BinCount 指定箱数或 BinWidth 指定组距；ColorField 分组后可 Stack 堆叠或并排。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="HistogramSection" Margin="0,0,0,32">
+                <TextBlock Text="身高分布直方图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="200 条身高样本按 10 组分箱，显示每箱频数；右图按性别分组并排。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntHistogram x:Name="HeightHistogram" Grid.Column="0" Height="300" ValueField="height" BinCount="10" Title="身高分布" />
+                        <ant:AntHistogram x:Name="GenderHistogram" Grid.Column="1" Height="300" ValueField="height" ColorField="gender" BinCount="10" Title="按性别分组" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="HistogramBinSection" Margin="0,0,0,32">
+                <TextBlock Text="自定义组距" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="BinWidth 直接给定组距（厘米），不给时退回 BinCount 自动分箱；组距越小柱子越密。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntHistogram x:Name="HistWideBinChart" Grid.Column="0" Height="240" ValueField="height" BinWidth="10" Title="组距 10cm" />
+                        <ant:AntHistogram x:Name="HistNarrowBinChart" Grid.Column="1" Height="240" ValueField="height" BinWidth="2" Title="组距 2cm" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <!-- ================= 水波图大类 ================= -->
+        <StackPanel x:Name="LiquidCategory" Margin="0,8,0,32">
+            <TextBlock Text="水波图 Liquid" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="Percent 控制水位，两层正弦波相位错开形成流动效果；Shape 切圆形 / 矩形 / 水滴形，Fill / Background / Outline 自定义配色。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="LiquidSection" Margin="0,0,0,32">
+                <TextBlock Text="圆形、矩形与水滴形水波" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <ant:AntLiquid x:Name="CircleLiquid" Width="200" Height="200" Percent="0.6" />
+                        <ant:AntLiquid x:Name="RectLiquid" Width="260" Height="140" Margin="24,0,24,0" Percent="0.76" Shape="Rect"
+                                       Fill="#5AD8A6" Background="#F0FCF6" Outline="#5AD8A6" />
+                        <ant:AntLiquid x:Name="DropLiquid" Width="200" Height="200" Percent="0.45" Shape="Drop"
+                                       Fill="#6DC8EC" Background="#EAF7FC" Outline="#6DC8EC" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="LiquidStarSection" Margin="0,0,0,32">
+                <TextBlock Text="星形水波图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Shape 取 Star 时外轮廓是五角星，水波仍按百分比涨落，超出轮廓的部分被裁剪。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntLiquid x:Name="LiquidStarChart" Grid.Column="0" Height="220" Percent="0.66" Shape="Star" Fill="#F6BD16" />
+                        <ant:AntLiquid x:Name="LiquidStarBgChart" Grid.Column="1" Height="220" Percent="0.42" Shape="Star" Fill="#5B8FF9" Background="#E6F4FF" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ================= 仪表盘大类 ================= -->
+        <StackPanel x:Name="GaugeCategory" Margin="0,8,0,32">
+            <TextBlock Text="仪表盘 Gauge" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="单值进度表盘。AntGauge 提供 270° 轨道 + 进度弧 + 刻度 + 指针，支持 ShowMarker 圆点标记、Title 说明文字、值变化缓动。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="GaugeSection" Margin="0,0,0,32">
+                <TextBlock Text="指针得分与圆点标记" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <ant:AntGauge x:Name="ScoreGauge" Size="220" Value="72" Max="100" Title="综合评分" ShowNeedle="True" ShowMarker="True" />
+                        <ant:AntGauge x:Name="RatioGauge" Size="220" Value="0.86" Max="1" Min="0" Title="完成率" ValueFormat="{}{0:0.00}" ShowNeedle="False" ShowMarker="True" SweepAngle="180" StartAngle="180" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="GaugeExtraSection" Margin="0,0,0,32">
+                <TextBlock Text="分段、渐变与自绘指针" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="SegmentBreaks 按阈值把轨道切成多段彩色弧；GradientProgress 让进度弧由浅到深渐变；NeedleStyle 切换刀片 / 细线 / 圆头短棒三种指针。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <ant:AntGauge x:Name="SegmentGauge" Size="220" Value="72" Max="100" Title="分段仪表盘"
+                                      SegmentBreaks="60,80" ShowNeedle="True" />
+                        <ant:AntGauge x:Name="GradientGauge" Size="220" Value="66" Max="100" Title="渐变仪表盘"
+                                      GradientProgress="True" ShowNeedle="False" ShowMarker="True" />
+                        <ant:AntGauge x:Name="NeedleGauge" Size="220" Value="58" Max="100" Title="自绘指针"
+                                      NeedleStyle="Line" ProgressThickness="16" TrackThickness="16" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ================= 雷达图大类 ================= -->
+        <StackPanel x:Name="RadarCategory" Margin="0,8,0,32">
+            <TextBlock Text="雷达图 Radar" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="多维能力对比。PolygonGrid 多边形网格或圆形网格，Smooth 平滑轮廓，LayeredFill 分层底色，多系列叠加。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="RadarSection" Margin="0,0,0,32">
+                <TextBlock Text="六维能力与季节气温" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="左图多边形网格对比两个人的六项能力；右图平滑轮廓展示两地四季气温，Max 固定为 40。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntRadarChart x:Name="SkillRadar" Grid.Column="0" Height="340" NameField="name" SeriesField="series" ValueField="value"
+                                           PolygonGrid="True" Title="能力评估" />
+                        <ant:AntRadarChart x:Name="TempRadar" Grid.Column="1" Height="340" NameField="name" SeriesField="series" ValueField="value"
+                                           Smooth="True" PolygonGrid="False" Max="40" LayeredFill="True" Title="季节气温" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="RadarShapeSection" Margin="0,0,0,32">
+                <TextBlock Text="多边形网格、分层底色与平滑" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="PolygonGrid 把圆网格换成多边形；LayeredFill 让每个系列各铺一层半透明底色；Smooth 把折线换成平滑曲线。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntRadarChart x:Name="RadarPolygonChart" Grid.Column="0" Height="260" NameField="name" SeriesField="series" ValueField="value" PolygonGrid="True" />
+                        <ant:AntRadarChart x:Name="RadarLayerChart" Grid.Column="1" Height="260" NameField="name" SeriesField="series" ValueField="value" LayeredFill="True" />
+                        <ant:AntRadarChart x:Name="RadarSmoothChart" Grid.Column="2" Height="260" NameField="name" SeriesField="series" ValueField="value" Smooth="True" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ================= 玉珏图大类 ================= -->
+        <StackPanel x:Name="RadialBarCategory" Margin="0,8,0,32">
+            <TextBlock Text="玉珏图 RadialBar" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="用同心弧长比较各类别占比。ShowTrack 画底轨，ColorByValue 按数值分段着色，Stack 用 SeriesField 把多段弧接在同一条上。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="RadialBarSection" Margin="0,0,0,32">
+                <TextBlock Text="底轨、按值着色与堆叠玉珏图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntRadialBarChart x:Name="TrackRadial" Grid.Column="0" Height="300" ShowTrack="True" Title="底轨" />
+                        <ant:AntRadialBarChart x:Name="ValueRadial" Grid.Column="1" Height="300" ColorByValue="True" Sweep="360" Title="按值着色" />
+                        <ant:AntRadialBarChart x:Name="StackRadial" Grid.Column="2" Height="300" Stack="True" SeriesField="series" ShowTrack="True" Title="堆叠" />
+                    </Grid>
+                </Border>
+            <StackPanel x:Name="RadialBarGroupedSection" Margin="0,0,0,32">
+                <TextBlock Text="同环分组玉珏图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Grouped=True 让同一环上的多个系列按半径并排而不是首尾相接，适合比较同一条目内部构成。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntRadialBarChart x:Name="GroupedRadial" Height="300" SeriesField="series" Grouped="True" BarWidth="26" ShowTrack="True" />
+                </Border>
+            </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="RadialBarExtraSection" Margin="0,0,0,32">
+                <TextBlock Text="圆角、固定条宽与运动目标进度环" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="CornerRadius 让条端收圆；BarWidth 固定条宽避免随环数变化忽粗忽细；Motion 配合 TargetValue 让条从 0 生长到目标并标出目标位置。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntRadialBarChart x:Name="RoundRadial" Grid.Column="0" Height="300" CornerRadius="6" ShowTrack="True" BarWidth="14" Title="圆角" />
+                        <ant:AntRadialBarChart x:Name="FixedWidthRadial" Grid.Column="1" Height="300" BarWidth="8" ShowTrack="True" Title="固定条宽" />
+                        <ant:AntRadialBarChart x:Name="MotionRadial" Grid.Column="2" Height="300" Motion="True" TargetValue="520" ShowTrack="True" BarWidth="16" Title="运动目标" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <!-- ================= 瀑布图大类 ================= -->
+        <StackPanel x:Name="WaterfallCategory" Margin="0,8,0,32">
+            <TextBlock Text="瀑布图 Waterfall" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="每期增减用悬浮柱表示，上升绿、下降红，TotalField 标记的总量行画整柱；ShowConnectors 用虚线把相邻柱的累计值连起来。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="WaterfallSection" Margin="0,0,0,32">
+                <TextBlock Text="月度收支累计变化" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntWaterfallChart x:Name="BudgetWaterfall" Height="320" XField="month" YField="change" TotalField="total"
+                                           ShowConnectors="True" Title="月度收支" />
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="WaterfallReverseSection" Margin="0,0,0,32">
+                <TextBlock Text="反向连接线" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="同样一份收支数据，ReverseConnectors 让连接线从每段的末端（下方）引到下一段，看起来像沿累计值「往回」走。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntWaterfallChart x:Name="WaterfallReverseChart" Height="300" XField="month" YField="change" TotalField="total"
+                                           ShowConnectors="True" ReverseConnectors="True" ShowLabel="True" Title="反向连接线瀑布图" />
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ================= 子弹图大类 ================= -->
+        <StackPanel x:Name="BulletCategory" Margin="0,8,0,32">
+            <TextBlock Text="子弹图 Bullet" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="分档背景区间 + 实际值条 + 目标竖线。Ranges 定义分档阈值，Vertical 切成纵向排布。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="BulletSection" Margin="0,0,0,32">
+                <TextBlock Text="满意度与目标（横向 / 纵向）" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntBulletChart x:Name="HBullet" Grid.Column="0" Height="240" TitleField="title" ValueField="value" TargetField="target"
+                                            Ranges="60,80,100" Title="满意度" />
+                        <ant:AntBulletChart x:Name="VBullet" Grid.Column="1" Height="240" Vertical="True" TitleField="title" ValueField="value" TargetField="target"
+                                            Ranges="60,80,100" Title="纵向" />
+                    </Grid>
+                </Border>
+            <StackPanel x:Name="BulletPaletteSection" Margin="0,0,0,32">
+                <TextBlock Text="按行配色的子弹图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Palette 给每行分配一种颜色，适合把多行指标并排对比而不是统一单色。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntBulletChart x:Name="PaletteBullet" Height="260" TitleField="title" ValueField="value" TargetField="target"
+                                        Palette="#5B8FF9,#5AD8A6,#F6BD16,#E8684A" />
+                </Border>
+            </StackPanel>
+            </StackPanel>
+            <StackPanel x:Name="BulletExtraSection" Margin="0,0,0,32">
+                <TextBlock Text="多区间与自定义样式" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Ranges 给多段阈值画分档底色，ValueBrush / TargetBrush / ValueFormat 换实际值条、目标线与数值格式；Palette 让每行各用一色。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntBulletChart x:Name="BulletStyleChart" Height="300" TitleField="title" ValueField="value"
+                                            TargetField="target" Ranges="40,70,100" Max="110"
+                                            ValueBrush="#722ED1" TargetBrush="#FA541C" ValueFormat="{}{0} 分" />
+                        <ant:AntBulletChart x:Name="BulletGroupedChart" Height="300" Margin="0,16,0,0" TitleField="title"
+                                            ValueField="value" TargetField="target" Ranges="30,60,90" Max="100" ShowLabel="False" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ================= 对称条形图大类 ================= -->
+        <StackPanel x:Name="BidirectionalCategory" Margin="0,8,0,32">
+            <TextBlock Text="对称条形图 BidirectionalBar" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="以中轴为基线左右各画一组条，适合对比两个相关指标（如耕地面积 vs 转基因面积）。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="BidirectionalSection" Margin="0,0,0,32">
+                <TextBlock Text="耕地 vs 转基因种植面积" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntBidirectionalBarChart x:Name="LandBiBar" Height="320" LabelField="country" LeftField="arable" RightField="gm"
+                                                  LeftName="耕地面积" RightName="转基因面积" ValueFormat="{}{0:#,0}" Title="各国耕地 vs 转基因面积（万公顷）" />
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="BidirectionalVerticalSection" Margin="0,0,0,32">
+                <TextBlock Text="纵向双向条形图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Vertical 把中轴转成横线：左侧系列向上、右侧系列向下，类别名落在底部，适合类别少、数值对比强的场景。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntBidirectionalBarChart x:Name="LandBiBarVertical" Height="320" LabelField="country" LeftField="arable"
+                                                 RightField="gm" LeftName="耕地面积" RightName="转基因作物" Vertical="True" ShowLabel="True" />
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ================= 双轴图大类 ================= -->
+        <StackPanel x:Name="DualAxesCategory" Margin="0,8,0,32">
+            <TextBlock Text="双轴图 DualAxes" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="柱用左轴、折线用右轴。ColumnFields / LineFields 可各给多个字段；StackColumns 堆叠柱，Smooth 平滑折线，ShowLabel 显示柱顶数值。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="DualAxesSection" Margin="0,0,0,32">
+                <TextBlock Text="访问量柱 + 转化率曲线" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntDualAxesChart x:Name="PvUvDual" Height="320" XField="date" ColumnFields="pv,uv" LineFields="rate"
+                                          Smooth="True" ShowLabel="False" LeftTitle="访问量" RightTitle="转化率" Title="访问量与转化率" />
+                </Border>
+            <StackPanel x:Name="DualAxesPercentSection" Margin="0,0,0,32">
+                <TextBlock Text="百分比柱与区间柱" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="PercentColumns 把每根堆叠柱归一到 100%，左轴自动切到 0~100；RangeFields 给低/高两个字段，柱子只在两者之间浮动。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntDualAxesChart x:Name="DualPercentChart" Grid.Column="0" Height="300" XField="date"
+                                              ColumnFields="pv,uv" LineFields="rate" StackColumns="True" PercentColumns="True" Smooth="True" Title="百分比柱 + 折线" />
+                        <ant:AntDualAxesChart x:Name="DualRangeChart" Grid.Column="1" Height="300" XField="month"
+                                              RangeFields="low,high" LineFields="rate" Smooth="True" Title="区间柱 + 折线" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="DualAxesParetoSection" Margin="0,0,0,32">
+                <TextBlock Text="帕累托图与多系列双轴" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Pareto=True 把柱按数值降序排列，并叠一条累计占比折线（右轴固定 0~100），能直接读出「前几项占八成」；右图两柱两线同屏，左轴看柱、右轴看两条比率线。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntDualAxesChart x:Name="ParetoChart" Grid.Column="0" Height="300" XField="date"
+                                              ColumnFields="pv" Pareto="True" Smooth="True" Title="帕累托：渠道贡献" />
+                        <ant:AntDualAxesChart x:Name="DualFourSeriesChart" Grid.Column="1" Height="300" XField="date"
+                                              ColumnFields="pv,uv" LineFields="rate,conv" Smooth="True" Title="两柱两线" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="DualAxesVariantsSection" Margin="0,0,0,32">
+                <TextBlock Text="柱线组合的更多搭配" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="ColumnFields / LineFields 任意组合：单柱多折线、分组柱 + 折线、堆叠柱 + 折线、纯双折线；StackColumns 打开堆叠，Smooth 控制曲线。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <ant:AntDualAxesChart x:Name="DualSingleChart" Grid.Column="0" Height="240" XField="date" ColumnFields="pv"
+                                                  LineFields="rate" LeftTitle="人数" RightTitle="比率" Smooth="True" Title="柱线双轴图" />
+                            <ant:AntDualAxesChart x:Name="DualGroupChart" Grid.Column="1" Height="240" XField="date" ColumnFields="pv,uv"
+                                                  LineFields="rate" LeftTitle="人数" RightTitle="比率" Smooth="True" Title="分组柱 + 折线" />
+                        </Grid>
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <ant:AntDualAxesChart x:Name="DualStackChart" Grid.Column="0" Height="240" XField="date" ColumnFields="pv,uv"
+                                                  LineFields="rate" StackColumns="True" LeftTitle="人数" RightTitle="比率" Title="堆叠柱 + 折线" />
+                            <ant:AntDualAxesChart x:Name="DualLinesChart" Grid.Column="1" Height="240" XField="date" ColumnFields=""
+                                                  LineFields="pv,uv" LeftTitle="人数" RightTitle="人数" Smooth="True" Title="双轴双折线" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="DualAxesMoreSection" Margin="0,0,0,32">
+                <TextBlock Text="堆叠柱与更多组合" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="同一控件用 ColumnFields / LineFields / StackColumns / Smooth / ShowLabel / 轴标题 拼出官方剩余的组合演示。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntDualAxesChart x:Name="DualStackLines" Height="320" XField="date"
+                                              ColumnFields="pv,uv" LineFields="rate" StackColumns="True"
+                                              LeftTitle="访问量" RightTitle="转化率" />
+                        <ant:AntDualAxesChart x:Name="DualLabelColumn" Height="320" Margin="0,16,0,0" XField="date"
+                                              ColumnFields="pv" LineFields="rate" ShowLabel="True" />
+                        <ant:AntDualAxesChart x:Name="DualSmoothLines" Height="320" Margin="0,16,0,0" XField="date"
+                                              ColumnFields="pv" LineFields="rate" Smooth="True" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="DualAxesComboSection" Margin="0,0,0,32">
+                <TextBlock Text="多柱双线与百分比柱双线" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="左轴放 3 个柱系列、右轴放 2 条折线；PercentColumns 把柱换算成占比（左轴固定 0~100），折线仍走右轴。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntDualAxesChart x:Name="DualThreeColTwoLine" Grid.Column="0" Height="300" XField="x"
+                                              ColumnFields="a,b,c" LineFields="p,q" Title="三柱 + 双线" />
+                        <ant:AntDualAxesChart x:Name="DualPercentTwoLine" Grid.Column="1" Height="300" XField="x"
+                                              ColumnFields="a,b,c" LineFields="p,q" PercentColumns="True" StackColumns="True"
+                                              Title="百分比柱 + 双线" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="DualAxesRangeSection" Margin="0,0,0,32">
+                <TextBlock Text="区间柱与标签柱的四种组合" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="RangeFields 用 low/high 两列画出区间柱；可与普通柱、双折线、ShowLabel 叠在一起，也可以退化成一柱一线的极简双轴。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntDualAxesChart x:Name="DualRangeTwoLine" Grid.Row="0" Grid.Column="0" Height="260" XField="x"
+                                              RangeFields="low,high" LineFields="p,q" Title="区间柱 + 双线" />
+                        <ant:AntDualAxesChart x:Name="DualGroupRange" Grid.Row="0" Grid.Column="1" Height="260" XField="x"
+                                              ColumnFields="a,b" RangeFields="low,high" Title="分组柱 + 区间柱" />
+                        <ant:AntDualAxesChart x:Name="DualLabelRange" Grid.Row="1" Grid.Column="0" Height="260" XField="x"
+                                              RangeFields="low,high" LineFields="q" ShowLabel="True" Smooth="True"
+                                              Title="标签区间柱 + 平滑线" />
+                        <ant:AntDualAxesChart x:Name="DualSimple" Grid.Row="1" Grid.Column="1" Height="260" XField="x"
+                                              ColumnFields="a" LineFields="p" Title="单柱 + 单线" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="DualAxesTripleSection" Margin="0,0,0,32">
+                <TextBlock Text="三轴：温度 / 降水 / 风速" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="ThirdLineFields 打开第三条轴：左轴给柱（降水量），右轴给第一组折线（温度），最右一列虚线刻度给第三组（风速），三个量纲互不挤压。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntDualAxesChart x:Name="DualTripleAxis" Height="320" XField="x" ColumnFields="rain"
+                                          LineFields="temp" ThirdLineFields="wind" LeftTitle="降水 mm" RightTitle="温度 ℃"
+                                          ThirdTitle="风速 m/s" Title="三轴气象图" />
+                </Border>
+            </StackPanel>            <StackPanel x:Name="DualAxesStackSection" Margin="0,0,0,32">
+                <TextBlock Text="堆叠 + 区间 + 多折线的混合" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="同一张图里同时启用 StackColumns、RangeFields 与两条折线；也有「只给折线不给柱」的退化形态，此时右轴独占，左轴按折线范围兜底。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntDualAxesChart x:Name="DualStackRangeLines" Grid.Row="0" Grid.Column="0" Height="260" XField="x"
+                                              ColumnFields="a,b" StackColumns="True" RangeFields="low,high"
+                                              LineFields="p,q" Title="堆叠柱 + 区间 + 双线" />
+                        <ant:AntDualAxesChart x:Name="DualTripleLine" Grid.Row="0" Grid.Column="1" Height="260" XField="x"
+                                              ColumnFields="a" LineFields="p,q,rate" Title="单柱 + 三折线" />
+                        <ant:AntDualAxesChart x:Name="DualLinesOnly" Grid.Row="1" Grid.Column="0" Height="260" XField="x"
+                                              LineFields="p,q" Smooth="True" Title="纯双折线（无柱）" />
+                        <ant:AntDualAxesChart x:Name="DualPercentSingle" Grid.Row="1" Grid.Column="1" Height="260" XField="x"
+                                              ColumnFields="a,b" PercentColumns="True" StackColumns="True" LineFields="q" Title="百分比堆叠 + 单线" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <!-- ================= 迷你图大类 ================= -->
+        <StackPanel x:Name="TinyCategory" Margin="0,8,0,32">
+            <TextBlock Text="迷你图 Tiny" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="表格或卡片里的小型趋势图。Kind 切换面积 / 折线 / 柱 / 进度条 / 进度环 / 带数值的进度环，ShowReference 画参考线。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="TinySection" Margin="0,0,0,32">
+                <TextBlock Text="迷你面积 / 折线 / 柱与进度" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <ant:AntTinyChart x:Name="TinyArea" Grid.Column="0" Height="48" Kind="Area" ShowReference="True" ReferenceValue="60" />
+                        <ant:AntTinyChart x:Name="TinyLine" Grid.Column="1" Height="48" Kind="Line" Color="#E8684A" />
+                        <ant:AntTinyChart x:Name="TinyColumn" Grid.Column="2" Height="48" Kind="Column" Color="#5AD8A6" />
+                        <ant:AntTinyChart x:Name="TinyProgress" Grid.Column="3" Height="48" Kind="Progress" Value="64" />
+                        <ant:AntTinyChart x:Name="TinyRing" Grid.Column="4" Height="48" Kind="RingProgress" Value="274" Max="400" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="面积 + 参考线" Style="{DynamicResource AntTextTertiary}" FontSize="11" HorizontalAlignment="Center" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="折线" Style="{DynamicResource AntTextTertiary}" FontSize="11" HorizontalAlignment="Center" />
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="柱" Style="{DynamicResource AntTextTertiary}" FontSize="11" HorizontalAlignment="Center" />
+                        <TextBlock Grid.Row="1" Grid.Column="3" Text="进度条" Style="{DynamicResource AntTextTertiary}" FontSize="11" HorizontalAlignment="Center" />
+                        <TextBlock Grid.Row="1" Grid.Column="4" Text="进度环" Style="{DynamicResource AntTextTertiary}" FontSize="11" HorizontalAlignment="Center" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="TinyRefSection" Margin="0,0,0,32">
+                <TextBlock Text="浅色面积与参考线" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Color 取浅色就是官网的浅色迷你图；ShowReference + ReferenceValue 按数值坐标画一条参考虚线。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="浅色面积图 · Kind = Area · Color 取浅蓝" Style="{DynamicResource AntTextTertiary}" FontSize="11" />
+                        <ant:AntTinyChart x:Name="TinyLightChart" Height="90" Margin="0,4,0,0" Kind="Area" Color="#BFD3FF" ShowReference="False" />
+                        <TextBlock Text="折线 + 参考线 55 · ShowReference / ReferenceValue（数值坐标）" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,16,0,0" />
+                        <ant:AntTinyChart x:Name="TinyRefLineChart" Height="90" Margin="0,4,0,0" Kind="Line" Color="#5B8FF9" ShowReference="True" ReferenceValue="55" />
+                        <TextBlock Text="柱 + 参考线 50" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,16,0,0" />
+                        <ant:AntTinyChart x:Name="TinyRefColumnChart" Height="90" Margin="0,4,0,0" Kind="Column" Color="#5AD8A6" ShowReference="True" ReferenceValue="50" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <!-- ================= 层次关系图大类 ================= -->
+        <StackPanel x:Name="HierarchyCategory" Margin="0,8,0,32">
+            <TextBlock Text="层次关系图 Treemap / Sunburst / Sankey / CirclePacking" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="层级数据统一用 NameField / ValueField / ParentField 描述（Parent 为空即顶层），矩形树图、旭日图、圆形打包共用这一套模型；桑基图用 SourceField → TargetField 描述流向。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="TreemapSection" Margin="0,0,0,32">
+                <TextBlock Text="矩形树图与旭日图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntTreemap x:Name="BudgetTreemap" Grid.Column="0" Height="320" NameField="name" ValueField="value" ParentField="parent" />
+                        <ant:AntSunburst x:Name="BudgetSunburst" Grid.Column="1" Height="320" NameField="name" ValueField="value" ParentField="parent" />
+                    </Grid>
+                </Border>
+            <StackPanel x:Name="HierarchyDrillSection" Margin="0,0,0,32">
+                <TextBlock Text="树图 / 旭日图下钻" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="点方块或扇区把 RootName 切到该节点深入一层，点空白或圆心回到根；右图 ColorByParent 让子扇区继承父色深浅，LabelOutside 把标签引到图外。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntTreemap x:Name="DrillTreemap" Grid.Column="0" Height="340" NameField="name" ValueField="value" ParentField="parent" />
+                        <ant:AntSunburst x:Name="DrillSunburst" Grid.Column="1" Height="340" NameField="name" ValueField="value" ParentField="parent"
+                                         ColorByParent="True" LabelOutside="True" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="SunburstMultiSection" Margin="0,0,0,32">
+                <TextBlock Text="旭日图多级下钻" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="RootName 支持「住宿/房租」这样的路径：点扇区会把节点名追加到路径上再往里一层，点圆心退回上一级。左图停在根，右图预设停在「住宿」。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntSunburst x:Name="MultiSunburstRoot" Grid.Column="0" Height="360" NameField="name" ValueField="value" ParentField="parent"
+                                         ColorByParent="True" LabelOutside="True" />
+                        <ant:AntSunburst x:Name="MultiSunburstDrill" Grid.Column="1" Height="360" NameField="name" ValueField="value" ParentField="parent"
+                                         ColorByParent="True" LabelOutside="True" RootName="住宿" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="SankeySection" Margin="0,0,0,32">
+                <TextBlock Text="桑基图与圆形打包" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="桑基图按来源分列着色，带宽度即流量；圆形打包把分组画成大圆、子项画成小圆。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntSankeyChart x:Name="EnergySankey" Grid.Column="0" Height="340" SourceField="source" TargetField="target" ValueField="value" />
+                        <ant:AntCirclePacking x:Name="BudgetPacking" Grid.Column="1" Height="340" NameField="name" ValueField="value" ParentField="parent" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="HierarchyExtraSection" Margin="0,0,0,32">
+                <TextBlock Text="圆形打包间距与旭日扇区强调" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="CirclePacking.Padding 控制子圆之间的最小间隙；Sunburst.SelectedName 指定要强调的节点，其余扇区自动降透明度，用来做分类下钻的视觉引导。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <ant:AntCirclePacking x:Name="PackingTightChart" Grid.Column="0" Height="300" NameField="name" ValueField="value" ParentField="parent" Padding="2" />
+                            <ant:AntCirclePacking x:Name="PackingLooseChart" Grid.Column="1" Height="300" NameField="name" ValueField="value" ParentField="parent" Padding="16" />
+                        </Grid>
+                        <ant:AntSunburst x:Name="SunburstHighlightChart" Height="300" Margin="0,16,0,0" NameField="name" ValueField="value" ParentField="parent" SelectedName="餐饮" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="SankeySortSection" Margin="0,0,0,32">
+                <TextBlock Text="节点排序与连线配色" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="SortByValue 让每列节点按流量从大到小排；LinkColorByTarget 把连线颜色换成目标节点色，用来区分「去向」。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntSankeyChart x:Name="SankeyPlainChart" Grid.Column="0" Height="300" SourceField="source" TargetField="target" ValueField="value" />
+                        <ant:AntSankeyChart x:Name="SankeySortedChart" Grid.Column="1" Height="300" SourceField="source" TargetField="target" ValueField="value"
+                                            SortByValue="True" LinkColorByTarget="True" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ================= 词云与韦恩图大类 ================= -->
+        <StackPanel x:Name="WordCategory" Margin="0,8,0,32">
+            <TextBlock Text="词云 WordCloud 与韦恩图 Venn" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="词云按权重缩放字号并用螺旋避让排布；韦恩图用 2～3 个半透明圆表示集合交叠，交集数值由 IntersectionAB / ABC 等属性给出。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="WordCloudSection" Margin="0,0,0,32">
+                <TextBlock Text="关键词词云" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntWordCloud x:Name="TopicWordCloud" Height="300" WordField="word" ValueField="weight" MaxFontSize="52" />
+                </Border>
+            <StackPanel x:Name="WordMaskSection" Margin="0,0,0,32">
+                <TextBlock Text="词云轮廓遮罩" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Mask 指定落点轮廓：Circle / Heart / Star / Diamond，落在轮廓外的词会被丢弃，从而拼出图形。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="1*" />
+                            <RowDefinition Height="1*" />
+                        </Grid.RowDefinitions>
+                        <ant:AntWordCloud x:Name="WordMaskCircle" Grid.Row="0" Grid.Column="0" Height="200" WordField="word" ValueField="weight" MaxFontSize="30" Mask="Circle" />
+                        <ant:AntWordCloud x:Name="WordMaskHeart" Grid.Row="0" Grid.Column="1" Height="200" WordField="word" ValueField="weight" MaxFontSize="30" Mask="Heart" />
+                        <ant:AntWordCloud x:Name="WordMaskStar" Grid.Row="1" Grid.Column="0" Height="200" WordField="word" ValueField="weight" MaxFontSize="30" Mask="Star" />
+                        <ant:AntWordCloud x:Name="WordMaskDiamond" Grid.Row="1" Grid.Column="1" Height="200" WordField="word" ValueField="weight" MaxFontSize="30" Mask="Diamond" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="VennInteractiveSection" Margin="0,0,0,32">
+                <TextBlock Text="韦恩图悬停高亮" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Interactive=True 后鼠标移到任一圆内会提亮该集合、压暗其余区域，用来强调交叠关系。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntVennChart x:Name="InteractiveVenn" Height="320" Interactive="True" IntersectionAB="24" IntersectionABC="8" />
+                </Border>
+            </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="VennSection" Margin="0,0,0,32">
+                <TextBlock Text="三集合韦恩图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntVennChart x:Name="HobbyVenn" Height="320" IntersectionAB="24" IntersectionABC="8" />
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="VennTwoSection" Margin="0,0,0,32">
+                <TextBlock Text="两集合韦恩图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Sets 只给两个时自动改成左右排布，圆半径按集合数值开方缩放，交集数值标在交叠区。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntVennChart x:Name="TwoSetVenn" Height="320" IntersectionAB="30" />
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ================= 统计图大类 ================= -->
+        <StackPanel x:Name="StatsCategory" Margin="0,8,0,32">
+            <TextBlock Text="箱线图 Box / 小提琴图 Violin" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="按 GroupField 分组对 ValueField 自动统计：箱线图画 Q1 / 中位 / Q3 与 1.5 IQR 须线并标出离群点；小提琴图用高斯核密度画对称轮廓并叠加四分位箱。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="BoxSection" Margin="0,0,0,32">
+                <TextBlock Text="三组样本的箱线图与小提琴图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntBoxPlot x:Name="GroupBox" Grid.Column="0" Height="320" GroupField="group" ValueField="value" ShowOutliers="True" Title="箱线图" />
+                        <ant:AntViolinPlot x:Name="GroupViolin" Grid.Column="1" Height="320" GroupField="group" ValueField="value" Title="小提琴图" />
+                    </Grid>
+                </Border>
+            <StackPanel x:Name="BoxPointsSection" Margin="0,0,0,32">
+                <TextBlock Text="点集合结构：原始样本点 + 箱线" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="ShowPoints 把每个样本按黄金比序列横向抖动后画在箱体周围，可以直接看清分布密度与离群样本，而不是只看五数概括。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntBoxPlot x:Name="BoxWithPoints" Grid.Column="0" Height="320" GroupField="group" ValueField="value"
+                                        ShowPoints="True" Title="点集合 + 箱线" />
+                        <ant:AntBoxPlot x:Name="BoxPointsOnly" Grid.Column="1" Height="320" GroupField="group" ValueField="value"
+                                        ShowPoints="True" ShowBox="False" ShowOutliers="False" ShowLabel="False" Title="仅看原始点" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="BoxPrecomputeSection" Margin="0,0,0,32">
+                <TextBlock Text="预计算统计量：直接给五数，悬停看明细" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="StatsFields 按 min,q1,median,q3,max 顺序指定字段后不再从原始样本推算分位数，直接按外部给出的五数画箱体；ShowTooltip 悬停显示最小值 / Q1 / 中位数 / Q3 / 最大值，预计算与自动统计两种数据源通用。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntBoxPlot x:Name="BoxPrecomputed" Grid.Column="0" Height="320" GroupField="group"
+                                        StatsFields="min,q1,median,q3,max" Title="预计算箱线图" />
+                        <ant:AntBoxPlot x:Name="BoxPrecomputedTip" Grid.Column="1" Height="320" GroupField="group"
+                                        StatsFields="min,q1,median,q3,max" ShowTooltip="True" Title="预计算 + 悬停提示" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="BoxSingleSection" Margin="0,0,0,32">
+                <TextBlock Text="单变量箱线图与自动统计提示框" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="不给 GroupField 时全部样本归为一组，就是单变量箱线；右侧保留自动统计模式，悬停即可看该组五数。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntBoxPlot x:Name="BoxSingle" Grid.Column="0" Height="320" ValueField="value"
+                                        ShowOutliers="True" Title="单变量箱线图（一组样本）" />
+                        <ant:AntBoxPlot x:Name="BoxAutoTip" Grid.Column="1" Height="320" GroupField="group" ValueField="value"
+                                        ShowOutliers="True" ShowTooltip="True" Title="自动统计 + 悬停提示" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <StackPanel x:Name="StatsPolarSection" Margin="0,0,0,32">
+                <TextBlock Text="极坐标箱线图与小提琴图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="Polar=True 后每组占一圈：数值映射成角度，箱体变成一段环带，须线与离群点沿圆周展开；小提琴的密度沿半径鼓出。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntBoxPlot x:Name="PolarBox" Grid.Column="0" Height="360" GroupField="group" ValueField="value" Polar="True" Title="极坐标箱线" />
+                        <ant:AntViolinPlot x:Name="PolarViolin" Grid.Column="1" Height="360" GroupField="group" ValueField="value" Polar="True" Title="极坐标小提琴" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ================= 股票图大类 ================= -->
+        <StackPanel x:Name="StockCategory" Margin="0,8,0,32">
+            <TextBlock Text="股票图 Stock" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="K 线蜡烛：Open / High / Low / Close 字段，涨绿跌红，MovingAverage 叠加 N 日收盘均线。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="StockSection" Margin="0,0,0,32">
+                <TextBlock Text="K 线与 5 日均线" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntStockChart x:Name="KLineChart" Height="340" DateField="date" OpenField="open" HighField="high" LowField="low" CloseField="close"
+                                       MovingAverage="5" Title="每日行情" />
+                </Border>
+            </StackPanel>
+        </StackPanel>
+            <StackPanel x:Name="StockBasicSection" Margin="0,0,0,32">
+                <TextBlock Text="基础蜡烛图与涨跌配色" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="MovingAverage=0 退化成纯蜡烛；UpBrush / DownBrush 换掉涨跌色（右侧为红涨绿跌，配合 3 日均线）。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntStockChart x:Name="KLineBasic" Grid.Column="0" Height="300" DateField="date" OpenField="open"
+                                           HighField="high" LowField="low" CloseField="close" MovingAverage="0" Title="基础蜡烛图" />
+                        <ant:AntStockChart x:Name="KLineColor" Grid.Column="1" Height="300" DateField="date" OpenField="open"
+                                           HighField="high" LowField="low" CloseField="close" MovingAverage="3"
+                                           UpBrush="#F5222D" DownBrush="#52C41A" Title="涨红跌绿 + 3 日均线" />
+                    </Grid>
+                </Border>
+            </StackPanel>        <!-- ================= 关系图大类 ================= -->
+        <StackPanel x:Name="RelationCategory" Margin="0,8,0,24">
+            <TextBlock Text="关系图 Graphs" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="用 name/parent 字段或 source/target 字段描述结构：树形（思维导图 / 缩进树 / 聚类树 / 组织架构 / 鱼骨）与网络（流程图 / 流向图 / 关系网络）。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="MindMapSection" Margin="0,0,0,32">
+                <TextBlock Text="思维导图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="根节点在左，子节点按层级向右展开，父到子用三次贝塞尔曲线连接；叶子纵向等距，父节点对齐子树中线。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntMindMap x:Name="MindMapChart" Height="360" NameField="name" ParentField="parent" Title="产品规划" />
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="IndentedTreeSection" Margin="0,0,0,32">
+                <TextBlock Text="缩进树" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="按层级缩进的竖向列表，实心点表示还有下级、空心点表示叶子，缩进用引导线表示从属关系。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntIndentedTree x:Name="IndentedTreeChart" Height="450" NameField="name" ParentField="parent" Title="目录结构" />
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="DendrogramSection" Margin="0,0,0,32">
+                <TextBlock Text="树状聚类图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="叶子等距排在右侧，内部节点落在子节点纵向中点，连线走直角折线，用来表达聚类合并的层次与距离。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntDendrogram x:Name="DendrogramChart" Height="400" NameField="name" ParentField="parent" Title="聚类层次" />
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="OrgChartSection" Margin="0,0,0,32">
+                <TextBlock Text="组织架构图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="自上而下布局，子树按占用宽度分配横向空间，父节点与子节点之间用「横总线 + 竖引线」连接。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntOrganizationChart x:Name="OrgChart" Height="360" NameField="name" ParentField="parent" Title="组织结构" />
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="FishboneSection" Margin="0,0,0,32">
+                <TextBlock Text="鱼骨图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="主干指向结果节点，一级原因作为上下交替的斜骨，二级原因沿斜骨排布，适合做根因分析。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntFishbone x:Name="FishboneChart" Height="380" NameField="name" ParentField="parent" Title="上线延期原因" />
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="FlowGraphSection" Margin="0,0,0,32">
+                <TextBlock Text="流程图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="按 source→target 求层级，同层节点纵向均分，连线带箭头；反向边自动改成「下出上进」。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntFlowGraph x:Name="FlowChart" Height="340" SourceField="source" TargetField="target" Title="发布流程" />
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="FlowDirectionSection" Margin="0,0,0,32">
+                <TextBlock Text="流向图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="同样按层级布局，但连线换成随流量变粗的曲线 + 箭头，节点用实色块，用来表达「流向与流量」。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntFlowDirectionGraph x:Name="FlowDirectionChart" Height="340" SourceField="source" TargetField="target" ValueField="value" Title="用户流转" />
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="NetworkGraphSection" Margin="0,0,0,32">
+                <TextBlock Text="关系网络图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="力导向布局：节点两两斥力、边当弹簧，迭代 260 轮收敛；节点半径随度数增长，边粗细随权重变化。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntNetworkGraph x:Name="NetworkChart" Height="380" SourceField="source" TargetField="target" ValueField="value" Title="协作网络" />
+                </Border>
+            </StackPanel>
+        </StackPanel>
+            <!-- ================= 地图大类 ================= -->
+        <StackPanel x:Name="MapCategory" Margin="0,8,0,32">
+            <TextBlock Text="点地图 DotMap" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="按 LonField / LatField 做等距圆柱投影铺到画布，点的面积按 ValueField 开方缩放；经纬网步长随数据跨度在 5°/10°/20°/30° 之间自动切换，ColorByValue 打开时用连续色阶着色并画色标。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="DotMapChinaSection" Margin="0,0,0,32">
+                <TextBlock Text="中国主要城市订单量" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="投影范围自动贴合数据包围盒，ShowLabel 在点下方标城市名；气泡越大订单越多，颜色由蓝到红表示量级。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntDotMap x:Name="ChinaDotMap" Height="380" LonField="lon" LatField="lat"
+                                   NameField="name" ValueField="value" ShowLabel="True" MaxRadius="26"
+                                   Title="订单分布（城市）" />
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="DotMapWorldSection" Margin="0,0,0,32">
+                <TextBlock Text="全球节点与单色点位" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="跨度大时经纬网自动升到 30°；右侧关闭 ColorByValue 后所有点统一用主色，适合只表达「有没有 / 在哪」的分布图。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntDotMap x:Name="WorldDotMap" Grid.Column="0" Height="300" LonField="lon" LatField="lat"
+                                       NameField="name" ValueField="value" MaxRadius="20" Title="全球机房流量" />
+                        <ant:AntDotMap x:Name="PlainDotMap" Grid.Column="1" Height="300" LonField="lon" LatField="lat"
+                                       NameField="name" ValueField="value" ColorByValue="False" MinRadius="6"
+                                       MaxRadius="6" Title="单色点位" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <!-- ================= 场景案例大类 ================= -->
+        <StackPanel x:Name="CaseCategory" Margin="0,8,0,32">
+            <TextBlock Text="场景案例：复合视图与交互" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource AntTextBrush}" />
+            <TextBlock Text="同一个坐标系里叠多种图层，并补齐官网 examples 里的三类能力：图形标注（参考线 / 区间底色 / 极值点）、交互（悬停十字线提示、图例点击筛选）、事件（ElementClick 命中图元、PlotClick 命中空白）。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <StackPanel x:Name="ComboSection" Margin="0,0,0,32">
+                <TextBlock Text="折线 + 柱 + 面积复合视图" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="面积打底、柱在中间、折线走右轴；带参考线「预警 500」与峰值标注。鼠标移上去出十字线和汇总提示框，点柱子 / 折线点触发 ElementClick，点空白触发 PlotClick。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <StackPanel>
+                        <ant:AntComboChart x:Name="ComboMain" Height="360" XField="month"
+                                           ColumnFields="online,offline" LineFields="growth" AreaField="traffic"
+                                           MarkLineValue="500" MarkLineLabel="预警 500" MarkPoint="Max"
+                                           Title="月度经营" LeftAxisTitle="件" RightAxisTitle="%"
+                                           ElementClick="ComboChart_ElementClick" PlotClick="ComboChart_PlotClick" />
+                        <TextBlock x:Name="ComboStatus" Text="点一下柱子、折线点或空白区域，事件回传会显示在这里。"
+                                   Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="ComboStackSection" Margin="0,0,0,32">
+                <TextBlock Text="堆叠柱 + 平滑折线 + 目标区间" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="StackColumns 让柱按类别累加，MarkAreaFrom/To 画 300~450 的目标区间底色；折线 Smooth 走 Catmull-Rom 转贝塞尔。点图例可以单独关掉某个系列。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntComboChart x:Name="ComboStack" Height="340" XField="month"
+                                       ColumnFields="online,offline" LineFields="growth"
+                                       StackColumns="True" Smooth="True"
+                                       MarkAreaFrom="300" MarkAreaTo="450" MarkAreaLabel="目标区间" ShowTooltip="False"
+                                       Title="堆叠柱 + 增速折线" RightAxisTitle="%" />
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="ComboMarkSection" Margin="0,0,0,32">
+                <TextBlock Text="标注：谷值点 + 参考线 + 区间" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="MarkPoint=Min 标出折线最低点，MarkLineValue 画带标签的虚线阈值，区间底色可叠加；柱上开启 ShowLabel 直接标数值。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <ant:AntComboChart x:Name="ComboMark" Height="320" XField="month"
+                                       ColumnFields="online" LineFields="growth"
+                                       ShowLabel="True" Smooth="True" MarkPoint="Min"
+                                       MarkLineValue="8" MarkLineLabel="增速目标 8%" MarkOnRightAxis="True"
+                                       MarkAreaFrom="8" MarkAreaTo="12" MarkAreaLabel="高增速区" ShowTooltip="False"
+                                       Title="标注组合" RightAxisTitle="%" />
+                </Border>
+            </StackPanel>
+        </StackPanel>
+</StackPanel>
+</UserControl>

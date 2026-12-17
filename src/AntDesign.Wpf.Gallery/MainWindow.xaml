@@ -1,0 +1,139 @@
+<ant:AntWindow x:Class="AntDesign.Wpf.Gallery.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ant="clr-namespace:AntDesign.Wpf;assembly=AntDesign.Wpf"
+        Title="Navigation One"
+        LogoText="A"
+        BrandText="Ant Design · WPF"
+        SelectedLogoMenuItem="总览"
+        Width="1320" Height="880" MinWidth="840" MinHeight="600"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AntBgLayoutBrush}">
+
+    <ant:AntWindow.Resources>
+        <!-- 右侧锚点行：悬停反馈也走 DynamicResource，暗色主题下自动生效 -->
+        <Style x:Key="AnchorRowStyle" TargetType="Border">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource AntFillQuaternaryBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </ant:AntWindow.Resources>
+
+    <Grid Background="{DynamicResource AntBgLayoutBrush}">
+
+        <!-- ============ 右侧内容 ============ -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Padding="32,20,32,16" Background="{DynamicResource AntBgContainerBrush}"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" BorderThickness="0,0,0,1">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock x:Name="PageTitle" Text="总览" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock x:Name="PageSubtitle" Text="Ant Design 设计语言在 WPF 上的实现"
+                                   FontSize="13" Margin="0,4,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="Light" ant:Ant.ButtonSize="Small" Margin="0,0,4,0" Click="OnLightClick" />
+                        <Button Content="Dark" ant:Ant.ButtonSize="Small" Margin="0,0,4,0" Click="OnDarkClick" />
+                        <Button Content="切换主色" ant:Ant.Variant="Text" ant:Ant.ButtonSize="Small"
+                                Margin="4,0,12,0" Click="OnPrimaryColorClick" />
+                        <ant:AntTag Color="Primary">.NET 9</ant:AntTag>
+                        <ant:AntTag Color="Success" Margin="8,0,0,0">114 组件</ant:AntTag>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <ScrollViewer x:Name="ContentScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" FocusVisualStyle="{x:Null}">
+                <!-- 页面由 MainWindow 按需创建并挂到这里，避免启动时一次性实例化八个大页面 -->
+                <Grid x:Name="PageHost" Margin="32,24,220,48" />
+            </ScrollViewer>
+
+            <!-- 右侧本页锚点：随页面标题自动生成，点击滚动到对应章节 -->
+            <ScrollViewer x:Name="AnchorScroll" Grid.Row="1"
+                          HorizontalAlignment="Right" VerticalAlignment="Stretch"
+                          Width="190"
+                          Margin="0,16,12,16" Padding="0,4,8,4"
+                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          Panel.ZIndex="10">
+                <StackPanel x:Name="PageAnchorHost" />
+            </ScrollViewer>
+
+            <!-- BackTop 固定在窗口右下角，不随页面内容滚动；只在「通用」页演示 -->
+            <ant:AntBackTop x:Name="PageBackTop" Grid.Row="1"
+                            Icon="UpOutlined" VisibilityDistance="200" ShowProgress="True"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                            Margin="0,0,32,24" />
+
+            <!-- 分类加载遮罩：首次进入某页时先盖住内容区，把整页 XAML 解析与布局放到提示之后 -->
+            <Border x:Name="LoadingOverlay" Grid.Row="1" Panel.ZIndex="30"
+                    Background="{DynamicResource AntBgLayoutBrush}" Visibility="Collapsed">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <ant:AntSpin x:Name="LoadingSpin" SpinSize="Large" Tip="正在加载…" />
+                    <TextBlock x:Name="LoadingHint" Text="首次进入会构建整页控件，之后切换即时完成"
+                               Margin="0,10,0,0" FontSize="12" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ============ 全局对话框 ============ -->
+        <ant:AntModal x:Name="DemoModal" Title="删除确认"
+                      DialogWidth="480" CloseOnMaskClick="True">
+            <TextBlock Text="此操作不可撤销，确定要删除这条记录吗？删除后数据将无法恢复。"
+                       TextWrapping="Wrap" FontSize="14"
+                       Foreground="{DynamicResource AntTextSecondaryBrush}" />
+            <ant:AntModal.Footer>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="取消" Margin="0,0,8,0" Click="OnModalCancel" />
+                    <Button Content="确定删除" ant:Ant.Variant="Primary" ant:Ant.IsDanger="True"
+                            Click="OnModalOk" />
+                </StackPanel>
+            </ant:AntModal.Footer>
+        </ant:AntModal>
+
+        <!-- ============ 全局抽屉 ============ -->
+        <ant:AntDrawer x:Name="DemoDrawer" Title="节点详情"
+                       DrawerWidth="380" Placement="Right" CloseOnMaskClick="True">
+            <ant:AntDrawer.Extra>
+                <TextBlock Text="v0.1" FontSize="12" VerticalAlignment="Center"
+                           Foreground="{DynamicResource AntTextTertiaryBrush}" />
+            </ant:AntDrawer.Extra>
+            <StackPanel>
+                <TextBlock Text="杭州云栖科技" FontSize="18" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextHeadingBrush}" />
+                <TextBlock Text="node-2026-1203-0087 · 华东节点" FontSize="12" Margin="0,4,0,20"
+                           Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                <Border Background="{DynamicResource AntFillTertiaryBrush}" CornerRadius="6" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="运行状态：正常" Foreground="{DynamicResource AntGreenBrush}" FontWeight="SemiBold" />
+                        <TextBlock Text="最近构建 2026-12-03 09:42，耗时 1.2s。" Margin="0,8,0,0"
+                                   TextWrapping="Wrap" Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                        <TextBlock Text="所属应用：前端库设计 · AntDesign.Wpf" Margin="0,4,0,0"
+                                   TextWrapping="Wrap" Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="抽屉从右侧滑出，遮罩点击可关闭；容器宽度由 DrawerWidth 控制。"
+                           Margin="0,20,0,0" TextWrapping="Wrap" FontSize="12"
+                           Foreground="{DynamicResource AntTextTertiaryBrush}" />
+            </StackPanel>
+            <ant:AntDrawer.Footer>
+                <Button Content="关闭" Click="OnDrawerClose" />
+            </ant:AntDrawer.Footer>
+        </ant:AntDrawer>
+    </Grid>
+</ant:AntWindow>
+

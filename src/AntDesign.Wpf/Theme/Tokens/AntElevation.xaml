@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============ 四级阴影（x:Shared=False：Effect 不能跨元素共享实例） ============ -->
+    <DropShadowEffect x:Key="AntShadow1" x:Shared="False" BlurRadius="4" ShadowDepth="1"
+                      Direction="270" Color="#000000" Opacity="0.08" />
+    <DropShadowEffect x:Key="AntShadow2" x:Shared="False" BlurRadius="8" ShadowDepth="2"
+                      Direction="270" Color="#000000" Opacity="0.10" />
+    <DropShadowEffect x:Key="AntShadow3" x:Shared="False" BlurRadius="16" ShadowDepth="4"
+                      Direction="270" Color="#000000" Opacity="0.12" />
+    <DropShadowEffect x:Key="AntShadow4" x:Shared="False" BlurRadius="28" ShadowDepth="9"
+                      Direction="270" Color="#000000" Opacity="0.14" />
+
+    <!-- 浮层专用（暗色下也保持中性黑） -->
+    <DropShadowEffect x:Key="AntShadowPopup" x:Shared="False" BlurRadius="20" ShadowDepth="6"
+                      Direction="270" Color="#000000" Opacity="0.16" />
+
+</ResourceDictionary>

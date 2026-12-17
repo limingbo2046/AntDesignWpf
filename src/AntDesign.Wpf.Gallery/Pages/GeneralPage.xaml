@@ -1,0 +1,750 @@
+<UserControl x:Class="AntDesign.Wpf.Gallery.Pages.GeneralPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ant="clr-namespace:AntDesign.Wpf;assembly=AntDesign.Wpf">
+    <StackPanel>
+
+        <!-- Button -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Button 按钮" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="按 antd 官方分类组织：类型 / 危险 / 幽灵 / 图标 / 尺寸 / 加载 / 禁用 / 组合 / Block"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+
+            <!-- 1. 按钮类型 -->
+            <StackPanel Margin="0,18,0,0">
+                <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="按钮类型" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="主按钮用于主行动点，一个操作区域只出现一次；默认按钮用于无主次的行动点；虚线常用于添加；文本用于最次级操作；链接用于导航。"
+                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,10,0,0">
+                    <WrapPanel>
+                        <Button Content="主要按钮" ant:Ant.Variant="Primary" Margin="0,0,10,10" />
+                        <Button Content="默认按钮" Margin="0,0,10,10" />
+                        <Button Content="虚线按钮" ant:Ant.Variant="Dashed" Margin="0,0,10,10" />
+                        <Button Content="文本按钮" ant:Ant.Variant="Text" Margin="0,0,10,10" />
+                        <Button Content="链接按钮" ant:Ant.Variant="Link" Margin="0,0,10,10" />
+                    </WrapPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 2. 危险按钮 -->
+            <StackPanel Margin="0,18,0,0">
+                <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="危险按钮" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="危险是按钮属性而非类型，用于删除、移动、修改权限等操作，一般需要二次确认。"
+                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,10,0,0">
+                    <WrapPanel>
+                        <Button Content="危险主要" ant:Ant.Variant="Primary" ant:Ant.IsDanger="True" Margin="0,0,10,10" />
+                        <Button Content="危险默认" ant:Ant.IsDanger="True" Margin="0,0,10,10" />
+                        <Button Content="危险虚线" ant:Ant.Variant="Dashed" ant:Ant.IsDanger="True" Margin="0,0,10,10" />
+                        <Button Content="危险文本" ant:Ant.Variant="Text" ant:Ant.IsDanger="True" Margin="0,0,10,10" />
+                        <Button Content="危险链接" ant:Ant.Variant="Link" ant:Ant.IsDanger="True" Margin="0,0,10,10" />
+                        <Button Content="危险主要禁用" ant:Ant.Variant="Primary" ant:Ant.IsDanger="True" IsEnabled="False" Margin="0,0,10,10" />
+                    </WrapPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 3. 幽灵按钮 -->
+            <StackPanel Margin="0,18,0,0">
+                <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="幽灵按钮" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="背景透明、内容反色，适合放在背景色复杂的区域，例如深色首页或产品页。"
+                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border CornerRadius="8" Padding="20" Margin="0,10,0,0" Background="#001529">
+                    <WrapPanel>
+                        <Button Content="主要" ant:Ant.Variant="Primary" ant:Ant.Ghost="True" Margin="0,0,10,10" />
+                        <Button Content="默认" ant:Ant.Ghost="True" Margin="0,0,10,10" />
+                        <Button Content="虚线" ant:Ant.Variant="Dashed" ant:Ant.Ghost="True" Margin="0,0,10,10" />
+                        <Button Content="文本" ant:Ant.Variant="Text" ant:Ant.Ghost="True" Margin="0,0,10,10" />
+                        <Button Content="链接" ant:Ant.Variant="Link" ant:Ant.Ghost="True" Margin="0,0,10,10" />
+                    </WrapPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 4. 按钮图标 -->
+            <StackPanel Margin="0,18,0,0">
+                <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="按钮图标" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="用 icon 添加图标，iconPlacement 控制图标在文字前或文字后；只有图标时通常配 Circle 形状。"
+                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,10,0,0">
+                    <WrapPanel>
+                        <Button Content="搜索" ant:Ant.Icon="SearchOutlined" Margin="0,0,10,10" />
+                        <Button Content="搜索" ant:Ant.Icon="SearchOutlined" ant:Ant.Variant="Primary" Margin="0,0,10,10" />
+                        <Button Content="下载" ant:Ant.Icon="DownloadOutlined" ant:Ant.IconPlacement="Right" Margin="0,0,10,10" />
+                        <Button Content="继续" ant:Ant.Icon="DownloadOutlined" ant:Ant.IconPlacement="Right" ant:Ant.Variant="Dashed" Margin="0,0,10,10" />
+                        <Button ant:Ant.Icon="PlusOutlined" ant:Ant.Shape="Circle" Margin="0,0,10,10" />
+                        <Button ant:Ant.Icon="SearchOutlined" ant:Ant.Shape="Circle" ant:Ant.Variant="Primary" Margin="0,0,10,10" />
+                        <Button Content="加载" ant:Ant.Icon="SearchOutlined" ant:Ant.IsLoading="True" ant:Ant.Variant="Primary" Margin="0,0,10,10" />
+                    </WrapPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 5. 按钮尺寸 -->
+            <StackPanel Margin="0,18,0,0">
+                <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="按钮尺寸" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="大、中、小三种尺寸；不设置时为中号。尺寸同时影响高度、内边距与字号。"
+                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,10,0,0">
+                    <StackPanel>
+                        <WrapPanel>
+                            <Button Content="大" ant:Ant.ButtonSize="Large" ant:Ant.Variant="Primary" Margin="0,0,10,10" />
+                            <Button Content="大" ant:Ant.ButtonSize="Large" Margin="0,0,10,10" />
+                            <Button Content="大" ant:Ant.ButtonSize="Large" ant:Ant.Variant="Dashed" Margin="0,0,10,10" />
+                            <Button Content="大" ant:Ant.ButtonSize="Large" ant:Ant.Variant="Link" Margin="0,0,10,10" />
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Button Content="中" ant:Ant.Variant="Primary" Margin="0,0,10,10" />
+                            <Button Content="中" Margin="0,0,10,10" />
+                            <Button Content="中" ant:Ant.Variant="Dashed" Margin="0,0,10,10" />
+                            <Button Content="中" ant:Ant.Variant="Link" Margin="0,0,10,10" />
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Button Content="小" ant:Ant.ButtonSize="Small" ant:Ant.Variant="Primary" Margin="0,0,10,10" />
+                            <Button Content="小" ant:Ant.ButtonSize="Small" Margin="0,0,10,10" />
+                            <Button Content="小" ant:Ant.ButtonSize="Small" ant:Ant.Variant="Dashed" Margin="0,0,10,10" />
+                            <Button Content="小" ant:Ant.ButtonSize="Small" ant:Ant.Variant="Link" Margin="0,0,10,10" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 6. 不可用状态 -->
+            <StackPanel Margin="0,18,0,0">
+                <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="不可用状态" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="行动点不可用时置 IsEnabled=False，样式随之变灰；一般需要文案解释不可用的原因。"
+                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,10,0,0">
+                    <WrapPanel>
+                        <Button Content="主要" ant:Ant.Variant="Primary" IsEnabled="False" Margin="0,0,10,10" />
+                        <Button Content="默认" IsEnabled="False" Margin="0,0,10,10" />
+                        <Button Content="虚线" ant:Ant.Variant="Dashed" IsEnabled="False" Margin="0,0,10,10" />
+                        <Button Content="文本" ant:Ant.Variant="Text" IsEnabled="False" Margin="0,0,10,10" />
+                        <Button Content="链接" ant:Ant.Variant="Link" IsEnabled="False" Margin="0,0,10,10" />
+                        <Button Content="危险" ant:Ant.IsDanger="True" IsEnabled="False" Margin="0,0,10,10" />
+                    </WrapPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 7. 加载中状态 -->
+            <StackPanel Margin="0,18,0,0">
+                <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="加载中状态" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="异步操作等待反馈时置 IsLoading=True，既能给出进度，也能防止重复提交。"
+                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,10,0,0">
+                    <WrapPanel>
+                        <Button Content="加载中" ant:Ant.Variant="Primary" ant:Ant.IsLoading="True" Margin="0,0,10,10" />
+                        <Button Content="加载中" ant:Ant.IsLoading="True" Margin="0,0,10,10" />
+                        <Button Content="加载中" ant:Ant.Variant="Dashed" ant:Ant.IsLoading="True" Margin="0,0,10,10" />
+                        <Button Content="加载中" ant:Ant.Variant="Text" ant:Ant.IsLoading="True" Margin="0,0,10,10" />
+                        <Button Content="加载中" ant:Ant.Icon="SearchOutlined" ant:Ant.IsLoading="True" ant:Ant.Variant="Primary" Margin="0,0,10,10" />
+                    </WrapPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 8. 多个按钮组合 -->
+            <StackPanel Margin="0,18,0,0">
+                <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="多个按钮组合" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="相邻按钮首尾相接、共享一条边框（对应 antd 的 Space.Compact）。推荐 1 个主操作 + n 个次操作，三个以上操作放到下拉里。"
+                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,10,0,0">
+                    <StackPanel>
+                        <ant:AntSpace Compact="True">
+                            <Button Content="上一页" />
+                            <Button Content="第 2 页" ant:Ant.Variant="Primary" />
+                        <Button Content="下一页" />
+                        <Button Content="末页" />
+                        </ant:AntSpace>
+                        <ant:AntSpace Compact="True" Margin="0,14,0,0">
+                        <Button Content="主要" ant:Ant.Variant="Primary" />
+                        <Button Content="默认" />
+                        <Button Content="虚线" ant:Ant.Variant="Dashed" />
+                        <Button Content="危险" ant:Ant.IsDanger="True" />
+                        </ant:AntSpace>
+                        <TextBlock Text="Button.Group：按钮组合的专用容器，等价于「水平 + 紧凑」的 Space，省掉每次写 Compact。"
+                                   Style="{DynamicResource AntTextTertiary}" FontSize="12" Margin="0,14,0,0" />
+                        <ant:AntButtonGroup Margin="0,6,0,0">
+                            <Button Content="粗体" />
+                            <Button Content="斜体" />
+                            <Button Content="下划线" />
+                        </ant:AntButtonGroup>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 9. Block 按钮 -->
+            <StackPanel Margin="0,18,0,0">
+                <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Block 按钮" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="IsBlock=True 时按钮撑满父容器宽度，常用于表单底部或移动端。"
+                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,10,0,0">
+                    <StackPanel Width="320" HorizontalAlignment="Left">
+                        <Button Content="主要按钮" ant:Ant.Variant="Primary" ant:Ant.IsBlock="True" Margin="0,0,0,8" />
+                        <Button Content="默认按钮" ant:Ant.IsBlock="True" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 10. 颜色与变体 -->
+            <StackPanel Margin="0,18,0,0">
+                <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="颜色与变体" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="antd 5.21 起把外观拆成 color（primary / danger / 预设色）× variant（solid / outlined / dashed / filled / text / link）两个维度，任意组合。本库用 ant:Ant.Color + ant:Ant.ColorVariant 表达。"
+                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,10,0,0">
+                    <StackPanel>
+                        <WrapPanel>
+                            <TextBlock Text="solid" Width="64" Style="{DynamicResource AntTextTertiary}" VerticalAlignment="Center" />
+                            <Button Content="Blue" ant:Ant.Color="Blue" ant:Ant.ColorVariant="Solid" Margin="0,4,8,4" />
+                            <Button Content="Purple" ant:Ant.Color="Purple" ant:Ant.ColorVariant="Solid" Margin="0,4,8,4" />
+                            <Button Content="Cyan" ant:Ant.Color="Cyan" ant:Ant.ColorVariant="Solid" Margin="0,4,8,4" />
+                            <Button Content="Green" ant:Ant.Color="Green" ant:Ant.ColorVariant="Solid" Margin="0,4,8,4" />
+                            <Button Content="Orange" ant:Ant.Color="Orange" ant:Ant.ColorVariant="Solid" Margin="0,4,8,4" />
+                            <Button Content="Red" ant:Ant.Color="Red" ant:Ant.ColorVariant="Solid" Margin="0,4,8,4" />
+                        </WrapPanel>
+                        <WrapPanel>
+                            <TextBlock Text="outlined" Width="64" Style="{DynamicResource AntTextTertiary}" VerticalAlignment="Center" />
+                            <Button Content="Blue" ant:Ant.Color="Blue" Margin="0,4,8,4" />
+                            <Button Content="Purple" ant:Ant.Color="Purple" Margin="0,4,8,4" />
+                            <Button Content="Cyan" ant:Ant.Color="Cyan" Margin="0,4,8,4" />
+                            <Button Content="Green" ant:Ant.Color="Green" Margin="0,4,8,4" />
+                            <Button Content="Orange" ant:Ant.Color="Orange" Margin="0,4,8,4" />
+                            <Button Content="Red" ant:Ant.Color="Red" Margin="0,4,8,4" />
+                        </WrapPanel>
+                        <WrapPanel>
+                            <TextBlock Text="dashed" Width="64" Style="{DynamicResource AntTextTertiary}" VerticalAlignment="Center" />
+                            <Button Content="Blue" ant:Ant.Color="Blue" ant:Ant.ColorVariant="Dashed" Margin="0,4,8,4" />
+                            <Button Content="Purple" ant:Ant.Color="Purple" ant:Ant.ColorVariant="Dashed" Margin="0,4,8,4" />
+                            <Button Content="Cyan" ant:Ant.Color="Cyan" ant:Ant.ColorVariant="Dashed" Margin="0,4,8,4" />
+                            <Button Content="Green" ant:Ant.Color="Green" ant:Ant.ColorVariant="Dashed" Margin="0,4,8,4" />
+                            <Button Content="Orange" ant:Ant.Color="Orange" ant:Ant.ColorVariant="Dashed" Margin="0,4,8,4" />
+                            <Button Content="Red" ant:Ant.Color="Red" ant:Ant.ColorVariant="Dashed" Margin="0,4,8,4" />
+                        </WrapPanel>
+                        <WrapPanel>
+                            <TextBlock Text="filled" Width="64" Style="{DynamicResource AntTextTertiary}" VerticalAlignment="Center" />
+                            <Button Content="Blue" ant:Ant.Color="Blue" ant:Ant.ColorVariant="Filled" Margin="0,4,8,4" />
+                            <Button Content="Purple" ant:Ant.Color="Purple" ant:Ant.ColorVariant="Filled" Margin="0,4,8,4" />
+                            <Button Content="Cyan" ant:Ant.Color="Cyan" ant:Ant.ColorVariant="Filled" Margin="0,4,8,4" />
+                            <Button Content="Green" ant:Ant.Color="Green" ant:Ant.ColorVariant="Filled" Margin="0,4,8,4" />
+                            <Button Content="Orange" ant:Ant.Color="Orange" ant:Ant.ColorVariant="Filled" Margin="0,4,8,4" />
+                            <Button Content="Red" ant:Ant.Color="Red" ant:Ant.ColorVariant="Filled" Margin="0,4,8,4" />
+                        </WrapPanel>
+                        <WrapPanel>
+                            <TextBlock Text="text" Width="64" Style="{DynamicResource AntTextTertiary}" VerticalAlignment="Center" />
+                            <Button Content="Blue" ant:Ant.Color="Blue" ant:Ant.ColorVariant="Text" Margin="0,4,8,4" />
+                            <Button Content="Purple" ant:Ant.Color="Purple" ant:Ant.ColorVariant="Text" Margin="0,4,8,4" />
+                            <Button Content="Cyan" ant:Ant.Color="Cyan" ant:Ant.ColorVariant="Text" Margin="0,4,8,4" />
+                            <Button Content="Green" ant:Ant.Color="Green" ant:Ant.ColorVariant="Text" Margin="0,4,8,4" />
+                            <Button Content="Orange" ant:Ant.Color="Orange" ant:Ant.ColorVariant="Text" Margin="0,4,8,4" />
+                            <Button Content="Red" ant:Ant.Color="Red" ant:Ant.ColorVariant="Text" Margin="0,4,8,4" />
+                        </WrapPanel>
+                        <WrapPanel>
+                            <TextBlock Text="link" Width="64" Style="{DynamicResource AntTextTertiary}" VerticalAlignment="Center" />
+                            <Button Content="Blue" ant:Ant.Color="Blue" ant:Ant.ColorVariant="Link" Margin="0,4,8,4" />
+                            <Button Content="Purple" ant:Ant.Color="Purple" ant:Ant.ColorVariant="Link" Margin="0,4,8,4" />
+                            <Button Content="Cyan" ant:Ant.Color="Cyan" ant:Ant.ColorVariant="Link" Margin="0,4,8,4" />
+                            <Button Content="Green" ant:Ant.Color="Green" ant:Ant.ColorVariant="Link" Margin="0,4,8,4" />
+                            <Button Content="Orange" ant:Ant.Color="Orange" ant:Ant.ColorVariant="Link" Margin="0,4,8,4" />
+                            <Button Content="Red" ant:Ant.Color="Red" ant:Ant.ColorVariant="Link" Margin="0,4,8,4" />
+                        </WrapPanel>
+
+                        <TextBlock Text="语义色 × 同六种变体" Style="{DynamicResource AntTextTertiary}" FontSize="12" Margin="0,12,0,0" />
+                        <WrapPanel Margin="0,4,0,0">
+                            <Button Content="主要" ant:Ant.Color="Primary" ant:Ant.ColorVariant="Solid" Margin="0,4,8,4" />
+                            <Button Content="主要" ant:Ant.Color="Primary" Margin="0,4,8,4" />
+                            <Button Content="主要" ant:Ant.Color="Primary" ant:Ant.ColorVariant="Dashed" Margin="0,4,8,4" />
+                            <Button Content="主要" ant:Ant.Color="Primary" ant:Ant.ColorVariant="Filled" Margin="0,4,8,4" />
+                            <Button Content="主要" ant:Ant.Color="Primary" ant:Ant.ColorVariant="Text" Margin="0,4,8,4" />
+                            <Button Content="主要" ant:Ant.Color="Primary" ant:Ant.ColorVariant="Link" Margin="0,4,8,4" />
+                            <Button Content="危险" ant:Ant.Color="Danger" ant:Ant.ColorVariant="Solid" Margin="0,4,8,4" />
+                            <Button Content="危险" ant:Ant.Color="Danger" Margin="0,4,8,4" />
+                            <Button Content="危险" ant:Ant.Color="Danger" ant:Ant.ColorVariant="Dashed" Margin="0,4,8,4" />
+                            <Button Content="危险" ant:Ant.Color="Danger" ant:Ant.ColorVariant="Filled" Margin="0,4,8,4" />
+                            <Button Content="危险" ant:Ant.Color="Danger" ant:Ant.ColorVariant="Text" Margin="0,4,8,4" />
+                            <Button Content="危险" ant:Ant.Color="Danger" ant:Ant.ColorVariant="Link" Margin="0,4,8,4" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 11. 悬浮按钮 -->
+            <StackPanel Margin="0,18,0,0">
+                <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="悬浮按钮" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="FloatButton 常驻在页面右下角，承载全局快捷入口；FloatButton.Group 把多个入口收进同一个白色容器；BackTop 在滚动超过阈值后出现，ShowProgress 会在按钮边缘画一圈滚动进度，滚到底时整圈闭合，点击缓动回顶后进度圈消失。"
+                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,10,0,0">
+                    <StackPanel>
+                        <TextBlock Text="单个 / 类型 / 形状 / 带描述" Style="{DynamicResource AntTextTertiary}" FontSize="12" />
+                        <WrapPanel Margin="0,8,0,0">
+                            <ant:AntFloatButton Icon="SearchOutlined" VerticalAlignment="Center" Margin="0,0,16,12" />
+                            <ant:AntFloatButton Icon="DownloadOutlined" VerticalAlignment="Center" Margin="0,0,16,12" />
+                            <ant:AntFloatButton Icon="PlusOutlined" Variant="Primary" VerticalAlignment="Center" Margin="0,0,16,12" />
+                            <ant:AntFloatButton Icon="PlusOutlined" Shape="Square" VerticalAlignment="Center" Margin="0,0,16,12" />
+                            <ant:AntFloatButton Icon="FileOutlined" Description="文档" VerticalAlignment="Center" Margin="0,0,16,12" />
+                            <ant:AntFloatButton Icon="SearchOutlined" Variant="Primary" Description="搜索" VerticalAlignment="Center" Margin="0,0,16,12" />
+                        </WrapPanel>
+
+                        <TextBlock Text="组合（纵向 / 横向）" Style="{DynamicResource AntTextTertiary}" FontSize="12" Margin="0,10,0,0" />
+                        <WrapPanel Margin="0,8,0,0">
+                            <ant:AntFloatButtonGroup Margin="0,0,24,8">
+                                <ant:AntFloatButton Icon="SearchOutlined" Style="{DynamicResource AntFloatButtonInGroupStyle}" />
+                                <ant:AntFloatButton Icon="DownloadOutlined" Style="{DynamicResource AntFloatButtonInGroupStyle}" />
+                                <ant:AntFloatButton Icon="PlusOutlined" Variant="Primary" Style="{DynamicResource AntFloatButtonInGroupStyle}" />
+                            </ant:AntFloatButtonGroup>
+                            <ant:AntFloatButtonGroup Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                <ant:AntFloatButton Icon="SearchOutlined" Style="{DynamicResource AntFloatButtonInGroupStyle}" />
+                                <ant:AntFloatButton Icon="DownloadOutlined" Style="{DynamicResource AntFloatButtonInGroupStyle}" />
+                                <ant:AntFloatButton Icon="FileOutlined" Style="{DynamicResource AntFloatButtonInGroupStyle}" />
+                            </ant:AntFloatButtonGroup>
+                        </WrapPanel>
+
+                        <TextBlock Text="回到顶部（固定在窗口右下角，不随内容滚动）" Style="{DynamicResource AntTextTertiary}" FontSize="12" Margin="0,10,0,0" />
+                        <Border Height="150" Margin="0,8,0,0" Background="{DynamicResource AntFillTertiaryBrush}" CornerRadius="8" Padding="20,16">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="向下滚动整页，右下角的返回顶部按钮会一直贴住窗口右下角，不会跟着内容移出视口。"
+                                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" />
+                                <TextBlock Text="按钮外缘的蓝色进度圈随页面滚动增长，滚到页面底部时闭合成整圈；点击后缓动回到顶部，进度归零、按钮隐藏。"
+                                           Style="{DynamicResource AntTextTertiary}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+
+        <!-- Icon -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Icon 图标" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="antd 官方图标集：447 个 Outlined、249 个 Filled、150 个 TwoTone，SVG 转 PathGeometry 后按图标名直接引用；支持尺寸、颜色、Rotate 与 IsSpin，双色图标的主色跟随 Foreground（可用 TwoToneColor 覆盖），副色自动取主色 45%。"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" TextWrapping="Wrap" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="基本用法 / 旋转 / 旋转动画" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <UniformGrid Columns="5" Margin="0,12,0,0">
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="RedoOutlined" Rotate="0" FontSize="24" /><TextBlock Text="rotate 0" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="RedoOutlined" Rotate="90" FontSize="24" /><TextBlock Text="rotate 90" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="RedoOutlined" Rotate="180" FontSize="24" /><TextBlock Text="rotate 180" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="RedoOutlined" Rotate="270" FontSize="24" /><TextBlock Text="rotate 270" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="LoadingOutlined" IsSpin="True" FontSize="24" Foreground="{DynamicResource AntPrimaryBrush}" /><TextBlock Text="spin" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="尺寸与颜色" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <ant:AntIcon Icon="StarOutlined" FontSize="14" Margin="0,0,20,0" />
+                        <ant:AntIcon Icon="StarOutlined" FontSize="16" Margin="0,0,20,0" />
+                        <ant:AntIcon Icon="StarOutlined" FontSize="20" Margin="0,0,20,0" />
+                        <ant:AntIcon Icon="StarOutlined" FontSize="24" Margin="0,0,20,0" />
+                        <ant:AntIcon Icon="StarOutlined" FontSize="32" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <ant:AntIcon Icon="InfoCircleOutlined" FontSize="20" Margin="0,0,20,0" Foreground="{DynamicResource AntPrimaryBrush}" />
+                        <ant:AntIcon Icon="CheckCircleFilled" FontSize="20" Margin="0,0,20,0" Foreground="{DynamicResource AntGreenBrush}" />
+                        <ant:AntIcon Icon="WarningFilled" FontSize="20" Margin="0,0,20,0" Foreground="{DynamicResource AntGoldBrush}" />
+                        <ant:AntIcon Icon="CloseCircleFilled" FontSize="20" Margin="0,0,20,0" Foreground="{DynamicResource AntErrorBrush}" />
+                        <ant:AntIcon Icon="StarOutlined" FontSize="20" Margin="0,0,20,0" Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                        <ant:AntIcon Icon="StarFilled" FontSize="20" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="方向性图标" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="方向箭头、翻页与播放控制，全部为 antd 原名" Style="{DynamicResource AntTextTertiary}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    <UniformGrid Columns="8" Margin="0,12,0,0">
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="LeftOutlined" FontSize="24" /><TextBlock Text="left" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="RightOutlined" FontSize="24" /><TextBlock Text="right" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="UpOutlined" FontSize="24" /><TextBlock Text="up" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="DownOutlined" FontSize="24" /><TextBlock Text="down" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CaretDownOutlined" FontSize="24" /><TextBlock Text="caret-down" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CaretUpOutlined" FontSize="24" /><TextBlock Text="caret-up" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="StepBackwardOutlined" FontSize="24" /><TextBlock Text="backward" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="StepForwardOutlined" FontSize="24" /><TextBlock Text="forward" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="PlayCircleOutlined" FontSize="24" /><TextBlock Text="play" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="PauseCircleOutlined" FontSize="24" /><TextBlock Text="pause" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="ZoomOutOutlined" FontSize="24" /><TextBlock Text="zoom-out" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="ZoomInOutlined" FontSize="24" /><TextBlock Text="zoom-in" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="提示与建议" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="状态、反馈与补充说明类图标" Style="{DynamicResource AntTextTertiary}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    <UniformGrid Columns="8" Margin="0,12,0,0">
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="InfoCircleOutlined" FontSize="24" /><TextBlock Text="info-circle" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CheckOutlined" FontSize="24" /><TextBlock Text="check" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="WarningOutlined" FontSize="24" /><TextBlock Text="warning" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="ExclamationCircleOutlined" FontSize="24" /><TextBlock Text="exclamation" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="PlusOutlined" FontSize="24" /><TextBlock Text="plus" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CloseOutlined" FontSize="24" /><TextBlock Text="close" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="StarOutlined" FontSize="24" /><TextBlock Text="star" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="StarFilled" FontSize="24" /><TextBlock Text="star-filled" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CommentOutlined" FontSize="24" /><TextBlock Text="comment" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="MessageFilled" FontSize="24" /><TextBlock Text="comment-filled" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="ClockCircleOutlined" FontSize="24" /><TextBlock Text="clock" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="QuestionCircleOutlined" FontSize="24" /><TextBlock Text="question-circle" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="编辑类图标" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="文本编辑、格式化与撤销" Style="{DynamicResource AntTextTertiary}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    <UniformGrid Columns="8" Margin="0,12,0,0">
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="EditOutlined" FontSize="24" /><TextBlock Text="edit" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="DeleteOutlined" FontSize="24" /><TextBlock Text="delete" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CopyOutlined" FontSize="24" /><TextBlock Text="copy" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="ScissorOutlined" FontSize="24" /><TextBlock Text="scissor" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="SaveOutlined" FontSize="24" /><TextBlock Text="save" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="BoldOutlined" FontSize="24" /><TextBlock Text="bold" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="ItalicOutlined" FontSize="24" /><TextBlock Text="italic" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="UnderlineOutlined" FontSize="24" /><TextBlock Text="underline" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="UndoOutlined" FontSize="24" /><TextBlock Text="undo" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="RedoOutlined" FontSize="24" /><TextBlock Text="redo" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="FontSizeOutlined" FontSize="24" /><TextBlock Text="font-size" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="OrderedListOutlined" FontSize="24" /><TextBlock Text="ordered-list" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="数据类图标" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="图表、统计与数据组织" Style="{DynamicResource AntTextTertiary}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    <UniformGrid Columns="8" Margin="0,12,0,0">
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="LineChartOutlined" FontSize="24" /><TextBlock Text="line-chart" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="BarChartOutlined" FontSize="24" /><TextBlock Text="chart" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CalendarOutlined" FontSize="24" /><TextBlock Text="calendar" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="TableOutlined" FontSize="24" /><TextBlock Text="columns" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="SafetyCertificateOutlined" FontSize="24" /><TextBlock Text="shield" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="MenuOutlined" FontSize="24" /><TextBlock Text="menu" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="品牌和标识" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="品牌与设备标识（矢量图形，不再依赖系统字体里的品牌字形）" Style="{DynamicResource AntTextTertiary}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    <UniformGrid Columns="8" Margin="0,12,0,0">
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="GlobalOutlined" FontSize="24" /><TextBlock Text="globe" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="MailOutlined" FontSize="24" /><TextBlock Text="mail" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="PhoneOutlined" FontSize="24" /><TextBlock Text="phone" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CameraOutlined" FontSize="24" /><TextBlock Text="camera" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="PictureOutlined" FontSize="24" /><TextBlock Text="picture" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="VideoCameraOutlined" FontSize="24" /><TextBlock Text="video" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="WifiOutlined" FontSize="24" /><TextBlock Text="wifi" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="SafetyOutlined" FontSize="24" /><TextBlock Text="shield" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="网站通用图标" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="页面导航、文档与设置等高频符号" Style="{DynamicResource AntTextTertiary}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    <UniformGrid Columns="8" Margin="0,12,0,0">
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="HomeOutlined" FontSize="24" /><TextBlock Text="home" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="SearchOutlined" FontSize="24" /><TextBlock Text="search" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="SettingOutlined" FontSize="24" /><TextBlock Text="setting" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="UserOutlined" FontSize="24" /><TextBlock Text="user" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="FileOutlined" FontSize="24" /><TextBlock Text="file" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="FilePdfOutlined" FontSize="24" /><TextBlock Text="file-pdf" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="FolderOutlined" FontSize="24" /><TextBlock Text="folder" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="ToolOutlined" FontSize="24" /><TextBlock Text="tool" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="antd 原生图标（Outlined / Filled）" FontSize="14" FontWeight="SemiBold" />
+                    <TextBlock Text="按 antd 图标名直接引用；图形来自 @ant-design/icons-svg（MIT），已生成 PathGeometry，不依赖字体，也没有缺字风险" Style="{DynamicResource AntTextTertiary}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    <TextBlock Text="Outlined" Style="{DynamicResource AntTextSecondary}" Margin="0,14,0,0" />
+                    <UniformGrid Columns="10" Margin="0,10,0,0">
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="HomeOutlined" FontSize="22" /><TextBlock Text="home" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="SettingOutlined" FontSize="22" /><TextBlock Text="setting" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="SearchOutlined" FontSize="22" /><TextBlock Text="search" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="BellOutlined" FontSize="22" /><TextBlock Text="bell" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="UserOutlined" FontSize="22" /><TextBlock Text="user" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="MailOutlined" FontSize="22" /><TextBlock Text="mail" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CalendarOutlined" FontSize="22" /><TextBlock Text="calendar" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="ClockCircleOutlined" FontSize="22" /><TextBlock Text="clock" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="TwitchOutlined" FontSize="22" /><TextBlock Text="twitch" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="RocketOutlined" FontSize="22" /><TextBlock Text="rocket" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                    </UniformGrid>
+                    <TextBlock Text="Filled" Style="{DynamicResource AntTextSecondary}" Margin="0,2,0,0" />
+                    <UniformGrid Columns="10" Margin="0,10,0,0">
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="HomeFilled" FontSize="22" /><TextBlock Text="home" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="StarFilled" FontSize="22" /><TextBlock Text="star" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="HeartFilled" FontSize="22" /><TextBlock Text="heart" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CheckCircleFilled" FontSize="22" /><TextBlock Text="check-circle" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CloseCircleFilled" FontSize="22" /><TextBlock Text="close-circle" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="InfoCircleFilled" FontSize="22" /><TextBlock Text="info-circle" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="WarningFilled" FontSize="22" /><TextBlock Text="warning" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="BellFilled" FontSize="22" /><TextBlock Text="bell" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="TwitchFilled" FontSize="22" /><TextBlock Text="twitch" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="RocketFilled" FontSize="22" /><TextBlock Text="rocket" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="双色图标（TwoTone）" FontSize="14" FontWeight="SemiBold" />
+                    <TextBlock Text="每条 SVG 按 fill 拆成两层：主色层跟 Foreground（可用 TwoToneColor 覆盖），副色层自动取主色 45%，与 antd 一致" Style="{DynamicResource AntTextTertiary}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    <UniformGrid Columns="8" Margin="0,14,0,0">
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CheckCircleTwoTone" FontSize="26" /><TextBlock Text="check-circle" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="StarTwoTone" FontSize="26" /><TextBlock Text="star" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="HeartTwoTone" FontSize="26" /><TextBlock Text="heart" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="BellTwoTone" FontSize="26" /><TextBlock Text="bell" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="SmileTwoTone" FontSize="26" /><TextBlock Text="smile" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="CheckCircleTwoTone" TwoToneColor="{DynamicResource AntGreenBrush}" FontSize="26" /><TextBlock Text="TwoToneColor 绿" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="StarTwoTone" TwoToneColor="{DynamicResource AntGoldBrush}" FontSize="26" /><TextBlock Text="TwoToneColor 金" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                        <StackPanel Margin="0,0,0,14" HorizontalAlignment="Center"><ant:AntIcon Icon="HeartTwoTone" TwoToneColor="{DynamicResource AntErrorBrush}" FontSize="26" /><TextBlock Text="TwoToneColor 红" FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource AntTextTertiaryBrush}" /></StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Typography -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Typography 排版" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="标题、文本、段落与链接；语义色、加粗斜体、下划删除线、code / keyboard / mark 装饰，可复制、可编辑、可省略"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" TextWrapping="Wrap" />
+
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="标题（1–5 级）" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="H1 · 38px 系统标题" Style="{DynamicResource AntTitle1}" Margin="0,10,0,0" />
+                    <TextBlock Text="H2 · 30px 页面标题" Style="{DynamicResource AntTitle2}" Margin="0,8,0,0" />
+                    <TextBlock Text="H3 · 24px 区块标题" Style="{DynamicResource AntTitle3}" Margin="0,8,0,0" />
+                    <TextBlock Text="H4 · 20px 卡片标题" Style="{DynamicResource AntTitle4}" Margin="0,8,0,0" />
+                    <TextBlock Text="H5 · 16px 小节标题" Style="{DynamicResource AntTitle5}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="文本与语义" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <WrapPanel Margin="0,10,0,0">
+                        <ant:AntText Text="默认文本" Margin="0,0,20,8" />
+                        <ant:AntText Text="次要文本" Type="Secondary" Margin="0,0,20,8" />
+                        <ant:AntText Text="成功文本" Type="Success" Margin="0,0,20,8" />
+                        <ant:AntText Text="警告文本" Type="Warning" Margin="0,0,20,8" />
+                        <ant:AntText Text="错误文本" Type="Danger" Margin="0,0,20,8" />
+                        <ant:AntText Text="不可用文本" IsDisabled="True" Margin="0,0,20,8" />
+                    </WrapPanel>
+                    <WrapPanel Margin="0,4,0,0">
+                        <ant:AntText Text="加粗" IsStrong="True" Margin="0,0,20,8" />
+                        <ant:AntText Text="斜体" IsItalic="True" Margin="0,0,20,8" />
+                        <ant:AntText Text="下划线" IsUnderline="True" Margin="0,0,20,8" />
+                        <ant:AntText Text="删除线" IsStrikethrough="True" Margin="0,0,20,8" />
+                        <ant:AntLink Text="链接文本" Margin="0,0,20,8" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="特殊文本" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="code 用等宽字体配浅底，keyboard 按键带下边缘，mark 让重点句像被荧光笔扫过"
+                               Style="{DynamicResource AntTextTertiary}" Margin="0,2,0,0" />
+                    <WrapPanel Margin="0,10,0,0">
+                        <ant:AntText Text="npm install antd" IsCode="True" Margin="0,0,20,8" />
+                        <ant:AntText Text="Ctrl + K" IsKeyboard="True" Margin="0,0,20,8" />
+                        <ant:AntText Text="被标记的重点" IsMark="True" Margin="0,0,20,8" />
+                        <ant:AntText Text="已废弃的字段" IsStrikethrough="True" Type="Secondary" Margin="0,0,20,8" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="可复制 / 可编辑" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="复制会临时把图标换成对勾；编辑则原地变输入框，回车提交、Esc 取消、失焦也提交"
+                               Style="{DynamicResource AntTextTertiary}" Margin="0,2,0,0" />
+                    <StackPanel Margin="0,10,0,0">
+                        <ant:AntText Text="https://ant.design/components/typography-cn" IsCopyable="True" Margin="0,0,0,8" />
+                        <ant:AntText Text="点右侧铅笔可以改这段文案" IsEditable="True" Margin="0,0,0,8" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="省略与段落" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="单行用 TextTrimming 直接省略；段落限行后补「展开」，展开即去掉高度上限"
+                               Style="{DynamicResource AntTextTertiary}" Margin="0,2,0,0" />
+                    <ant:AntText Text="单行省略：Ant Design 是一套企业级产品设计体系，以确定性和自然为核心原则，通过模块化、可配置的方式支撑大量中后台产品的一致体验。"
+                                IsEllipsis="True" Width="560" HorizontalAlignment="Left" Margin="0,12,0,0" />
+                    <ant:AntText MaxRows="2" IsExpandable="True" Margin="0,10,0,0"
+                                Text="多行省略：排版是信息层级的外化。标题负责划分区块，正文承载论证，次级文本补充时间与来源，辅助文本只留最必要的状态词。层级一旦混乱，读者需要反复确认自己在哪一段，阅读成本就会翻倍。这套令牌把字号、行高与颜色都收束成有限的几档，正是为了避免这种隐性成本。标题与正文之间只留一档间距，过多的层级会让页面显得零碎，读者也会在段与段之间反复确认位置。" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Divider -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Divider 分割线" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="区分内容区块；带文字时可以用来标注小节，虚线用于更轻的分隔，垂直分割线用于行内并列元素"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="水平分割线 / 带文字" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="上面是内容" Margin="0,8,0,0" />
+                    <ant:AntDivider />
+                    <TextBlock Text="下面是内容" />
+                    <ant:AntDivider Text="居中的小节标题" Margin="0,4" />
+                    <ant:AntDivider Text="文字靠左" TextPlacement="Left" Margin="0,4" />
+                    <ant:AntDivider Text="文字靠右" TextPlacement="Right" Margin="0,4" />
+                </StackPanel>
+            </Border>
+
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="虚线与垂直" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <ant:AntDivider IsDashed="True" Margin="0,10,0,0" />
+                    <ant:AntDivider Text="虚线 + 文字" IsDashed="True" Margin="0,4" />
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="文本" VerticalAlignment="Center" />
+                        <ant:AntDivider Orientation="Vertical" Height="22" Margin="12,0" />
+                        <TextBlock Text="链接" Foreground="{DynamicResource AntPrimaryBrush}" VerticalAlignment="Center" />
+                        <ant:AntDivider Orientation="Vertical" Height="22" Margin="12,0" />
+                        <TextBlock Text="文本" VerticalAlignment="Center" />
+                        <ant:AntDivider Orientation="Vertical" IsDashed="True" Height="22" Margin="12,0" />
+                        <TextBlock Text="虚线垂直" VerticalAlignment="Center" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Space -->
+        <StackPanel>
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Space 间距" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="按统一的间距排布任意子元素：小/中/大档位、垂直排列、自动换行与交叉轴对齐，避免逐个写 Margin"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="间距档位" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="8px" Style="{DynamicResource AntTextTertiary}" Margin="0,6,0,0" />
+                    <ant:AntSpace Spacing="8" Margin="0,4,0,0">
+                        <Button Content="保存" ant:Ant.Variant="Primary" />
+                        <Button Content="取消" />
+                        <Button Content="重置" ant:Ant.Variant="Text" />
+                    </ant:AntSpace>
+                    <TextBlock Text="16px" Style="{DynamicResource AntTextTertiary}" Margin="0,12,0,0" />
+                    <ant:AntSpace Spacing="16">
+                        <Button Content="保存" ant:Ant.Variant="Primary" />
+                        <Button Content="取消" />
+                        <Button Content="重置" ant:Ant.Variant="Text" />
+                    </ant:AntSpace>
+                    <TextBlock Text="24px" Style="{DynamicResource AntTextTertiary}" Margin="0,12,0,0" />
+                    <ant:AntSpace Spacing="24">
+                        <Button Content="保存" ant:Ant.Variant="Primary" />
+                        <Button Content="取消" />
+                        <Button Content="重置" ant:Ant.Variant="Text" />
+                    </ant:AntSpace>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="垂直与换行" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <StackPanel>
+                            <TextBlock Text="垂直 Space" Style="{DynamicResource AntTextTertiary}" />
+                            <ant:AntSpace Orientation="Vertical" Spacing="8" Margin="0,6,0,0">
+                                <Button Content="第一个" />
+                                <Button Content="第二个" />
+                                <Button Content="第三个" />
+                            </ant:AntSpace>
+                        </StackPanel>
+                        <Border Width="1" Background="{DynamicResource AntBorderSecondaryBrush}" Margin="32,0" />
+                        <StackPanel Width="420">
+                            <TextBlock Text="自动换行" Style="{DynamicResource AntTextTertiary}" />
+                            <ant:AntSpace Wrap="True" Spacing="8" Margin="0,6,0,0">
+                                <Button Content="第一个" />
+                                <Button Content="第二个" />
+                                <Button Content="第三个" />
+                                <Button Content="第四个" />
+                                <Button Content="第五个" />
+                                <Button Content="第六个" />
+                                <Button Content="第七个" />
+                                <Button Content="第八个" />
+                            </ant:AntSpace>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="交叉轴对齐" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="容器高度固定时才有意义：Align 取 Top / Center / Bottom，子元素按自身高度贴齐"
+                               Style="{DynamicResource AntTextTertiary}" Margin="0,2,0,0" />
+                    <Border Height="72" Background="{DynamicResource AntFillTertiaryBrush}" CornerRadius="6" Margin="0,10,0,0" Padding="12">
+                        <ant:AntSpace Align="Top">
+                            <Button Content="高一点的按钮" Height="48" />
+                            <Button Content="普通" Height="26" Padding="0,0" />
+                        </ant:AntSpace>
+                    </Border>
+                    <Border Height="72" Background="{DynamicResource AntFillTertiaryBrush}" CornerRadius="6" Margin="0,8,0,0" Padding="12">
+                        <ant:AntSpace Align="Center">
+                            <Button Content="高一点的按钮" Height="48" />
+                            <Button Content="普通" Height="26" Padding="0,0" />
+                        </ant:AntSpace>
+                    </Border>
+                    <Border Height="72" Background="{DynamicResource AntFillTertiaryBrush}" CornerRadius="6" Margin="0,8,0,0" Padding="12">
+                        <ant:AntSpace Align="Bottom">
+                            <Button Content="高一点的按钮" Height="48" />
+                            <Button Content="普通" Height="26" Padding="0,0" />
+                        </ant:AntSpace>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

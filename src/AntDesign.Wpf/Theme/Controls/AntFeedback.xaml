@@ -1,0 +1,286 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ant="clr-namespace:AntDesign.Wpf">
+
+    <!-- ================= Spin ================= -->
+    <!-- 同时挂 x:Key：模板内部（如 Button 的加载态）必须显式引用，
+         ControlTemplate 里的元素拿不到隐式样式 -->
+    <Style x:Key="AntSpinStyle" TargetType="ant:AntSpin">
+        <Setter Property="Width" Value="20" />
+        <Setter Property="Height" Value="20" />
+        <Setter Property="Foreground" Value="{DynamicResource AntPrimaryBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntSpin">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Viewbox x:Name="PART_Arc" Stretch="Uniform"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Path Data="M 10,1 A 9,9 0 1 1 1,10"
+                                  Stroke="{TemplateBinding Foreground}" StrokeThickness="2.6"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </Viewbox>
+                        <TextBlock x:Name="TipText" Grid.Row="1" Text="{TemplateBinding Tip}"
+                                   HorizontalAlignment="Center" Margin="0,8,0,0" FontSize="12"
+                                   Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Tip, RelativeSource={RelativeSource TemplatedParent}}" Value="">
+                            <Setter TargetName="TipText" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                        <Trigger Property="IsSpinning" Value="False">
+                            <Setter TargetName="PART_Arc" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="SpinSize" Value="Small">
+                            <Setter TargetName="TipText" Property="FontSize" Value="11" />
+                            <Setter TargetName="TipText" Property="Margin" Value="0,6,0,0" />
+                        </Trigger>
+                        <Trigger Property="SpinSize" Value="Large">
+                            <Setter TargetName="TipText" Property="FontSize" Value="14" />
+                            <Setter TargetName="TipText" Property="Margin" Value="0,12,0,0" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 隐式样式：x:Key 的样式不会自动套用，这里再声明一条继承它 -->
+    <Style TargetType="ant:AntSpin" BasedOn="{StaticResource AntSpinStyle}" />
+
+    <!-- ================= Skeleton ================= -->
+    <Style TargetType="ant:AntSkeleton">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntSkeleton">
+                    <Grid>
+                        <StackPanel x:Name="PART_Body" Orientation="Vertical" HorizontalAlignment="Left" />
+                        <ContentPresenter x:Name="PART_Content" Visibility="Collapsed"
+                                          Content="{TemplateBinding Content}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= Modal ================= -->
+    <Style x:Key="AntModalCloseButton" TargetType="Button">
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="22" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource AntTextTertiaryBrush}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bg" Background="Transparent" CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{DynamicResource AntFillSecondaryBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource AntTextBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ant:AntModal">
+        <Setter Property="Panel.ZIndex" Value="1000" />
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntModal">
+                    <Grid x:Name="PART_Root">
+                        <Border x:Name="PART_Mask" Background="{DynamicResource AntBgMaskBrush}" />
+
+                        <Border Width="{TemplateBinding DialogWidth}" MaxWidth="720"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Background="{DynamicResource AntBgElevatedBrush}"
+                                CornerRadius="{DynamicResource AntCornerRadiusLG}"
+                                Effect="{DynamicResource AntShadow3}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Grid Margin="24,16,16,16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{TemplateBinding Title}" FontSize="16" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource AntTextHeadingBrush}" VerticalAlignment="Center" />
+                                    <Button x:Name="PART_Close" Grid.Column="1"
+                                            Style="{StaticResource AntModalCloseButton}" Content="✕" />
+                                </Grid>
+
+                                <ContentPresenter Grid.Row="1" Margin="24,0,24,8" />
+
+                                <Border x:Name="FooterHost" Grid.Row="2" BorderBrush="{DynamicResource AntBorderSecondaryBrush}"
+                                        BorderThickness="0,1,0,0" Padding="24,12">
+                                    <ContentPresenter Content="{TemplateBinding Footer}" HorizontalAlignment="Right" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsOpen" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="ShowMask" Value="False">
+                            <Setter TargetName="PART_Mask" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="ShowClose" Value="False">
+                            <Setter TargetName="PART_Close" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <!-- ================= Drawer ================= -->
+    <Style TargetType="ant:AntDrawer">
+        <Setter Property="Panel.ZIndex" Value="1000" />
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntDrawer">
+                    <Grid x:Name="PART_Root">
+                        <Border x:Name="PART_Mask" Background="{DynamicResource AntBgMaskBrush}" />
+
+                        <Grid x:Name="PART_Panel" Width="{TemplateBinding DrawerWidth}"
+                              HorizontalAlignment="Right">
+                            <!-- 阴影单独一层，避免 Effect 栅格化正文文字 -->
+                            <Border Background="{DynamicResource AntBgElevatedBrush}"
+                                    Effect="{DynamicResource AntShadow3}" />
+                            <Border Background="{DynamicResource AntBgElevatedBrush}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Margin="24,16,16,16">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{TemplateBinding Title}" FontSize="16" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource AntTextHeadingBrush}"
+                                                   VerticalAlignment="Center" />
+                                        <ContentPresenter Grid.Column="1" Margin="12,0,0,0"
+                                                          VerticalAlignment="Center"
+                                                          Content="{TemplateBinding Extra}" />
+                                        <Button x:Name="PART_Close" Grid.Column="2"
+                                                Style="{StaticResource AntModalCloseButton}" Content="✕" />
+                                    </Grid>
+
+                                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled">
+                                        <ContentPresenter Margin="24,0,24,24" />
+                                    </ScrollViewer>
+
+                                    <Border x:Name="FooterHost" Grid.Row="2"
+                                            BorderBrush="{DynamicResource AntBorderSecondaryBrush}"
+                                            BorderThickness="0,1,0,0" Padding="24,12">
+                                        <ContentPresenter Content="{TemplateBinding Footer}"
+                                                          HorizontalAlignment="Right" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsOpen" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="ShowClose" Value="False">
+                            <Setter TargetName="PART_Close" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="Placement" Value="Left">
+                            <Setter TargetName="PART_Panel" Property="HorizontalAlignment" Value="Left" />
+                        </Trigger>
+                        <Trigger Property="ShowMask" Value="False">
+                            <Setter TargetName="PART_Mask" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- ================= Popconfirm ================= -->
+    <Style TargetType="ant:AntPopconfirm">
+        <Setter Property="Foreground" Value="{DynamicResource AntTextBrush}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ant:AntPopconfirm">
+                    <Grid>
+                        <Border x:Name="PART_Trigger" Background="Transparent">
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+                        </Border>
+
+                        <Popup x:Name="PART_Popup"
+                               IsOpen="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                               Placement="{TemplateBinding Placement}"
+                               PlacementTarget="{Binding ElementName=PART_Trigger}"
+                               StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                            <Grid Margin="8">
+                                <Border Background="{DynamicResource AntBgElevatedBrush}" CornerRadius="8"
+                                        Effect="{DynamicResource AntShadowPopup}" />
+                                <Border Background="{DynamicResource AntBgElevatedBrush}" CornerRadius="8"
+                                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" BorderThickness="1"
+                                        Padding="16" Width="248">
+                                    <StackPanel TextElement.Foreground="{DynamicResource AntTextBrush}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <ant:AntIcon x:Name="PopIcon" Icon="{TemplateBinding Icon}" FontSize="14"
+                                                         Foreground="{DynamicResource AntWarningBrush}"
+                                                         VerticalAlignment="Top" Margin="0,2,8,0" />
+                                            <TextBlock Text="{TemplateBinding Title}" FontSize="14" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource AntTextHeadingBrush}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <TextBlock Text="{TemplateBinding Description}" FontSize="12" Margin="22,6,0,0"
+                                                   Foreground="{DynamicResource AntTextSecondaryBrush}" TextWrapping="Wrap" />
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                                            <Button x:Name="PART_Cancel" Content="{TemplateBinding CancelText}" Margin="0,0,8,0" />
+                                            <Button x:Name="PART_Ok" Content="{TemplateBinding OkText}" ant:Ant.Variant="Primary" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ShowCancel" Value="False">
+                            <Setter TargetName="PART_Cancel" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="OkDanger" Value="True">
+                            <Setter TargetName="PART_Ok" Property="ant:Ant.IsDanger" Value="True" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

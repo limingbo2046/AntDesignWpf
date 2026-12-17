@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Tokens/AntColor.Light.xaml" />
+        <ResourceDictionary Source="Tokens/AntTypography.xaml" />
+        <ResourceDictionary Source="Tokens/AntLayout.xaml" />
+        <ResourceDictionary Source="Tokens/AntElevation.xaml" />
+        <ResourceDictionary Source="Tokens/AntMotion.xaml" />
+        <ResourceDictionary Source="AntConverters.xaml" />
+        <ResourceDictionary Source="Icons/AntIcons.Outlined.xaml" />
+        <ResourceDictionary Source="Icons/AntIcons.TwoTone.xaml" />
+        <ResourceDictionary Source="Icons/AntIcons.Filled.xaml" />
+
+        <ResourceDictionary Source="Controls/AntButton.xaml" />
+        <ResourceDictionary Source="Controls/AntInput.xaml" />
+        <ResourceDictionary Source="Controls/AntDisplay.xaml" />
+    <ResourceDictionary Source="Controls/AntDisplayExtra.xaml" />
+        <ResourceDictionary Source="Controls/AntNavigation.xaml" />
+        <ResourceDictionary Source="Controls/AntFeedback.xaml" />
+        <ResourceDictionary Source="Controls/AntFloat.xaml" />
+        <ResourceDictionary Source="Controls/AntWindow.xaml" />
+        <ResourceDictionary Source="Controls/AntScrollBar.xaml" />
+        <ResourceDictionary Source="Controls/AntTypographyControl.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>
+
+

@@ -1,0 +1,492 @@
+<UserControl x:Class="AntDesign.Wpf.Gallery.Pages.FeedbackPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ant="clr-namespace:AntDesign.Wpf;assembly=AntDesign.Wpf">
+    <StackPanel>
+
+        <!-- 1 Alert -->
+        <StackPanel x:Name="AlertSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Alert 警告提示" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="四种类型，可带描述、关闭按钮、横幅形态与右侧操作区"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <ant:AntAlert Type="Info" Title="信息提示" Description="用于承载说明性、非阻断性的信息。" />
+                    <ant:AntAlert Type="Success" Title="操作成功" Margin="0,12,0,0"
+                                  Description="数据已保存，将在 3 秒内同步到服务端。" IsClosable="True" />
+                    <ant:AntAlert Type="Warning" Title="需要注意" Margin="0,12,0,0"
+                                  Description="当前组件的 API 尚未稳定，升级前请先查看变更日志。" />
+                    <ant:AntAlert Type="Error" Title="提交失败" Margin="0,12,0,0" CloseText="知道了"
+                                  Description="网络请求超时，请检查代理设置后重试。" IsClosable="True" />
+                    <ant:AntAlert Type="Info" Title="无图标的提示" ShowIcon="False" Margin="0,12,0,0" />
+                    <ant:AntAlert Type="Warning" Title="磁盘空间不足" IsClosable="True" Margin="0,12,0,0"
+                                  Description="剩余 2.1 GB，建议清理构建缓存。">
+                        <ant:AntAlert.Action>
+                            <Button Content="去清理" ant:Ant.Variant="Link" Padding="0" />
+                        </ant:AntAlert.Action>
+                    </ant:AntAlert>
+                    <ant:AntAlert Type="Warning" Title="横幅形态：本次发布包含不兼容变更" Banner="True"
+                                  IsClosable="True" ShowIcon="False" Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 2 Drawer -->
+        <StackPanel x:Name="DrawerSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Drawer 抽屉" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="四个方向滑出；支持大尺寸、标题栏额外内容、遮罩开关与 Esc 关闭"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <WrapPanel>
+                    <Button Content="右侧抽屉" ant:Ant.Variant="Primary" Margin="0,0,10,10" Click="OnOpenDrawerRight" />
+                    <Button Content="左侧抽屉" Margin="0,0,10,10" Click="OnOpenDrawerLeft" />
+                    <Button Content="顶部抽屉" Margin="0,0,10,10" Click="OnOpenDrawerTop" />
+                    <Button Content="底部抽屉" Margin="0,0,10,10" Click="OnOpenDrawerBottom" />
+                    <Button Content="大尺寸" ant:Ant.Variant="Dashed" Margin="0,0,10,10" Click="OnOpenDrawerLarge" />
+                    <Button Content="无遮罩" ant:Ant.Variant="Text" Margin="0,0,10,10" Click="OnOpenDrawerNoMask" />
+                </WrapPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 3 Message -->
+        <StackPanel x:Name="MessageSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Message 全局提示" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="窗口顶部居中，可堆叠；支持自定义图标、关闭回调与按 key 替换"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <WrapPanel>
+                    <Button Content="成功提示" ant:Ant.Variant="Primary" Margin="0,0,10,10" Click="OnSuccessMessage" />
+                    <Button Content="信息提示" Margin="0,0,10,10" Click="OnInfoMessage" />
+                    <Button Content="警告提示" Margin="0,0,10,10" Click="OnWarnMessage" />
+                    <Button Content="错误提示" ant:Ant.IsDanger="True" Margin="0,0,10,10" Click="OnErrorMessage" />
+                    <Button Content="自定义图标" ant:Ant.Variant="Dashed" Margin="0,0,10,10" Click="OnIconMessage" />
+                    <Button Content="同 key 替换" ant:Ant.Variant="Text" Margin="0,0,10,10" Click="OnKeyMessage" />
+                </WrapPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 4 Modal -->
+        <StackPanel x:Name="ModalSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Modal 对话框" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="遮罩对话框；支持三种尺寸、无遮罩模式与 Esc 关闭"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <WrapPanel>
+                    <Button Content="默认对话框" ant:Ant.Variant="Primary" Margin="0,0,10,10" Click="OnOpenModal" />
+                    <Button Content="小尺寸" Margin="0,0,10,10" Click="OnOpenModalSmall" />
+                    <Button Content="大尺寸" Margin="0,0,10,10" Click="OnOpenModalLarge" />
+                    <Button Content="无遮罩" ant:Ant.Variant="Dashed" Margin="0,0,10,10" Click="OnOpenModalNoMask" />
+                </WrapPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 5 Notification -->
+        <StackPanel x:Name="NotificationSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Notification 通知提醒框" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="角落通知卡片，支持四个弹出位置、自定义图标、操作按钮与堆叠"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <WrapPanel>
+                    <Button Content="右上角通知" ant:Ant.Variant="Primary" Margin="0,0,10,10" Click="OnNotification" />
+                    <Button Content="错误通知" ant:Ant.IsDanger="True" Margin="0,0,10,10" Click="OnErrorNotification" />
+                    <Button Content="左下角" Margin="0,0,10,10" Click="OnBottomLeftNotification" />
+                    <Button Content="自定义图标" ant:Ant.Variant="Dashed" Margin="0,0,10,10" Click="OnIconNotification" />
+                    <Button Content="全部关闭" ant:Ant.Variant="Text" Margin="0,0,10,10" Click="OnCloseAllNotification" />
+                </WrapPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 6 Popconfirm -->
+        <StackPanel x:Name="PopconfirmSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Popconfirm 气泡确认框" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="点击触发器后在浮层里二次确认；支持危险按钮、隐藏取消与十二向定位"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <WrapPanel>
+                    <ant:AntPopconfirm Title="删除这条记录？" Description="删除后不可恢复，请确认是否继续。"
+                                      OkText="删除" CancelText="取消" OkDanger="True" Confirmed="OnConfirmDelete"
+                                      Margin="0,0,12,0">
+                        <Button Content="删除记录" ant:Ant.IsDanger="True" />
+                    </ant:AntPopconfirm>
+                    <ant:AntPopconfirm Title="仅确认，无取消" Description="该操作只会触发一次提示。"
+                                      OkText="我知道了" ShowCancel="False" Placement="Top"
+                                      Confirmed="OnSimpleConfirm" Margin="0,0,12,0">
+                        <Button Content="单按钮确认" />
+                    </ant:AntPopconfirm>
+                    <ant:AntPopconfirm Title="发布到生产环境？" Description="将覆盖当前线上版本。"
+                                      OkText="发布" CancelText="再想想" Placement="Right" Icon="WarningOutlined"
+                                      Confirmed="OnSimpleConfirm">
+                        <Button Content="发布版本" ant:Ant.Variant="Primary" />
+                    </ant:AntPopconfirm>
+                </WrapPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 7 Progress -->
+        <StackPanel x:Name="ProgressSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Progress 进度条" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="线形 / 圆环 / 仪表盘；覆盖尺寸、端点形状、渐变、分段、步骤、成功色与数值位置"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <WrapPanel>
+                    <!-- 线形进度条 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="线形进度条" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="标准的进度条，默认 8px 高、右侧显示百分比。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <ant:AntProgress Value="30" />
+                        <ant:AntProgress Value="50" Margin="0,8,0,0" />
+                    </StackPanel>
+
+                    <!-- 进度圈 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="进度圈" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="圈形进度，线宽是画布宽度的百分比（默认 6%）。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <StackPanel Orientation="Horizontal">
+                            <ant:AntProgress Type="Circle" Value="75" Width="120" Height="120" />
+                            <ant:AntProgress Type="Circle" Value="75" Width="90" Height="90" Margin="24,0,0,0" />
+                            <ant:AntProgress Type="Circle" Value="75" Width="60" Height="60" Margin="24,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- 小型进度条 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="小型进度条" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="Size=Small：6px 线宽、12px 文字，适合狭窄区域。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <ant:AntProgress Value="30" Size="Small" Width="200" HorizontalAlignment="Left" />
+                        <ant:AntProgress Value="50" Size="Small" Width="200" Margin="0,8,0,0" HorizontalAlignment="Left" />
+                    </StackPanel>
+
+                    <!-- 小型进度圈 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="小型进度圈" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="宽度≤20 时自动隐藏圈内文字。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <StackPanel Orientation="Horizontal">
+                            <ant:AntProgress Type="Circle" Value="60" Width="60" Height="60" Size="Small" />
+                            <ant:AntProgress Type="Circle" Value="60" Width="40" Height="40" Size="Small" Margin="24,0,0,0" />
+                            <ant:AntProgress Type="Circle" Value="60" Width="18" Height="18" StrokeWidth="30" Margin="24,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- 动态展示 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="动态展示" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="会动的进度条：Value 由 DispatcherTimer 持续递增。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <ant:AntProgress x:Name="DynamicLine" Value="0" Status="Active" />
+                        <ant:AntProgress x:Name="DynamicCircle" Type="Circle" Value="0" Width="90" Height="90"
+                                         Margin="0,12,0,0" HorizontalAlignment="Left" />
+                    </StackPanel>
+
+                    <!-- 自定义文字格式 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="自定义文字格式" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="Format 中用 {0} 表示 percent、{1} 表示 successPercent。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <ant:AntProgress Value="75" Format="{}{0} Days" />
+                        <ant:AntProgress Value="100" Status="Success" Format="Done" Margin="0,8,0,0" />
+                        <ant:AntProgress Type="Circle" Value="75" Format="{}{0} 天" Width="100" Height="100" Margin="0,8,0,0"
+                                         HorizontalAlignment="Left" />
+                    </StackPanel>
+
+                    <!-- 仪表盘 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="仪表盘" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="GapDegree 调缺口角度（0~295），GapPosition 调缺口位置。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <StackPanel Orientation="Horizontal">
+                            <ant:AntProgress Type="Dashboard" Value="75" Width="110" Height="110" />
+                            <ant:AntProgress Type="Dashboard" Value="75" Width="110" Height="110" GapDegree="0"
+                                             Margin="20,0,0,0" />
+                            <ant:AntProgress Type="Dashboard" Value="75" Width="110" Height="110" GapDegree="180"
+                                             GapPosition="Top" Margin="20,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- 分段进度条 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="分段进度条" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="Steps 把进度条切成等宽小段，StepsGap 控制段间距。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <ant:AntProgress Value="30" Steps="3" />
+                        <ant:AntProgress Value="50" Steps="5" Margin="0,8,0,0" />
+                        <ant:AntProgress Value="60" Steps="10" StepsGap="6" Margin="0,8,0,0" />
+                    </StackPanel>
+
+                    <!-- 边缘形状 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="边缘形状" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="strokeLinecap：Round 圆弧 / Butt 平口 / Square 方口。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <ant:AntProgress Value="75" LineCap="Round" />
+                        <ant:AntProgress Value="75" LineCap="Butt" Margin="0,8,0,0" />
+                        <ant:AntProgress Value="75" LineCap="Square" Margin="0,8,0,0" />
+                    </StackPanel>
+
+                    <!-- 自定义渐变色 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="自定义进度条渐变色" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="StrokeColor 接受任意 Brush，此处用 LinearGradientBrush。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <ant:AntProgress Value="99.9">
+                            <ant:AntProgress.StrokeColor>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#108EE9" Offset="0" />
+                                    <GradientStop Color="#722ED1" Offset="1" />
+                                </LinearGradientBrush>
+                            </ant:AntProgress.StrokeColor>
+                        </ant:AntProgress>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <ant:AntProgress Type="Circle" Value="90" Width="90" Height="90">
+                                <ant:AntProgress.StrokeColor>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#108EE9" Offset="0" />
+                                        <GradientStop Color="#52C41A" Offset="1" />
+                                    </LinearGradientBrush>
+                                </ant:AntProgress.StrokeColor>
+                            </ant:AntProgress>
+                            <ant:AntProgress Type="Dashboard" Value="90" Width="120" Height="110" GapDegree="120"
+                                             GapPosition="Top" Margin="20,0,0,0">
+                                <ant:AntProgress.StrokeColor>
+                                    <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                                        <GradientStop Color="#FA8C16" Offset="0" />
+                                        <GradientStop Color="#EB2F96" Offset="1" />
+                                    </LinearGradientBrush>
+                                </ant:AntProgress.StrokeColor>
+                            </ant:AntProgress>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- 步骤进度条 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="步骤进度条" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="带步骤的线形进度，段数可自定义。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <TextBlock Text="自定义段数：3" FontSize="12" Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                        <ant:AntProgress Value="50" Steps="3" Margin="0,6,0,0" />
+                        <TextBlock Text="自定义间隔：StepsGap=10" FontSize="12" Foreground="{DynamicResource AntTextSecondaryBrush}" Margin="0,10,0,0" />
+                        <ant:AntProgress Value="50" Steps="4" StepsGap="10" Margin="0,6,0,0" />
+                    </StackPanel>
+
+                    <!-- 步骤进度圈 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="步骤进度圈" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="Steps 同样适用于圆环与仪表盘，默认间隔 2px。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <StackPanel Orientation="Horizontal">
+                            <ant:AntProgress Type="Circle" Value="50" Steps="3" Width="110" Height="110" />
+                            <ant:AntProgress Type="Circle" Value="50" Steps="10" StepsGap="2" Width="110" Height="110" Margin="20,0,0,0" />
+                            <ant:AntProgress Type="Circle" Value="50" Steps="5" StepsGap="10" Width="110" Height="110" Margin="20,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- 尺寸 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="尺寸" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="Width / Height 直接控制画布；Size=Small 统一缩小线宽与文字。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <ant:AntProgress Value="60" Width="300" HorizontalAlignment="Left" />
+                        <ant:AntProgress Value="60" Width="300" Size="Small" Margin="0,8,0,0" HorizontalAlignment="Left" />
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <ant:AntProgress Type="Circle" Value="60" Width="100" Height="100" />
+                            <ant:AntProgress Type="Circle" Value="60" Width="60" Height="60" Margin="20,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- 数值位置 -->
+                    <StackPanel x:Name="ProgressInfoSection" Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="改变进度数值位置" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="InfoType 控制条内 / 条外，InfoAlign 控制 Start / Center / End。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <ant:AntProgress Value="0" Width="300" StrokeWidth="20" StrokeColor="#E6F4FF"
+                                         InfoType="Inner" InfoAlign="Center" HorizontalAlignment="Left" />
+                        <ant:AntProgress Value="50" Width="300" StrokeWidth="20" StrokeColor="#B7EB8F"
+                                         InfoType="Inner" InfoAlign="Start" Margin="0,6,0,0" HorizontalAlignment="Left" />
+                        <ant:AntProgress Value="60" Width="300" StrokeWidth="20" StrokeColor="#001342"
+                                         InfoType="Inner" InfoAlign="End" Margin="0,6,0,0" HorizontalAlignment="Left" />
+                        <ant:AntProgress Value="60" Width="300" InfoType="Outer" InfoAlign="Start"
+                                         Margin="0,6,0,0" HorizontalAlignment="Left" />
+                        <ant:AntProgress Value="60" Width="300" Size="Small" InfoType="Outer" InfoAlign="Center"
+                                         Margin="0,6,0,0" HorizontalAlignment="Left" />
+                    </StackPanel>
+
+                    <!-- 成功与异常 -->
+                    <StackPanel Width="400" Margin="0,0,16,20">
+                        <TextBlock Text="成功与异常" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                        <TextBlock Text="Status=Success/Exception 换状态色；ShowInfo 时显示对勾/叉号图标。" FontSize="12"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" Margin="0,2,0,10" />
+                        <ant:AntProgress Value="60" SuccessPercent="30" />
+                        <ant:AntProgress Value="70" Status="Exception" Margin="0,8,0,0" />
+                        <ant:AntProgress Value="100" Status="Success" Margin="0,8,0,0" />
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <ant:AntProgress Type="Circle" Value="30" SuccessPercent="30" Width="100" Height="100" />
+                            <ant:AntProgress Type="Circle" Value="70" Status="Exception" Width="100" Height="100" Margin="20,0,0,0" />
+                            <ant:AntProgress Type="Circle" Value="100" Status="Success" Width="100" Height="100" Margin="20,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                </WrapPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 7.5 ProgressRing -->
+        <StackPanel x:Name="ProgressRingSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="ProgressRing 环形进度" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="独立的圆环进度控件：整数百分比、线宽与中心文字各自可配"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <WrapPanel>
+                    <StackPanel MinWidth="112" Margin="0,0,32,0">
+                        <ant:AntProgressRing Value="30" Width="96" Height="96" />
+                        <TextBlock Text="Value=30" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel MinWidth="112" Margin="0,0,32,0">
+                        <ant:AntProgressRing Value="72" StrokeThickness="10" Width="120" Height="120" />
+                        <TextBlock Text="线宽 10" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel MinWidth="112" Margin="0,0,32,0">
+                        <ant:AntProgressRing Value="100" StrokeThickness="12" Width="96" Height="96" />
+                        <TextBlock Text="满环" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel MinWidth="112">
+                        <ant:AntProgressRing Value="45" ShowText="False" Width="64" Height="64" />
+                        <TextBlock Text="无中心文字" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                </WrapPanel>
+            </Border>
+        </StackPanel>
+        <!-- 8 Result -->
+        <StackPanel x:Name="ResultSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Result 结果页" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="任务结果反馈，带状态图标、标题、副标题与操作区"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <ant:AntResult Status="Success" Title="组件库构建成功"
+                                   SubTitle="77 个可运行单元已编译通过，0 warning、0 error。">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button Content="打开 Gallery" ant:Ant.Variant="Primary" />
+                            <Button Content="查看日志" Margin="8,0,0,0" />
+                            <Button Content="返回首页" ant:Ant.Variant="Link" Margin="8,0,0,0" />
+                        </StackPanel>
+                    </ant:AntResult>
+                    <Border BorderBrush="{DynamicResource AntBorderSecondaryBrush}" BorderThickness="0,1,0,0" Margin="0,8,0,0" />
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ant:AntResult Grid.Column="0" Status="Forbidden" Title="403" SubTitle="无权访问该页面" />
+                        <ant:AntResult Grid.Column="1" Status="NotFound" Title="404" SubTitle="页面不存在" />
+                        <ant:AntResult Grid.Column="2" Status="ServerError" Title="500" SubTitle="服务端异常" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 9 Skeleton -->
+        <StackPanel x:Name="SkeletonSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Skeleton 骨架屏" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="标题 / 头像 / 段落条；支持方形头像、尺寸、圆角胶囊与 loading 切换"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Width="260" Margin="0,0,24,0">
+                        <ant:AntSkeleton Rows="3" ShowAvatar="True" />
+                    </StackPanel>
+                    <StackPanel Width="220" Margin="0,0,24,0">
+                        <ant:AntSkeleton Rows="4" ShowTitle="False" AvatarShape="Square" AvatarSize="48" Width="240" />
+                    </StackPanel>
+                    <StackPanel Width="260">
+                        <ant:AntSkeleton Rows="2" Round="True" TitleWidth="120" />
+                        <ant:AntSkeleton Loading="False" Margin="0,20,0,0">
+                            <ant:AntSkeleton.Content>
+                                <Border Background="{DynamicResource AntFillSecondaryBrush}" CornerRadius="6" Padding="16">
+                                    <TextBlock Text="加载完成：真实内容已替换骨架屏" FontSize="13" TextWrapping="Wrap" />
+                                </Border>
+                            </ant:AntSkeleton.Content>
+                        </ant:AntSkeleton>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 10 Spin -->
+        <StackPanel x:Name="SpinSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Spin 加载中" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="三种尺寸与提示文案；支持延迟出现与停止旋转"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,40,0" VerticalAlignment="Center">
+                        <ant:AntSpin SpinSize="Small" />
+                        <TextBlock Text="Small" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,40,0" VerticalAlignment="Center">
+                        <ant:AntSpin SpinSize="Default" Tip="正在加载" />
+                        <TextBlock Text="Default" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,40,0" VerticalAlignment="Center">
+                        <ant:AntSpin SpinSize="Large" Tip="同步 12 个项目…" Delay="600" />
+                        <TextBlock Text="Large + Delay" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Center">
+                        <ant:AntSpin SpinSize="Small" IsSpinning="False" Tip="已停止" />
+                        <TextBlock Text="IsSpinning=False" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 11 Watermark -->
+        <StackPanel x:Name="WatermarkSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Watermark 水印" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="在任意内容上平铺低透明度文字，不影响交互；支持旋转、间距与颜色"
+                       Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Margin="0,12,0,0" ClipToBounds="True">
+                <ant:AntWatermark WatermarkText="AntDesign" WatermarkFontSize="16" WatermarkGap="96" Height="260">
+                    <StackPanel Margin="24">
+                        <TextBlock Text="构建与发布" FontSize="16" FontWeight="Normal" />
+                        <TextBlock Text="v0.1.0  ·  2026-12-08" FontSize="12" Margin="0,6,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                        <TextBlock Text="AntDesign.Wpf 以零第三方依赖的方式实现 antd 设计语言，Gallery 同时作为组件验收台。"
+                                   TextWrapping="Wrap" Margin="0,16,0,0" Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                        <TextBlock Text="WatermarkColor 可单独指定水印颜色，不再跟随正文 Foreground。"
+                                   TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                    </StackPanel>
+                </ant:AntWatermark>
+            </Border>
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Margin="0,12,0,0" ClipToBounds="True">
+                <ant:AntWatermark WatermarkText="内部资料" WatermarkFontSize="14" WatermarkGap="64"
+                                  WatermarkRotate="0" WatermarkColor="{DynamicResource AntErrorBrush}"
+                                  WatermarkOpacity="0.12" Height="140">
+                    <TextBlock Text="横幅水印：0° 旋转 + 自定义颜色" Margin="24,20,24,0" FontSize="13" />
+                </ant:AntWatermark>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

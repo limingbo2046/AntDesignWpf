@@ -1,0 +1,100 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============ 品牌色 ============ -->
+    <SolidColorBrush x:Key="AntPrimaryBrush" Color="#1677FF" />
+    <SolidColorBrush x:Key="AntPrimaryHoverBrush" Color="#4096FF" />
+    <SolidColorBrush x:Key="AntPrimaryActiveBrush" Color="#0958D9" />
+    <SolidColorBrush x:Key="AntPrimaryBgBrush" Color="#E6F4FF" />
+    <SolidColorBrush x:Key="AntPrimaryBgHoverBrush" Color="#F0F7FF" />
+    <SolidColorBrush x:Key="AntPrimaryBorderBrush" Color="#91CAFF" />
+    <SolidColorBrush x:Key="AntPrimarySoftBrush" Color="#E6F4FF" />
+    <SolidColorBrush x:Key="AntPrimaryTextBrush" Color="#FFFFFF" />
+
+    <!-- ============ 功能色 ============ -->
+    <SolidColorBrush x:Key="AntSuccessBrush" Color="#52C41A" />
+    <SolidColorBrush x:Key="AntSuccessHoverBrush" Color="#73D13D" />
+    <SolidColorBrush x:Key="AntSuccessBgBrush" Color="#F6FFED" />
+    <SolidColorBrush x:Key="AntSuccessBorderBrush" Color="#B7EB8F" />
+
+    <SolidColorBrush x:Key="AntWarningBrush" Color="#FAAD14" />
+    <SolidColorBrush x:Key="AntWarningHoverBrush" Color="#FFC53D" />
+    <SolidColorBrush x:Key="AntWarningBgBrush" Color="#FFFBE6" />
+    <SolidColorBrush x:Key="AntWarningBorderBrush" Color="#FFE58F" />
+
+    <SolidColorBrush x:Key="AntErrorBrush" Color="#FF4D4F" />
+    <SolidColorBrush x:Key="AntErrorHoverBrush" Color="#FF7875" />
+    <SolidColorBrush x:Key="AntErrorActiveBrush" Color="#D9363E" />
+    <SolidColorBrush x:Key="AntErrorBgBrush" Color="#FFF2F0" />
+    <SolidColorBrush x:Key="AntErrorBorderBrush" Color="#FFCCC7" />
+
+    <SolidColorBrush x:Key="AntInfoBrush" Color="#1677FF" />
+    <SolidColorBrush x:Key="AntInfoBgBrush" Color="#E6F4FF" />
+    <SolidColorBrush x:Key="AntInfoBorderBrush" Color="#91CAFF" />
+
+    <!-- ============ 文本色 ============ -->
+    <SolidColorBrush x:Key="AntTextBrush" Color="#1F1F1F" />
+    <SolidColorBrush x:Key="AntTextHeadingBrush" Color="#141414" />
+    <SolidColorBrush x:Key="AntTextSecondaryBrush" Color="#595959" />
+    <SolidColorBrush x:Key="AntTextTertiaryBrush" Color="#8C8C8C" />
+    <SolidColorBrush x:Key="AntTextDisabledBrush" Color="#BFBFBF" />
+    <SolidColorBrush x:Key="AntTextInverseBrush" Color="#FFFFFF" />
+
+    <!-- ============ 背景色 ============ -->
+    <SolidColorBrush x:Key="AntBgLayoutBrush" Color="#F5F5F5" />
+    <SolidColorBrush x:Key="AntBgContainerBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AntBgElevatedBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AntBgSpotlightBrush" Color="#FAFAFA" />
+    <SolidColorBrush x:Key="AntBgMaskBrush" Color="#73000000" />
+
+    <!-- ============ 填充 / 边框 ============ -->
+    <SolidColorBrush x:Key="AntFillSecondaryBrush" Color="#F5F5F5" />
+    <SolidColorBrush x:Key="AntFillTertiaryBrush" Color="#FAFAFA" />
+    <SolidColorBrush x:Key="AntTypographyMarkBrush" Color="#FFE58F" />
+    <SolidColorBrush x:Key="AntFillQuaternaryBrush" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="AntBorderBrush" Color="#D9D9D9" />
+    <SolidColorBrush x:Key="AntBorderSecondaryBrush" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="AntSplitBrush" Color="#F0F0F0" />
+
+    <!-- ============ 中性色阶（用于标签、头像、图表） ============ -->
+    <SolidColorBrush x:Key="AntNeutral1Brush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AntNeutral2Brush" Color="#FAFAFA" />
+    <SolidColorBrush x:Key="AntNeutral3Brush" Color="#F5F5F5" />
+    <SolidColorBrush x:Key="AntNeutral4Brush" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="AntNeutral5Brush" Color="#D9D9D9" />
+    <SolidColorBrush x:Key="AntNeutral6Brush" Color="#BFBFBF" />
+    <SolidColorBrush x:Key="AntNeutral7Brush" Color="#8C8C8C" />
+    <SolidColorBrush x:Key="AntNeutral8Brush" Color="#595959" />
+    <SolidColorBrush x:Key="AntNeutral9Brush" Color="#434343" />
+    <SolidColorBrush x:Key="AntNeutral10Brush" Color="#262626" />
+    <SolidColorBrush x:Key="AntNeutral11Brush" Color="#1F1F1F" />
+    <SolidColorBrush x:Key="AntNeutral12Brush" Color="#141414" />
+    <SolidColorBrush x:Key="AntNeutral13Brush" Color="#000000" />
+
+    <!-- ============ 预设色板（Tag / Avatar） ============ -->
+    <SolidColorBrush x:Key="AntMagentaBrush" Color="#EB2F96" />
+    <SolidColorBrush x:Key="AntRedBrush" Color="#F5222D" />
+    <SolidColorBrush x:Key="AntVolcanoBrush" Color="#FA541C" />
+    <SolidColorBrush x:Key="AntOrangeBrush" Color="#FA8C16" />
+    <SolidColorBrush x:Key="AntGoldBrush" Color="#FAAD14" />
+    <SolidColorBrush x:Key="AntLimeBrush" Color="#A0D911" />
+    <SolidColorBrush x:Key="AntGreenBrush" Color="#52C41A" />
+    <SolidColorBrush x:Key="AntCyanBrush" Color="#13C2C2" />
+    <SolidColorBrush x:Key="AntBlueBrush" Color="#1677FF" />
+    <SolidColorBrush x:Key="AntGeekblueBrush" Color="#2F54EB" />
+    <SolidColorBrush x:Key="AntPurpleBrush" Color="#722ED1" />
+
+    <SolidColorBrush x:Key="AntGreenBgBrush" Color="#F6FFED" />
+    <SolidColorBrush x:Key="AntCyanBgBrush" Color="#E6FFFB" />
+    <SolidColorBrush x:Key="AntBlueBgBrush" Color="#E6F4FF" />
+    <SolidColorBrush x:Key="AntPurpleBgBrush" Color="#F9F0FF" />
+    <SolidColorBrush x:Key="AntOrangeBgBrush" Color="#FFF7E6" />
+    <SolidColorBrush x:Key="AntMagentaBgBrush" Color="#FFF0F6" />
+
+    <!-- ============ 工业电子时钟（数码管面板） ============ -->
+    <SolidColorBrush x:Key="AntClockPanelBrush" Color="#14181F" />
+    <SolidColorBrush x:Key="AntClockLedBrush" Color="#7FE4EC" />
+
+</ResourceDictionary>
+
+

@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>AntDesign.Wpf</RootNamespace>
+    <AssemblyName>AntDesign.Wpf</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+
+    <!-- 文档：生成 XML 注释文件（控件类与公共属性均含中英双语注释）
+         Documentation: emit XML doc file (all controls and public properties carry bilingual comments) -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <!-- ============ NuGet 包元数据 / Package metadata ============ -->
+    <PackageId>AntDesignWpf</PackageId>
+    <Version>1.0.1</Version>
+    <Title>Ant Design for WPF</Title>
+    <Authors>limin</Authors>
+    <Company>AntDesign.Wpf</Company>
+    <Product>AntDesign.Wpf</Product>
+    <Copyright>Copyright (c) 2026 limin</Copyright>
+    <Description>WPF 版 Ant Design 组件库：114 个可运行控件，覆盖通用、布局、导航、数据录入、数据展示、反馈、其他、图表、仪表九大类，全部自绘渲染，无第三方 UI 依赖。
+English: Ant Design implementation for WPF — 114 ready-to-run controls covering general, layout, navigation, data entry, data display, feedback, other, charts and gauges. All controls are custom-drawn with zero third-party UI dependencies.</Description>
+    <PackageTags>wpf;antdesign;ant-design;ui;controls;components;charts;net9.0-windows;dotnet</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>1.0.1：修正包说明中的安装命令（包 ID 为 AntDesignWpf）；补齐 TagColor.Processing 与文档告警。1.0.0：114 个控件全量可用，图表 25 大类，含 Gauge、工业时钟、翻转时钟等；Gallery 提供 C# + XAML 双语言可复制示例；控件类与公共属性 100% 中英双语 XML 注释。
+English: 1.0.0 — 114 controls, 25 chart categories, gauge / industrial clock / flip clock included; gallery ships copyable C# and XAML samples; 100% bilingual XML docs on controls and public properties.</PackageReleaseNotes>
+    <IsPackable>true</IsPackable>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EnablePackageValidation>false</EnablePackageValidation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 包内资源：图标 / 许可证 / 包说明文档
+         Packed assets: icon, license, package readme -->
+    <None Update="Assets\icon.png"><Pack>true</Pack><PackagePath>icon.png</PackagePath><Visible>false</Visible></None>
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="" Visible="false" />
+    <None Include="..\..\nuget\README.nuget.md" Pack="true" PackagePath="README.md" Visible="false" />
+  </ItemGroup>
+
+</Project>
+
+
+
+
+

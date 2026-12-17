@@ -1,0 +1,258 @@
+<UserControl x:Class="AntDesign.Wpf.Gallery.Pages.OtherPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ant="clr-namespace:AntDesign.Wpf;assembly=AntDesign.Wpf">
+    <StackPanel>
+
+        <!-- BorderBeam -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="BorderBeam 边框流光" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="基础、数量、渐变停靠点、逐条配置、时长、尺寸、线宽、外扩、非等比圆角与悬停显隐。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+
+            <WrapPanel x:Name="BeamPanel" Margin="0,12,0,0">
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="默认 · size 100 / line 1 / 6s" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam x:Name="PrimaryBeam" Height="116" CornerRadius="10" BorderThickness="1" Padding="14"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Basic" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="主题主色，正向绕行" Style="{DynamicResource AntTextTertiary}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            <Button Content="暂停" Height="26" Padding="10,0" HorizontalAlignment="Left" Margin="0,10,0,0" Click="OnToggleBeam" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="Count = 3 · 均匀分布" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="10" BorderThickness="1" Padding="14" Count="3"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Count" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="三条光束按周长均分" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="ColorStops · 0 / 52 / 100" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="10" BorderThickness="1" Padding="14" Size="120" LineWidth="2"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <ant:AntBorderBeam.ColorStops>
+                            <x:Array Type="{x:Type ant:AntBorderBeamColorStop}">
+                                <ant:AntBorderBeamColorStop Color="#1677FF" Percent="0" />
+                                <ant:AntBorderBeamColorStop Color="#36CFC9" Percent="52" />
+                                <ant:AntBorderBeamColorStop Color="#95DE64" Percent="100" />
+                            </x:Array>
+                        </ant:AntBorderBeam.ColorStops>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Ocean" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="percent 按 0~100 输入" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="ColorStops · Nebula + Reverse" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="10" BorderThickness="1" Padding="14" Size="120" LineWidth="2" Reverse="True"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <ant:AntBorderBeam.ColorStops>
+                            <x:Array Type="{x:Type ant:AntBorderBeamColorStop}">
+                                <ant:AntBorderBeamColorStop Color="#2F54EB" Percent="0" />
+                                <ant:AntBorderBeamColorStop Color="#722ED1" Percent="44" />
+                                <ant:AntBorderBeamColorStop Color="#FF85C0" Percent="100" />
+                            </x:Array>
+                        </ant:AntBorderBeam.ColorStops>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Nebula" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="反向绕行，渐变映射到可见段" Style="{DynamicResource AntTextTertiary}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="Items · 逐条配置颜色 / 线宽 / 外扩 / 尺寸" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="10" BorderThickness="1" Padding="14"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <ant:AntBorderBeam.Items>
+                            <x:Array Type="{x:Type ant:AntBorderBeamItem}">
+                                <ant:AntBorderBeamItem Color="#1677FF" Size="80" LineWidth="1" />
+                                <ant:AntBorderBeamItem Color="#52C41A" Size="48" LineWidth="3" Outset="4" />
+                                <ant:AntBorderBeamItem Color="#EB2F96" Size="96" LineWidth="2" Outset="8" />
+                            </x:Array>
+                        </ant:AntBorderBeam.Items>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Items" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="数组长度优先于 Count" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="Duration = 2s · 快速" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="10" BorderThickness="1" Padding="14" Duration="2" LineWidth="2"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Fast" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="一圈 2 秒" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="Duration = 12s · 缓慢" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="10" BorderThickness="1" Padding="14" Duration="12" LineWidth="2"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Slow" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="一圈 12 秒" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="Size = 56 · 紧凑" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="10" BorderThickness="1" Padding="14" Size="56" LineWidth="2"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Compact" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="方形渐变层 56px" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="Size = 160 · 扩展" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="10" BorderThickness="1" Padding="14" Size="160" LineWidth="2"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Extended" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="方形渐变层 160px" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="LineWidth = 4 · 加粗" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="10" BorderThickness="1" Padding="14" LineWidth="4" Size="120"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Thick" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="4px 线宽" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="Outset = 8 · 外扩" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="10" BorderThickness="1" Padding="14" Outset="8" LineWidth="2"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Outset" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="流光层向外扩 8px" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="CornerRadius = 20,20,0,0 · 非等比" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="20,20,0,0" BorderThickness="1" Padding="14" LineWidth="2"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Activity stream" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="光束跟随四个角分别取半径" Style="{DynamicResource AntTextTertiary}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+
+                <StackPanel Width="240" Margin="0,0,10,14">
+                    <TextBlock Text="Hover · 鼠标移入才显示" Style="{DynamicResource AntTextTertiary}" FontSize="11" Margin="0,0,0,6" />
+                    <ant:AntBorderBeam Height="116" CornerRadius="10" BorderThickness="1" Padding="14" BeamOpacity="0" IsPlaying="False" LineWidth="2"
+                                       Background="{DynamicResource AntBgContainerBrush}" BorderBrush="{DynamicResource AntBorderSecondaryBrush}"
+                                       MouseEnter="OnBeamMouseEnter" MouseLeave="OnBeamMouseLeave">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Hover over me" Foreground="{DynamicResource AntTextBrush}" FontSize="14" FontWeight="SemiBold" />
+                            <TextBlock Text="移入显示并播放，移出隐藏" Style="{DynamicResource AntTextTertiary}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </ant:AntBorderBeam>
+                </StackPanel>
+            </WrapPanel>
+        </StackPanel>
+
+        <!-- Affix -->
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="Affix 固钉" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="滚动超过 OffsetTop 后，操作条固定在滚动区顶部，不破坏原布局占位。"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="16" Margin="0,12,0,0">
+                <ScrollViewer x:Name="AffixScroll" Height="300" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <ant:AntAffix OffsetTop="8">
+                            <Border Background="{DynamicResource AntBgSpotlightBrush}" CornerRadius="6"
+                                    Padding="12,8" Margin="0,0,0,8">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="固定操作条" Foreground="{DynamicResource AntTextBrush}"
+                                               VerticalAlignment="Center" />
+                                    <Button Content="新建" ant:Ant.Variant="Primary"
+                                            Height="28" Margin="12,0,0,0" Padding="10,0" />
+                                </StackPanel>
+                            </Border>
+                        </ant:AntAffix>
+                        <Border Height="180" Background="{DynamicResource AntFillSecondaryBrush}"
+                                CornerRadius="6" Margin="0,0,0,8" Padding="16">
+                            <TextBlock Text="内容区 A：向下滚动，顶部操作条保持固定。" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                        </Border>
+                        <Border Height="180" Background="{DynamicResource AntFillSecondaryBrush}"
+                                CornerRadius="6" Margin="0,0,0,8" Padding="16">
+                            <TextBlock Text="内容区 B：继续滚动，操作条仍停在滚动区顶部。" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                        </Border>
+                        <Border Height="180" Background="{DynamicResource AntFillSecondaryBrush}"
+                                CornerRadius="6" Padding="16">
+                            <TextBlock Text="内容区 C：固钉不改变原占位，滚动回来即恢复原位。" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </StackPanel>
+
+        <!-- ScrollProgressRing -->
+        <StackPanel x:Name="ScrollRingSection" Margin="0,0,0,32">
+            <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="ScrollProgressRing 滚动进度环" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="按进度画一圈弧：Progress 0~1，可用作滚动进度、下载进度等轻量指示"
+                       Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <WrapPanel>
+                    <StackPanel MinWidth="116" Margin="0,0,28,0">
+                        <ant:AntScrollProgressRing Progress="0.25" Width="56" Height="56" RingThickness="4" />
+                        <TextBlock Text="0.25" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel MinWidth="116" Margin="0,0,28,0">
+                        <ant:AntScrollProgressRing Progress="0.5" Width="56" Height="56" RingThickness="4" />
+                        <TextBlock Text="0.5" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel MinWidth="116" Margin="0,0,28,0">
+                        <ant:AntScrollProgressRing Progress="0.75" Width="56" Height="56" RingThickness="6"
+                                                  RingBrush="{DynamicResource AntWarningBrush}" />
+                        <TextBlock Text="0.75 · 加粗换色" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel MinWidth="116">
+                        <ant:AntScrollProgressRing Progress="1" Width="56" Height="56" RingThickness="4" />
+                        <TextBlock Text="1 · 整环" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                    </StackPanel>
+                </WrapPanel>
+            </Border>
+        </StackPanel>    </StackPanel>
+</UserControl>
+
+
+
+

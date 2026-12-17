@@ -1,0 +1,163 @@
+<UserControl x:Class="AntDesign.Wpf.Gallery.Pages.OverviewPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ant="clr-namespace:AntDesign.Wpf;assembly=AntDesign.Wpf">
+    <StackPanel>
+        <!-- Hero -->
+        <Border x:Name="OverviewHero" Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8"
+                BorderBrush="{DynamicResource AntBorderSecondaryBrush}" BorderThickness="1"
+                Padding="40,36" Margin="0,0,0,24">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel MaxWidth="560" HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal">
+                        <ant:AntTag Color="Primary">v1.0.0</ant:AntTag>
+                        <ant:AntTag Color="Success" Margin="8,0,0,0">.NET 9 · WPF</ant:AntTag>
+                        <ant:AntTag Margin="8,0,0,0">114 个可运行控件</ant:AntTag>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                        <Border Width="68" Height="68" CornerRadius="10" Background="{DynamicResource AntBgSpotlightBrush}"
+                                BorderBrush="{DynamicResource AntBorderSecondaryBrush}" BorderThickness="1" VerticalAlignment="Center">
+                            <Image Source="pack://application:,,,/AntDesign.Wpf.Gallery;component/Assets/icon.png"
+                                   Stretch="Uniform" Margin="5" RenderOptions.BitmapScalingMode="HighQuality" />
+                        </Border>
+                        <TextBlock Foreground="{DynamicResource AntTextBrush}" Text="为 WPF 而生的 Ant Design" FontSize="34" FontWeight="SemiBold"
+                                   Margin="18,0,0,0" VerticalAlignment="Center" MaxWidth="400" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <TextBlock Text="把 antd 的设计价值观、设计令牌与组件语义迁移到桌面端：用原生控件重写模板，用 DynamicResource 承载主题，用附加属性对齐 React / Vue 的组件 API。"
+                               FontSize="15" LineHeight="26" Margin="0,14,0,0" MaxWidth="620"
+                               TextWrapping="Wrap" Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,26,0,0">
+                        <Button Content="浏览组件" ant:Ant.Variant="Primary" ant:Ant.ButtonSize="Large"
+                                ant:Ant.Icon="FileOutlined" />
+                        <Button Content="设计理念" ant:Ant.ButtonSize="Large" Margin="10,0,0,0"
+                                ant:Ant.Icon="InfoCircleOutlined" />
+                        <Button Content="项目结构" ant:Ant.Variant="Link" ant:Ant.ButtonSize="Large"
+                                Margin="10,0,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Grid.Column="1" Width="280" Background="{DynamicResource AntBgSpotlightBrush}"
+                        CornerRadius="8" Padding="20" Margin="24,0,0,0" VerticalAlignment="Center">
+                    <StackPanel>
+                        <TextBlock Text="主题令牌" FontSize="12" Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Border Width="28" Height="28" CornerRadius="4" Background="{DynamicResource AntPrimaryBrush}" />
+                            <Border Width="28" Height="28" CornerRadius="4" Background="{DynamicResource AntSuccessBrush}" Margin="8,0,0,0" />
+                            <Border Width="28" Height="28" CornerRadius="4" Background="{DynamicResource AntWarningBrush}" Margin="8,0,0,0" />
+                            <Border Width="28" Height="28" CornerRadius="4" Background="{DynamicResource AntErrorBrush}" Margin="8,0,0,0" />
+                            <Border Width="28" Height="28" CornerRadius="4" Background="{DynamicResource AntTextBrush}" Margin="8,0,0,0" />
+                        </StackPanel>
+                        <ant:AntDivider Margin="0,16" />
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="主色" Width="72" Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                            <TextBlock Text="#1677FF" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <TextBlock Text="圆角" Width="72" Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                            <TextBlock Text="6px · 8px" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <TextBlock Text="字号" Width="72" Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                            <TextBlock Text="14px / 22px" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <TextBlock Text="网格" Width="72" Foreground="{DynamicResource AntTextSecondaryBrush}" />
+                            <TextBlock Text="4px" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- 统计 -->
+        <Grid x:Name="OverviewStats" Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ant:AntCard Grid.Column="0" Margin="0,0,8,0" IsHoverable="True">
+                <StackPanel>
+                    <ant:AntStatistic Title="官方组件（约）" Value="72" Suffix="个" />
+                    <TextBlock Text="antd 5.x 六大分组 + Pro 重型组件" FontSize="12" Margin="0,8,0,0"
+                               Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                </StackPanel>
+            </ant:AntCard>
+
+            <ant:AntCard Grid.Column="1" Margin="8,0,8,0" IsHoverable="True">
+                <StackPanel>
+                    <ant:AntStatistic Title="本库已实现" Value="114" Suffix="个" />
+                    <TextBlock Text="含子组件与变体，覆盖六大分组" FontSize="12" Margin="0,8,0,0"
+                               Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                </StackPanel>
+            </ant:AntCard>
+
+            <ant:AntCard Grid.Column="2" Margin="8,0,8,0" IsHoverable="True">
+                <StackPanel>
+                    <ant:AntStatistic Title="主题字典" Value="11" Suffix="份" />
+                    <TextBlock Text="令牌 6 份 · 控件样式 5 份" FontSize="12" Margin="0,8,0,0"
+                               Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                </StackPanel>
+            </ant:AntCard>
+
+            <ant:AntCard Grid.Column="3" Margin="8,0,0,0" IsHoverable="True">
+                <StackPanel>
+                    <ant:AntStatistic Title="第三方依赖" Value="0" Suffix="个" />
+                    <TextBlock Text="仅依赖 PresentationFramework" FontSize="12" Margin="0,8,0,0"
+                               Foreground="{DynamicResource AntTextTertiaryBrush}" />
+                </StackPanel>
+            </ant:AntCard>
+        </Grid>
+
+        <!-- 设计原则 -->
+        <Grid x:Name="OverviewPrinciples">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ant:AntCard Grid.Column="0" Header="Ant Design 四大价值观" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="自然 Natural" FontWeight="SemiBold" />
+                    <TextBlock Text="界面符合人的认知与行为习惯，降低认知成本；反馈即时，动效符合物理直觉。"
+                               Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,14" />
+
+                    <TextBlock Text="确定 Certain" FontWeight="SemiBold" />
+                    <TextBlock Text="同一语义只有一种视觉表达；令牌集中管理，禁止散落硬编码色值，降低协作熵。"
+                               Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,14" />
+
+                    <TextBlock Text="意义感 Meaningful" FontWeight="SemiBold" />
+                    <TextBlock Text="界面是手段不是目的；每个元素都要有信息职责，loading / disabled / error 必须可感知。"
+                               Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,14" />
+
+                    <TextBlock Text="生长性 Growing" FontWeight="SemiBold" />
+                    <TextBlock Text="组件以「基础控件 + 组合」方式提供，而不是一次性大组件；主题、尺寸、状态可扩展。"
+                               Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" />
+                </StackPanel>
+            </ant:AntCard>
+
+            <ant:AntCard Grid.Column="1" Header="本库取舍" Margin="8,0,0,0">
+                <StackPanel>
+                    <ant:AntAlert Type="Info" Title="能复用就不新建" ShowIcon="True"
+                                  Description="Button / TextBox / ComboBox / DataGrid 等全部重写模板，保留无障碍与键盘能力。" />
+                    <ant:AntAlert Type="Success" Title="令牌先行" ShowIcon="True" Margin="0,12,0,0"
+                                  Description="颜色、圆角、间距、字号全部来自资源字典，暗色与换色只替换字典。" />
+                    <ant:AntAlert Type="Warning" Title="不照搬 Web" ShowIcon="True" Margin="0,12,0,0"
+                                  Description="不做虚拟滚动、SSR、CSS-in-JS；桌面端保留焦点、键盘、右键习惯。" />
+                </StackPanel>
+            </ant:AntCard>
+        </Grid>
+    </StackPanel>
+</UserControl>
+
+
+
+
+
+

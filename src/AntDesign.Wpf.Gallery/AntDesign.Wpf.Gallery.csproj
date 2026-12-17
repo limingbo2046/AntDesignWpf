@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>AntDesign.Wpf.Gallery</RootNamespace>
+    <AssemblyName>AntDesign.Wpf.Gallery</AssemblyName>
+    <!-- 应用图标：黑线稿橙子（与 NuGet 包图标同源）
+         Application icon: black line-art orange, same art as the NuGet package icon -->
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AntDesign.Wpf\AntDesign.Wpf.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\*.png" />
+    <Resource Include="Assets\*.gif" />
+    <Resource Include="Assets\*.ico" />
+  </ItemGroup>
+
+</Project>
