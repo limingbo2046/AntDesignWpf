@@ -816,7 +816,7 @@ namespace AntDesign.Wpf.Gallery.Pages
                 <ant:AntChoroplethMap x:Name="RevenueMap" Height="320"
                                       LowColor="#E6F0FF" HighColor="#1677FF"
                                       StrokeThickness="1" ShowLabel="True"
-                                      LegendTitle="营收（万元）" Format="{0:#,0} 万" />
+                                      LegendTitle="营收（万元）" Format="{}{0:#,0} 万" />
 
                 <!-- 自定义：LowColor/HighColor 换色阶，ShowLegend="False" 隐藏图例，
                      MapPadding 控制留白，LabelMinArea 控制小区域是否标注

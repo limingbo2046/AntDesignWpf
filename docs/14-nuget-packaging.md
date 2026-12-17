@@ -175,6 +175,7 @@ POST /git/refs         refs/tags/vX.Y.Z
 | 1.0.6 | 加 `PackageProjectUrl`；修正图标数（996）与类型数（165 类 / 1298 属性） | 双向关联建立 |
 | 1.0.7 | 包说明加 NuGet 版本 / 下载量 / 源码 / 许可徽章 | tag `v1.0.7`，GitHub Release 附 nupkg |
 | 1.1.0 | Roadmap 四项落地：虚拟化 Table、RTL/紧凑模式、无障碍 peer、面量地图；控件 115、公共类 168、属性 1315 | tag `v1.1.0`，GitHub Release 附 nupkg |
+| 1.1.1 | 虚拟化表格改为按行滚动（ScrollUnit=Item）；补充十万行实测数据与用法文档 | tag `v1.1.1`，Release id 486254870 |
 
 ## 10. 坑：NuGet 页面图片只认白名单域
 
@@ -208,6 +209,7 @@ nuget.org 页面的右侧信息栏由 nuspec 元数据驱动，仓库页面的�
 GitHub Release 通过 Git Data API + `uploads.github.com` 创建（本机 `github.com:443` 不通，但 `api.github.com`、`uploads.github.com` 通，附件上传可用）：`temp/create_release.ps1`。
 
 > 仓库描述 / 主页 / Topics 属于仓库设置，需要 Token 具备 **Administration** 权限；当前 Token 只有 Contents，`PATCH /repos/{owner}/{repo}` 返回 403，这三项在网页端设置。
+
 
 
 
