@@ -7,7 +7,7 @@ English: An Ant Design styled control library for WPF on .NET 9. Zero third-part
 
 - **114 个可运行控件**：通用、布局、导航、数据录入、数据展示、反馈、其他、仪表、图表
 - **25 大类图表**：Line / Column / Bar / Area / Pie / Scatter / Radar / Funnel / Gauge / Heatmap / Liquid / Treemap / Sunburst / Sankey / WordCloud / Venn / Box / Violin / Stock (K 线) …
-- **中英双语 XML 注释**：144 个控件类、1298 个公共属性全部带 `summary`（中）+ `English:`（英），可在 IntelliSense 直接读到
+- **中英双语 XML 注释**：165 个公共类（114 个控件 + 51 个辅助类型）、1298 个公共属性全部带 `summary`（中）+ `English:`（英），可在 IntelliSense 直接读到
 - **令牌化主题**：`Theme/AntDesignTheme.Light.xaml` + 令牌字典，换肤只替换合并字典
 
 ## 安装 / Install
@@ -63,7 +63,7 @@ var chart = new AntLineChart { Height = 260 };
 
 | 分组 Group | 代表控件 Highlights |
 | --- | --- |
-| 通用 General | Button、Icon（846 个 antd 图标）、Typography、Divider、Space、FloatButton、BackTop |
+| 通用 General | Button、Icon（996 个 antd 图标：447 Outlined + 249 Filled + 300 TwoTone）、Typography、Divider、Space、FloatButton、BackTop |
 | 布局 Layout | Flex、Grid、Layout、AntWindow（标题栏/侧边导航）、Splitter、Masonry |
 | 导航 Navigation | Breadcrumb、Dropdown、Menu、Pagination、Steps、Tabs、Segmented、Anchor |
 | 数据录入 Data Entry | Input、AutoComplete、Select、Cascader、DatePicker、TimePicker、ColorPicker、Transfer、Upload、Form、Rate、Slider、Switch |

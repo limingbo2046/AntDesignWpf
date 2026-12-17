@@ -46,7 +46,7 @@ antd 官方 5.x 约 **68–72 个组件**（按「组件 + 子组件 + 变体」
 
 | 分组 | 代表实现 |
 | --- | --- |
-| 通用 | Button、Icon（846 个 antd 原生图标：447 Outlined + 249 Filled + 150 TwoTone）、Typography、Divider、Space、FloatButton（含 Group）、BackTop |
+| 通用 | Button、Icon（996 个 antd 原生图标：447 Outlined + 249 Filled + 300 TwoTone）、Typography、Divider、Space、FloatButton（含 Group）、BackTop |
 | 布局 | Divider、Space、Flex、Grid、Layout、主窗体 AntWindow、Splitter、Masonry |
 | 导航 | Breadcrumb、Dropdown、Steps、Tabs、Menu、Pagination、Segmented |
 | 数据录入 | Input、AutoComplete、Select、TimePicker、DatePicker、Cascader、Transfer、ColorPicker、Upload、Checkbox、Radio、Switch、Slider、Rate、Form |
@@ -66,7 +66,7 @@ antd 官方 5.x 约 **68–72 个组件**（按「组件 + 子组件 + 变体」
 dotnet add package AntDesignWpf
 ```
 
-已发布：<https://www.nuget.org/packages/AntDesignWpf>（当前 `1.0.1`）。本地产物 `artifacts/nuget/AntDesignWpf.1.0.1.nupkg`，含 `icon.png`、`LICENSE`、包说明与 `.snupkg` 符号包；打包与发布流程见 [`docs/14-nuget-packaging.md`](docs/14-nuget-packaging.md)。
+已发布：<https://www.nuget.org/packages/AntDesignWpf>（当前 `1.0.6`）。本地产物 `artifacts/nuget/AntDesignWpf.1.0.6.nupkg`，含 `icon.png`、`LICENSE`、包说明与 `.snupkg` 符号包；GitHub 仓库 <https://github.com/limingbo2046/AntDesignWpf> 与 nuget.org 页面通过 `RepositoryUrl` / `PackageProjectUrl` 互相指向；打包与发布流程见 [`docs/14-nuget-packaging.md`](docs/14-nuget-packaging.md)。
 
 ### 1. 引用工程
 
@@ -106,7 +106,7 @@ dotnet add package AntDesignWpf
     <ant:AntStepItem Title="配置环境" Status="Process" />
 </ant:AntSteps>
 
-<!-- 图标：直接写 antd 图标名，447 Outlined + 249 Filled + 150 TwoTone 已内置 -->
+<!-- 图标：直接写 antd 图标名，996 个已内置（447 Outlined + 249 Filled + 300 TwoTone） -->
 <ant:AntIcon Icon="HomeOutlined" FontSize="24" />
 <ant:AntIcon Icon="StarFilled" Foreground="{DynamicResource AntGoldBrush}" />
 <ant:AntIcon Icon="CheckCircleTwoTone" TwoToneColor="{DynamicResource AntGreenBrush}" />
@@ -237,7 +237,7 @@ dotnet run --project src/AntDesign.Wpf.Gallery
 
 ### 批量截图
 
-Gallery 支持无交互截图模式：十个页面首屏各一张，另补通用页 11 段（按钮 / 图标 / 排版 / 间距）、布局页 6 张（Layout、响应式两态、主窗体、页底、分割面板）、导航页 2 张、数据录入页 26 张（含日期、级联、树选择、颜色等浮层面板）、数据展示页 6 张、反馈 2 张、暗色主题 12 张，共 74 张，文件名与 `docs/images` 一一对应：
+Gallery 支持无交互截图模式（`--shots`）：十个页面首屏各一张，另补通用页分段（按钮 / 图标 / 排版 / 间距）、布局页（Layout、响应式两态、主窗体、页底、分割面板）、导航页、数据录入页浮层、数据展示页、反馈页、暗色主题与图表分类。`docs/images` 现累计 **192 张** PNG，全部由该管线产出，文件名与文档引用一一对应：
 
 ```bash
 AntDesign.Wpf.Gallery.exe --shots <输出目录>
@@ -265,7 +265,7 @@ dotnet run --project src/AntDesign.Wpf.Gallery -c Release
 
 ## Roadmap
 
-QRCode / Tour、ColorPicker / Mentions、虚拟化 Table、RTL 与紧凑模式完善。
+虚拟化 Table（十万行级数据）、RTL 与紧凑模式（compactAlgorithm）、无障碍（AutomationPeer / 键盘导航）补全、更多图表大类继续对齐 Ant Design Charts 官网。
 
 ## 说明
 
