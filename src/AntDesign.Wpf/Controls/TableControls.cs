@@ -72,6 +72,10 @@ namespace AntDesign.Wpf
         public static readonly DependencyProperty ShowExpandColumnProperty = DependencyProperty.Register(
             nameof(ShowExpandColumn), typeof(bool), typeof(AntTable), new FrameworkPropertyMetadata(false, OnSpecialColumnChanged));
 
+        /// <summary>行 / 列虚拟化开关，默认开启；关闭后一次性实例化全部行（仅建议小数据量使用）。</summary>
+        public static readonly DependencyProperty EnableVirtualizationProperty = DependencyProperty.Register(
+            nameof(EnableVirtualization), typeof(bool), typeof(AntTable), new FrameworkPropertyMetadata(true, OnVirtualizationChanged));
+
         private DataGridTemplateColumn? _selectionColumn;
         private DataGridTemplateColumn? _expandColumn;
         private Popup? _selectionMenuPopup;
@@ -115,6 +119,24 @@ namespace AntDesign.Wpf
             Unloaded += OnUnloaded;
             ApplyVisualSettings();
             ApplySpecialColumns();
+            ApplyVirtualization();
+        }
+
+        /// <summary>把 EnableVirtualization 落到 DataGrid 的虚拟化开关上。</summary>
+        private void ApplyVirtualization()
+        {
+            EnableRowVirtualization = EnableVirtualization;
+            EnableColumnVirtualization = EnableVirtualization;
+            VirtualizingPanel.SetIsVirtualizing(this, EnableVirtualization);
+            VirtualizingPanel.SetVirtualizationMode(this, VirtualizationMode.Recycling);
+            // 按行滚动，避免逐像素滚动时反复重排；行面板会继承这组附加属性
+            VirtualizingPanel.SetScrollUnit(this, ScrollUnit.Item);
+            ScrollViewer.SetCanContentScroll(this, true);
+        }
+
+        private static void OnVirtualizationChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ((AntTable)d).ApplyVirtualization();
         }
 
         /// <summary>显示单元格纵向边框与外框（antd bordered）。</summary>
@@ -198,6 +220,53 @@ namespace AntDesign.Wpf
         {
             get => (bool)GetValue(ShowExpandColumnProperty);
             set => SetValue(ShowExpandColumnProperty, value);
+        }
+
+        /// <summary>
+        /// 行 / 列虚拟化（antd Table 的 virtual 属性）。
+        /// <para>开启时 DataGrid 只为可视区域创建行容器，并用 Recycling 模式回收；十万行级数据滚动仍然流畅。</para>
+        /// <para>English: Enables row/column virtualization with recycling containers (antd Table `virtual`).</para>
+        /// </summary>
+        public bool EnableVirtualization
+        {
+            get => (bool)GetValue(EnableVirtualizationProperty);
+            set => SetValue(EnableVirtualizationProperty, value);
+        }
+
+        /// <summary>
+        /// 当前已被实例化的行容器数量，用于验证虚拟化是否生效。
+        /// <para>英文 / English: Number of row containers currently realized (materialized) by the panel.</para>
+        /// <para>读取走视觉树里的行面板子元素计数，复杂度 O(可视行数)，十万行数据也是毫秒级。</para>
+        /// </summary>
+        public int RealizedRowCount => Items.Count == 0 ? 0 : CountRealizedRows();
+
+        private int CountRealizedRows()
+        {
+            // 主路径：行面板（DataGridRowsPresenter : VirtualizingStackPanel）的 Children 就是已实例化行
+            var presenter = FindRowsPresenter(this);
+            if (presenter != null) return presenter.Children.Count;
+
+            // 兜底：面板还没生成时按行容器查找，扫描范围限制在可视区间附近，避免十万行全量探测
+            var count = 0;
+            var limit = Math.Min(Items.Count, 2000);
+            for (var i = 0; i < limit; i++)
+            {
+                if (ItemContainerGenerator.ContainerFromIndex(i) != null) count++;
+            }
+            return count;
+        }
+
+        private static Panel? FindRowsPresenter(DependencyObject root)
+        {
+            var childCount = VisualTreeHelper.GetChildrenCount(root);
+            for (var i = 0; i < childCount; i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                if (child is DataGridRowsPresenter presenter) return presenter;
+                var nested = FindRowsPresenter(child);
+                if (nested != null) return nested;
+            }
+            return null;
         }
 
         public void SelectAllRows()

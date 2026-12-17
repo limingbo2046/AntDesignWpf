@@ -1267,6 +1267,16 @@ namespace AntDesign.Wpf.Gallery.Pages
             };
             WorldDotMap.Data = world;
             PlainDotMap.Data = world;
+            // Map：面量地图（GeoJSON 多边形 + 数值色阶）
+            var regions = new List<RegionValue>
+            {
+                new("华北", 1860), new("东北", 720), new("华东", 3120), new("华中", 1480),
+                new("华南", 2560), new("西南", 1340), new("西北", 610)
+            };
+            ChoroplethRevenue.GeoJson = DemoGeoJson;
+            ChoroplethRevenue.Data = regions;
+            ChoroplethCustom.GeoJson = DemoGeoJson;
+            ChoroplethCustom.Data = regions;
             // 场景案例：复合视图（面积 + 柱 + 折线）
             var combo = new List<ComboRow>();
             double[] onlineBase = { 320, 280, 360, 420, 470, 520, 480, 450, 510, 560, 600, 640 };
@@ -1428,6 +1438,23 @@ namespace AntDesign.Wpf.Gallery.Pages
         public sealed record MultiRow(string x, double a, double b, double c, double low, double high, double p, double q, double rate);
         public sealed record ComboRow(string month, double online, double offline, double growth, double traffic);
         public sealed record MapPoint(string name, double lon, double lat, double value);
+        public sealed record RegionValue(string name, double value);
+
+        /// <summary>
+        /// 面量地图演示用 GeoJSON：七大区简化多边形（示意形状，非真实行政区划）。
+        /// <para>Demo GeoJSON for the choropleth map: simplified polygons for the seven macro regions of China.</para>
+        /// </summary>
+        private const string DemoGeoJson = """
+        {"type":"FeatureCollection","features":[
+        {"type":"Feature","properties":{"name":"华北"},"geometry":{"type":"Polygon","coordinates":[[[110,42],[114,43],[120,42],[121,38],[117,35],[112,35],[108,38],[110,42]]]}},
+        {"type":"Feature","properties":{"name":"东北"},"geometry":{"type":"Polygon","coordinates":[[[120,53],[127,53],[135,50],[134,45],[128,42],[121,42],[120,46],[120,53]]]}},
+        {"type":"Feature","properties":{"name":"华东"},"geometry":{"type":"Polygon","coordinates":[[[116,35],[120,35],[123,32],[123,28],[119,26],[115,27],[113,30],[114,33],[116,35]]]}},
+        {"type":"Feature","properties":{"name":"华中"},"geometry":{"type":"Polygon","coordinates":[[[108,35],[113,35],[114,33],[113,30],[109,29],[106,32],[108,35]]]}},
+        {"type":"Feature","properties":{"name":"华南"},"geometry":{"type":"Polygon","coordinates":[[[106,27],[111,27],[115,27],[119,26],[118,22],[114,21],[110,20],[106,22],[104,25],[106,27]]]}},
+        {"type":"Feature","properties":{"name":"西南"},"geometry":{"type":"Polygon","coordinates":[[[97,32],[103,33],[108,32],[109,29],[106,27],[104,25],[100,21],[97,24],[95,28],[97,32]]]}},
+        {"type":"Feature","properties":{"name":"西北"},"geometry":{"type":"Polygon","coordinates":[[[74,45],[85,47],[96,45],[100,41],[103,36],[100,33],[97,32],[95,28],[88,29],[80,32],[76,38],[74,45]]]}}
+        ]}
+        """;
         public sealed record WindRow(string dir, double speed);
         public sealed record ScatterValueRow(string name, double height, double weight, double score);
         public sealed record HRow(string name, double value, string parent);

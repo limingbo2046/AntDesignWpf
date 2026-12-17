@@ -2181,7 +2181,7 @@
         </StackPanel>
             <!-- ================= 地图大类 ================= -->
         <StackPanel x:Name="MapCategory" Margin="0,8,0,32">
-            <TextBlock Text="点地图 DotMap" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
+            <TextBlock Text="地图 Map：点地图 / 面量地图" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"
                        Foreground="{DynamicResource AntTextBrush}" />
             <TextBlock Text="按 LonField / LatField 做等距圆柱投影铺到画布，点的面积按 ValueField 开方缩放；经纬网步长随数据跨度在 5°/10°/20°/30° 之间自动切换，ColorByValue 打开时用连续色阶着色并画色标。"
                        Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
@@ -2218,6 +2218,39 @@
                                        MaxRadius="6" Title="单色点位" />
                     </Grid>
                 </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="ChoroplethMapSection" Margin="0,0,0,32">
+                <TextBlock Text="面量地图 ChoroplethMap" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource AntTextBrush}" />
+                <TextBlock Text="GeoJson 直接喂 FeatureCollection：Polygon / MultiPolygon 离线解析成几何体，按 ValueField 在 LowColor—HighColor 之间做线性色阶；区域名按包围盒中心标注，面积过小的自动跳过，左下角为连续色阶图例。"
+                           Style="{DynamicResource AntTextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="20" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="连续色阶 + 区域标注 + 图例" Style="{DynamicResource AntTextTertiary}"
+                                       FontSize="11" Margin="0,0,0,6" />
+                            <ant:AntChoroplethMap x:Name="ChoroplethRevenue" Height="320"
+                                                  LowColor="#E6F0FF" HighColor="#1677FF"
+                                                  LegendTitle="营收（万元）" Format="{}{0:#,0} 万" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="自定义色阶 · 隐藏图例 · 加粗描边" Style="{DynamicResource AntTextTertiary}"
+                                       FontSize="11" Margin="0,0,0,6" />
+                            <ant:AntChoroplethMap x:Name="ChoroplethCustom" Height="320"
+                                                  LowColor="#FFF7E6" HighColor="#FA8C16"
+                                                  StrokeThickness="2" ShowLegend="False" MapPadding="18" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <TextBlock x:Name="ChoroplethHint" Style="{DynamicResource AntTextTertiary}" FontSize="12"
+                           Margin="0,10,0,0" TextWrapping="Wrap"
+                           Text="演示用的是简化多边形（贴近各大区轮廓的示意形状），接真实数据时把 GeoJSON 换成行政区划数据即可，控件本身不做地理编码。" />
             </StackPanel>
         </StackPanel>
         <!-- ================= 场景案例大类 ================= -->

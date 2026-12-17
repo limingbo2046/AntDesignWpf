@@ -7,9 +7,12 @@
 面向 **WPF + .NET 9** 的 Ant Design 风格组件库，零第三方依赖，控件全部自绘（`FrameworkElement` + `OnRender`）。
 English: An Ant Design styled control library for WPF on .NET 9. Zero third-party dependencies; every control is custom drawn.
 
-- **114 个可运行控件**：通用、布局、导航、数据录入、数据展示、反馈、其他、仪表、图表
-- **25 大类图表**：Line / Column / Bar / Area / Pie / Scatter / Radar / Funnel / Gauge / Heatmap / Liquid / Treemap / Sunburst / Sankey / WordCloud / Venn / Box / Violin / Stock (K 线) …
-- **中英双语 XML 注释**：165 个公共类（114 个控件 + 51 个辅助类型）、1298 个公共属性全部带 `summary`（中）+ `English:`（英），可在 IntelliSense 直接读到
+- **115 个可运行控件**：通用、布局、导航、数据录入、数据展示、反馈、其他、仪表、图表
+- **25 大类图表**：Line / Column / Bar / Area / Pie / Scatter / Radar / Funnel / Gauge / Heatmap / Liquid / Treemap / Sunburst / Sankey / WordCloud / Venn / Box / Violin / Stock (K 线) / 点地图 / 面量地图 …
+- **中英双语 XML 注释**：168 个公共类（115 个控件 + 53 个辅助类型）、1315 个公共属性全部带 `summary`（中）+ `English:`（英），可在 IntelliSense 直接读到
+- **十万行表格**：`AntTable.EnableVirtualization`（默认开）+ `RealizedRowCount`，Recycling 复用行容器，只实例化可视区域
+- **RTL 与紧凑模式**：`ThemeManager.ToggleDirection()` / `ToggleCompact()`，对应 `ConfigProvider` 的 `direction="rtl"` 与 `compactAlgorithm`
+- **无障碍**：`AntAutomationPeer` 统一暴露控件类型 / 名称 / 帮助文本，Tag、Statistic、Progress、Gauge、图表与地图均已接入
 - **令牌化主题**：`Theme/AntDesignTheme.Light.xaml` + 令牌字典，换肤只替换合并字典
 
 ## 安装 / Install

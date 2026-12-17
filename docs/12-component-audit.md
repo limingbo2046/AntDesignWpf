@@ -20,12 +20,13 @@
 | `Ant*` 类总数（含子项、事件参数、转换器） | 144 |
 | 可实例化控件（有公共无参 ctor、非 Window） | 113 |
 | 再加 `AntWindow`（必须做树根） | **114** |
-| Gallery 已覆盖（每个都有演示小节） | **114 / 114** |
+| 1.1.0 再加 `AntChoroplethMap`（面量地图） | **115** |
+| Gallery 已覆盖（每个都有演示小节） | **115 / 115** |
 | Gallery 里确实没有的 | 13，全是**非可视**：`AntBreadcrumbItem`、`AntTabItem`、`AntMenu*` 之外的项类、`AntTransfer*EventArgs`（3）、`AntTreeSelect*EventArgs`（2）、5 个 `*Converter` |
 
 本轮之前 `AntProgressRing` 与 `AntScrollProgressRing` 两个可视控件**从未在任何 Gallery 页面出现**（源码里也没有内部引用），是唯一两个真缺口，已分别补进反馈页 `ProgressRingSection` 与「其他」页 `ScrollRingSection`。
 
-计数口径也统一了：`README.md` 原写 "117 个可运行单元"、`MainWindow` 顶部标签原写 "107 组件"，现统一为 **114 个可运行控件**（含 `AntCardMeta`、`AntCollapsePanel`、`AntStepItem` 这类子组件，不含事件参数与转换器）。
+计数口径也统一了：`README.md` 原写 "117 个可运行单元"、`MainWindow` 顶部标签原写 "107 组件"，现统一为 **115 个可运行控件**（1.1.0 新增 `AntChoroplethMap`；含 `AntCardMeta`、`AntCollapsePanel`、`AntStepItem` 这类子组件，不含事件参数与转换器）。
 
 ## 12.3 渲染体检结论
 
@@ -52,11 +53,13 @@
 ## 12.5 本轮修复清单
 
 1. `AntProgressRing` / `AntScrollProgressRing` 补入 Gallery（反馈页第 7.5 节、其他页末节），并给足非零演示值。
-2. 计数口径统一为 114（`README.md`、`MainWindow.xaml` 标签）。
+2. 计数口径统一为 115（`README.md`、`MainWindow.xaml` 标签）。
 3. `AntRadarChart` 重复键崩溃修复（`GridPolarControls.cs`，`lookup` 改逐行赋值）。
 4. 图表 25 个大类的 C# / XAML 用法示例共 6 处 API 错误已修（`ElementClick` 统一、`SegmentBreaks` 字符串、`AntComboChart` 字段是字符串、层次图变量名、迷你图 `Kind=Area` 参数冲突）。
 5. 新增演示里 `RingBrush` 误写 `AntColorWarningBrush`（实际键名是 `AntWarningBrush`，`DynamicResource` 静默失败会让环变成透明），已改正。
 
 ## 12.6 结论
 
-以"114 个可视控件"为分母，覆盖率 **100%**；0 崩溃、0 布局异常；与 antd 的差距集中在栅格与表单封装层，全部有可替代写法且已在 `docs/06-component-usage.md`、`docs/07-api-reference.md` 里写明。后续若要补，优先级建议：`AntRow`/`AntCol` > `AntSelect` > `AntSwitch`/`AntCheckbox`/`AntRadio` 强类型封装 > `AntTabs`。
+以"115 个可视控件"为分母，覆盖率 **100%**；0 崩溃、0 布局异常；与 antd 的差距集中在栅格与表单封装层，全部有可替代写法且已在 `docs/06-component-usage.md`、`docs/07-api-reference.md` 里写明。后续若要补，优先级建议：`AntRow`/`AntCol` > `AntSelect` > `AntSwitch`/`AntCheckbox`/`AntRadio` 强类型封装 > `AntTabs`。
+
+

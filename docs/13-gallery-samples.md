@@ -60,7 +60,7 @@ public class AntBadge : ...
 ```
 
 - 类：144 / 144 全部有注释，且都带 `English:` 段（没有现成中文的 18 个按控件语义补写，如「描述列表单项：标签、值与跨列数」）。
-- 公共属性：1298 / 1298 全部有注释；常用属性名（约 150 个，`Value`/`Status`/`Size`/`StrokeWidth`/`WatermarkGap` 等）走人工对照表，其余按 `获取或设置 X` 生成。
+- 公共属性：1315 / 1315 全部有注释；常用属性名（约 150 个，`Value`/`Status`/`Size`/`StrokeWidth`/`WatermarkGap` 等）走人工对照表，其余按 `获取或设置 X` 生成。
 - `DependencyProperty` 静态字段与事件未加注释（WPF 惯例，避免噪音）。
 - 全库 `English:` 段共 1164 条，`dotnet build` 0 error、0 XML 注释解析告警。
 
@@ -71,3 +71,4 @@ dotnet build AntDesign.sln -v q          # 编译
 pwsh -File temp/check_usage_samples.ps1  # 示例 C# 编译 + XAML 解析
 pwsh -File temp/page_probe.ps1           # 逐页统计 C#/XAML 代码块数量
 ```
+

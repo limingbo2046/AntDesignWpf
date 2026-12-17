@@ -771,8 +771,9 @@ namespace AntDesign.Wpf.Gallery.Pages
                 """),
 
             ["MapCategory"] = new("MapCategory",
-                "点地图对应 AntDotMap：给经纬度与数值，气泡半径和颜色按数值映射，经纬网用 ShowGraticule。",
+                "点地图用 AntDotMap（经纬度 + 数值映射气泡），面量地图用 AntChoroplethMap（GeoJSON 多边形 + 数值色阶），两者都不依赖联网底图。",
                 """
+                // ① 点地图：经纬度 + 数值
                 var map = new AntDotMap
                 {
                     Height = 380,
@@ -787,6 +788,21 @@ namespace AntDesign.Wpf.Gallery.Pages
                     ShowGraticule = true          // 经纬网
                 };
                 map.Data = cities;
+
+                // ② 面量地图：GeoJSON 多边形 + 区域数值
+                var choro = new AntChoroplethMap
+                {
+                    Height = 320,
+                    GeoJson = geoJsonText,        // FeatureCollection（Polygon / MultiPolygon）
+                    NameField = "name",           // 与 properties 里的字段对应
+                    ValueField = "value",
+                    LowColor = "#E6F0FF",
+                    HighColor = "#1677FF",
+                    ShowLabel = true,
+                    LegendTitle = "营收（万元）",
+                    Format = "{0:#,0} 万"
+                };
+                choro.Data = regions;             // [{ name = "华东", value = 3120 }, ...]
                 """,
                 """
                 <ant:AntDotMap x:Name="CityMap" Height="380"
@@ -796,6 +812,15 @@ namespace AntDesign.Wpf.Gallery.Pages
 
                 <!-- 单色点位：ColorByValue="False" + Palette="#5B8FF9"
                      后台：CityMap.Data = cities; -->
+
+                <ant:AntChoroplethMap x:Name="RevenueMap" Height="320"
+                                      LowColor="#E6F0FF" HighColor="#1677FF"
+                                      StrokeThickness="1" ShowLabel="True"
+                                      LegendTitle="营收（万元）" Format="{0:#,0} 万" />
+
+                <!-- 自定义：LowColor/HighColor 换色阶，ShowLegend="False" 隐藏图例，
+                     MapPadding 控制留白，LabelMinArea 控制小区域是否标注
+                     后台：RevenueMap.GeoJson = json; RevenueMap.Data = regions; -->
                 """),
 
             ["CaseCategory"] = new("CaseCategory",

@@ -3195,3 +3195,62 @@ ContentScroll.ScrollToTop();
 
 
 
+
+## 10. 大数据、RTL、无障碍与面量地图（1.1.0）
+
+### 10.1 十万行虚拟化表格
+
+```xml
+<ant:AntTable x:Name="BigTable" Height="420" EnableVirtualization="True" IsReadOnly="True">
+    <ant:AntTable.Columns>
+        <DataGridTextColumn Header="编号" Binding="{Binding Code}" />
+        <DataGridTextColumn Header="金额" Binding="{Binding Amount}" ant:AntTable.ColumnAlign="Right" />
+    </ant:AntTable.Columns>
+</ant:AntTable>
+```
+
+```csharp
+BigTable.ItemsSource = rows;          // 10 万行实测：生成 33ms、挂载 327ms
+int realized = BigTable.RealizedRowCount;   // 典型 7~20，随可视区域变化
+```
+
+`EnableVirtualization` 默认 `true`，即 antd `Table virtual`：`EnableRowVirtualization` / `EnableColumnVirtualization` 同时打开，`VirtualizationMode = Recycling`，`ScrollUnit = Item`。十万行下关闭虚拟化会一次性实例化全部行，只适合万级以内数据。
+
+### 10.2 RTL 与紧凑模式
+
+```csharp
+ThemeManager.ToggleCompact();     // 控件高 32→28，AntPadding* / AntSpace* 同步收紧；幂等
+ThemeManager.ToggleDirection();   // 整窗 FlowDirection=RightToLeft，已打开的窗口一起翻转
+var window = new Window();
+ThemeManager.ApplyDirectionTo(window);   // 新建窗口时补一次
+```
+
+紧凑模式通过覆盖令牌实现（`AntControlHeightSM/ControlHeight/ControlHeightLG`、`AntPadding*`、`AntSpaceMD/LG/XL/XXL`），关闭时移除覆盖层回到原值，不会层层叠加。
+
+### 10.3 无障碍
+
+控件默认通过 `AntAutomationPeer` 暴露语义，读屏与自动化测试可直接取：
+
+| 控件 | ControlType | 名称来源 |
+| --- | --- | --- |
+| `AntTag` / `AntStatistic` | `Text` | `Content` / `Title` |
+| `AntProgress` / `AntProgressRing` / `AntGauge` | `ProgressBar` | `Title` + `Value`（如「可用率 72%」） |
+| 各类图表 / `AntDotMap` / `AntChoroplethMap` | `Image` | `Title` |
+| `AntTable`、`AntInput` 等原生派生控件 | 沿用 WPF 自带 peer | 原生 |
+
+自定义时可用 `AutomationProperties.Name / HelpText / AutomationId` 覆盖。
+
+### 10.4 面量地图
+
+```xml
+<ant:AntChoroplethMap x:Name="RevenueMap" Height="320"
+                      LowColor="#E6F0FF" HighColor="#1677FF"
+                      LegendTitle="营收（万元）" Format="{}{0:#,0} 万" />
+```
+
+```csharp
+RevenueMap.GeoJson = geoJsonText;   // FeatureCollection，Polygon / MultiPolygon
+RevenueMap.Data = regions;          // [{ name = "华东", value = 3120 }]
+```
+
+经纬度只用于等比投影（y 轴取负翻转），不做地理编码；`LabelMinArea` 控制小区域是否标注，`ShowLegend` 控制左下角色阶图例。Gallery 演示用的是七大区简化多边形，替换成行政区划 GeoJSON 即可上线。

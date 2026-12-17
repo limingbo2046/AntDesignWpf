@@ -785,6 +785,10 @@ namespace AntDesign.Wpf
     [ContentProperty(nameof(Content))]
     public class AntTag : Control
     {
+        /// <summary>无障碍：标签向读屏软件暴露「Text + 标签内容」。</summary>
+        protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+            new AntAutomationPeer(this);
+
         public static readonly DependencyProperty ContentProperty = DependencyProperty.Register(
             nameof(Content), typeof(object), typeof(AntTag), new FrameworkPropertyMetadata(null));
         public static readonly DependencyProperty ColorProperty = DependencyProperty.Register(
@@ -1577,6 +1581,10 @@ namespace AntDesign.Wpf
     /// <summary>antd Statistic：标题 + 数值 + 前后缀。<para>English: WPF implementation of the antd Statistic component.</para></summary>
     public class AntStatistic : Control
     {
+        /// <summary>无障碍：统计数值向读屏软件暴露「标题 + 数值」。</summary>
+        protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+            new AntAutomationPeer(this);
+
         public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
             nameof(Title), typeof(string), typeof(AntStatistic), new FrameworkPropertyMetadata(string.Empty));
         public static readonly DependencyProperty ValueProperty = DependencyProperty.Register(

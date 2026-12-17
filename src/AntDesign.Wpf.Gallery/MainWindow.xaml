@@ -49,9 +49,13 @@
                         <Button Content="Light" ant:Ant.ButtonSize="Small" Margin="0,0,4,0" Click="OnLightClick" />
                         <Button Content="Dark" ant:Ant.ButtonSize="Small" Margin="0,0,4,0" Click="OnDarkClick" />
                         <Button Content="切换主色" ant:Ant.Variant="Text" ant:Ant.ButtonSize="Small"
-                                Margin="4,0,12,0" Click="OnPrimaryColorClick" />
+                                Margin="4,0,4,0" Click="OnPrimaryColorClick" />
+                        <Button x:Name="CompactButton" Content="紧凑" ant:Ant.Variant="Text" ant:Ant.ButtonSize="Small"
+                                Margin="0,0,4,0" Click="OnCompactClick" />
+                        <Button x:Name="RtlButton" Content="RTL" ant:Ant.Variant="Text" ant:Ant.ButtonSize="Small"
+                                Margin="0,0,12,0" Click="OnRtlClick" />
                         <ant:AntTag Color="Primary">.NET 9</ant:AntTag>
-                        <ant:AntTag Color="Success" Margin="8,0,0,0">114 组件</ant:AntTag>
+                        <ant:AntTag Color="Success" Margin="8,0,0,0">115 组件</ant:AntTag>
                     </StackPanel>
                 </Grid>
             </Border>
@@ -136,4 +140,5 @@
         </ant:AntDrawer>
     </Grid>
 </ant:AntWindow>
+
 

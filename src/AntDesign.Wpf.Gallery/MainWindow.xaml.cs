@@ -542,6 +542,26 @@ namespace AntDesign.Wpf.Gallery
             ThemeManager.SetPrimaryColor(colors[_colorIndex]);
         }
 
+        // 紧凑模式：等价 antd ConfigProvider 的 compactAlgorithm
+        private void OnCompactClick(object sender, RoutedEventArgs e)
+        {
+            ThemeManager.ToggleCompact();
+            if (CompactButton != null)
+            {
+                CompactButton.Content = ThemeManager.IsCompact ? "紧凑 ✓" : "紧凑";
+            }
+        }
+
+        // RTL：等价 antd ConfigProvider 的 direction="rtl"，整窗镜像
+        private void OnRtlClick(object sender, RoutedEventArgs e)
+        {
+            ThemeManager.ToggleDirection();
+            if (RtlButton != null)
+            {
+                RtlButton.Content = ThemeManager.IsRtl ? "RTL ✓" : "RTL";
+            }
+        }
+
         private void OnModalCancel(object sender, RoutedEventArgs e)
         {
             DemoModal.IsOpen = false;

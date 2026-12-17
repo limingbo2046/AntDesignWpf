@@ -20,6 +20,7 @@ namespace AntDesign.Wpf
         private const string DarkUri = "pack://application:,,,/AntDesign.Wpf;component/Theme/AntDesignTheme.Dark.xaml";
 
         private static ResourceDictionary? _themeDictionary;
+        private static ResourceDictionary? _compactOverlay;
 
         public static AntTheme CurrentTheme { get; private set; } = AntTheme.Light;
         public static bool IsDark => CurrentTheme == AntTheme.Dark;
@@ -91,17 +92,81 @@ namespace AntDesign.Wpf
         {
             var app = Application.Current;
             if (app == null) return;
-            var overlay = new ResourceDictionary();
+
+            // 幂等：先移除上一次的紧凑覆盖字典，避免反复追加后无法退出
+            if (_compactOverlay != null)
+            {
+                app.Resources.MergedDictionaries.Remove(_compactOverlay);
+                _compactOverlay = null;
+            }
+
             if (compact)
             {
+                var overlay = new ResourceDictionary();
+                // 等价于 antd ConfigProvider 的 compactAlgorithm：控件高度、内边距、间距整体收紧
+                overlay["AntControlHeightSM"] = 20.0;
                 overlay["AntControlHeight"] = 28.0;
-                overlay["AntControlHeightSM"] = 22.0;
                 overlay["AntControlHeightLG"] = 34.0;
-                overlay["AntPaddingCard"] = new Thickness(16);
+                overlay["AntPaddingSM"] = new Thickness(6, 0, 6, 0);
                 overlay["AntPadding"] = new Thickness(8, 0, 8, 0);
                 overlay["AntPaddingLG"] = new Thickness(12, 0, 12, 0);
+                overlay["AntPaddingCard"] = new Thickness(16);
+                overlay["AntSpaceMD"] = 8.0;
+                overlay["AntSpaceLG"] = 12.0;
+                overlay["AntSpaceXL"] = 16.0;
+                overlay["AntSpaceXXL"] = 24.0;
+                app.Resources.MergedDictionaries.Add(overlay);
+                _compactOverlay = overlay;
             }
-            app.Resources.MergedDictionaries.Add(overlay);
+
+            IsCompact = compact;
+            ThemeChanged?.Invoke(null, EventArgs.Empty);
+        }
+
+        /// <summary>紧凑模式开关（等价 antd compactAlgorithm）。</summary>
+        public static void ToggleCompact() => SetCompact(!IsCompact);
+
+        /// <summary>当前是否处于紧凑模式。</summary>
+        public static bool IsCompact { get; private set; }
+
+        /// <summary>
+        /// 全局书写方向：RightToLeft 时所有窗口镜像布局（等价 antd ConfigProvider 的 direction="rtl"）。
+        /// <para>English: Global layout direction; RTL mirrors every open window and newly created ones.</para>
+        /// </summary>
+        public static void SetDirection(FlowDirection direction)
+        {
+            Direction = direction;
+            ApplyDirectionToOpenWindows();
+            DirectionChanged?.Invoke(null, EventArgs.Empty);
+        }
+
+        /// <summary>LTR / RTL 互切。</summary>
+        public static void ToggleDirection() =>
+            SetDirection(IsRtl ? FlowDirection.LeftToRight : FlowDirection.RightToLeft);
+
+        /// <summary>当前书写方向。</summary>
+        public static FlowDirection Direction { get; private set; } = FlowDirection.LeftToRight;
+
+        /// <summary>当前是否为从右到左。</summary>
+        public static bool IsRtl => Direction == FlowDirection.RightToLeft;
+
+        /// <summary>书写方向变化（已打开窗口已镜像，新建窗口请自行调用 ApplyDirectionTo）。</summary>
+        public static event EventHandler? DirectionChanged;
+
+        /// <summary>把当前方向应用到某个窗口；窗口构造时调用一次即可让新窗口跟随全局方向。</summary>
+        public static void ApplyDirectionTo(Window window)
+        {
+            if (window != null) window.FlowDirection = Direction;
+        }
+
+        private static void ApplyDirectionToOpenWindows()
+        {
+            var app = Application.Current;
+            if (app == null) return;
+            foreach (Window window in app.Windows)
+            {
+                window.FlowDirection = Direction;
+            }
         }
 
         private static Color Lighten(Color color, double ratio)

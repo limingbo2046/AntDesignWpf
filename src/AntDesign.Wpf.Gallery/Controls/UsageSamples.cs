@@ -483,19 +483,24 @@ namespace AntDesign.Wpf.Gallery.Controls
                     <ant:AntStatistic Title="本月销售额" Value="128600" Precision="2" Prefix="¥" Suffix="元" />
                     """),
 
-                ["Table"] = new("Table", "AntTable 表格", """
+                ["Table"] = new("Table", "AntTable 表格（含十万行虚拟化）", """
                     var table = new AntTable
                     {
                         ItemsSource = rows,
                         IsBordered = true,
                         IsStriped = true,
                         IsStickyHeader = true,
-                        TableSize = AntSize.Middle
+                        TableSize = AntSize.Middle,
+                        EnableVirtualization = true   // 默认 true：行/列 Recycling 虚拟化，10 万行只实例化可视区域
                     };
                     table.Columns.Add(new DataGridTextColumn { Header = "订单号", Binding = new Binding("Id") });
                     table.Columns.Add(new DataGridTextColumn { Header = "金额", Binding = new Binding("Amount") });
+
+                    // 自检：当前真正被实例化的行容器数量（远小于数据总量）
+                    int realized = table.RealizedRowCount;
                     """, """
-                    <ant:AntTable ItemsSource="{Binding Rows}" IsBordered="True" IsStriped="True">
+                    <ant:AntTable ItemsSource="{Binding Rows}" IsBordered="True" IsStriped="True"
+                                  EnableVirtualization="True" Height="320">
                         <ant:AntTable.Columns>
                             <DataGridTextColumn Header="订单号" Binding="{Binding Id}" />
                             <DataGridTextColumn Header="金额" Binding="{Binding Amount}" />

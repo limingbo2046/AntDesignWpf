@@ -184,6 +184,11 @@ namespace AntDesign.Wpf
     /// <para>English: WPF implementation of the antd Line Chart component.</para></summary>
     public class AntLineChart : FrameworkElement
     {
+        /// <summary>无障碍：图表按 Image 语义暴露标题（可用 AutomationProperties.Name 覆盖）。
+        /// <para>English: Exposes the chart as an image node with its title.</para></summary>
+        protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+            new AntAutomationPeer(this);
+
         // ============ 依赖属性 ============
 
         public static readonly DependencyProperty DataProperty = Reg<IEnumerable?>("Data", null, OnDataChanged);

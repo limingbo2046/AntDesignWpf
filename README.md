@@ -22,7 +22,7 @@
 | 全库组件 C# 调用示例 | [`docs/08-code-samples.md`](docs/08-code-samples.md) |
 | 图表演示与官网对齐记录 | [`docs/09-charts-web-to-wpf.md`](docs/09-charts-web-to-wpf.md) |
 | 图表颗粒度对照 | [`docs/11-chart-granularity.md`](docs/11-chart-granularity.md) |
-| 全库对照审计（114 控件 / 0 崩溃 / 覆盖率 100%） | [`docs/12-component-audit.md`](docs/12-component-audit.md) |
+| 全库对照审计（115 控件 / 0 崩溃 / 覆盖率 100%） | [`docs/12-component-audit.md`](docs/12-component-audit.md) |
 | Gallery 用法示例与注释规范 | [`docs/13-gallery-samples.md`](docs/13-gallery-samples.md) |
 | NuGet 打包与发布 | [`docs/14-nuget-packaging.md`](docs/14-nuget-packaging.md) |
 | 库源码 | [`src/AntDesign.Wpf`](src/AntDesign.Wpf) |
@@ -42,7 +42,7 @@ antd 的四个价值观 —— **自然 Natural、确定 Certain、意义感 Mea
 
 ## 组件规模
 
-antd 官方 5.x 约 **68–72 个组件**（按「组件 + 子组件 + 变体」口径统计，随版本增删）。本库当前实现 **114 个可运行控件**（含 Card.Meta、Collapse.Panel 这类子组件，不含事件参数与转换器），覆盖主要分组的主干：
+antd 官方 5.x 约 **68–72 个组件**（按「组件 + 子组件 + 变体」口径统计，随版本增删）。本库当前实现 **115 个可运行控件**（含 Card.Meta、Collapse.Panel 这类子组件，不含事件参数与转换器），覆盖主要分组的主干：
 
 | 分组 | 代表实现 |
 | --- | --- |
@@ -66,7 +66,7 @@ antd 官方 5.x 约 **68–72 个组件**（按「组件 + 子组件 + 变体」
 dotnet add package AntDesignWpf
 ```
 
-已发布：<https://www.nuget.org/packages/AntDesignWpf>（当前 `1.0.6`）。本地产物 `artifacts/nuget/AntDesignWpf.1.0.6.nupkg`，含 `icon.png`、`LICENSE`、包说明与 `.snupkg` 符号包；GitHub 仓库 <https://github.com/limingbo2046/AntDesignWpf> 与 nuget.org 页面通过 `RepositoryUrl` / `PackageProjectUrl` 互相指向；打包与发布流程见 [`docs/14-nuget-packaging.md`](docs/14-nuget-packaging.md)。
+已发布：<https://www.nuget.org/packages/AntDesignWpf>（当前 `1.1.1`）。本地产物 `artifacts/nuget/AntDesignWpf.1.1.1.nupkg`，含 `icon.png`、`LICENSE`、包说明与 `.snupkg` 符号包；GitHub 仓库 <https://github.com/limingbo2046/AntDesignWpf> 与 nuget.org 页面通过 `RepositoryUrl` / `PackageProjectUrl` 互相指向；打包与发布流程见 [`docs/14-nuget-packaging.md`](docs/14-nuget-packaging.md)。
 
 ### 1. 引用工程
 
@@ -122,7 +122,37 @@ dotnet add package AntDesignWpf
 ThemeManager.UseDark();          // 切换暗色
 ThemeManager.Toggle();           // 明暗互切
 ThemeManager.SetPrimaryColor("#722ED1"); // 等价于 ConfigProvider 的 colorPrimary
+ThemeManager.ToggleCompact();    // 紧凑模式（等价 compactAlgorithm）：控件高 32→28、内边距/间距同步收紧
+ThemeManager.ToggleDirection();  // RTL（等价 direction="rtl"）：整窗 FlowDirection 镜像，已开窗口一并切换
 MessageService.Show("保存成功", AlertType.Success);
+```
+
+```xml
+<!-- 单个窗口只想局部镜像时，也可以只对容器设 FlowDirection -->
+<StackPanel FlowDirection="RightToLeft">
+    <ant:AntAlert Message="右侧标题、左侧图标的镜像布局" Type="Info" />
+</StackPanel>
+```
+
+### 5. 大数据表格与无障碍
+
+```xml
+<!-- 十万行：AntTable 默认开启行/列虚拟化（Recycling 复用容器），挂载后只实例化可视行 -->
+<ant:AntTable x:Name="BigTable" Height="420" EnableVirtualization="True" IsReadOnly="True">
+    <ant:AntTable.Columns>
+        <DataGridTextColumn Header="编号" Binding="{Binding Code}" />
+        <DataGridTextColumn Header="金额" Binding="{Binding Amount}" ant:AntTable.ColumnAlign="Right" />
+    </ant:AntTable.Columns>
+</ant:AntTable>
+```
+
+```csharp
+BigTable.ItemsSource = hundredThousandRows;   // 10 万行，实测挂载约 0.3s
+int realized = BigTable.RealizedRowCount;      // 当前真正实例化的行容器数（典型 7–20 个）
+
+// 无障碍：控件自带 AntAutomationPeer，读屏能拿到类型、名称与帮助文本
+var peer = UIElementAutomationPeer.CreatePeerForElement(myTag);
+Console.WriteLine(peer.GetAutomationControlType());  // Text / ProgressBar / Image …
 ```
 
 ## 主题与令牌
@@ -265,33 +295,17 @@ dotnet run --project src/AntDesign.Wpf.Gallery -c Release
 
 ## Roadmap
 
-虚拟化 Table（十万行级数据）、RTL 与紧凑模式（compactAlgorithm）、无障碍（AutomationPeer / 键盘导航）补全、更多图表大类继续对齐 Ant Design Charts 官网。
+`1.1.0` 已完成的四项：
+
+- ✅ **虚拟化 Table**：`AntTable.EnableVirtualization`（默认开启）+ `RealizedRowCount`，10 万行挂载约 0.3s，只实例化可视区域 7–20 行，滚动用 Recycling 复用容器。
+- ✅ **RTL 与紧凑模式**：`ThemeManager.SetDirection / ToggleDirection / IsRtl`、`SetCompact / ToggleCompact / IsCompact`，对应 `ConfigProvider` 的 `direction="rtl"` 与 `compactAlgorithm`；紧凑模式幂等、可反复切换不叠加。
+- ✅ **无障碍**：`AntAutomationPeer` 统一暴露控件类型 / 名称 / 帮助文本，Tag、Statistic、Progress、ProgressRing、Gauge、各图表、面量地图都已接入；原生派生的 Table、Input 等继续沿用 WPF 自带 peer 与键盘导航。
+- ✅ **图表大类对齐**：新增 `AntChoroplethMap` 面量地图（GeoJSON Polygon / MultiPolygon + 连续色阶 + 区域标注 + 图例），地图大类现有「点地图 / 面量地图」两族；图表页共 25 个大类、123 个小节。
+
+后续候选：更多 Charts 官网示例（多图层叠加、地图 drilldown）、Table 树形数据与树形虚拟化、键盘导航细则（表格单元格方向键、日期面板 PageUp/Down）对齐 antd。
 
 ## 说明
 
 本项目是 Ant Design 设计语言的 WPF 社区实现，与 Ant Design 官方无隶属关系；antd 的名称与设计版权归其作者所有。
-</content>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 

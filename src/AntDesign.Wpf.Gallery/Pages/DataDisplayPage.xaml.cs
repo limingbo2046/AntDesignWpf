@@ -17,6 +17,8 @@ namespace AntDesign.Wpf.Gallery.Pages
     public partial class DataDisplayPage : UserControl
     {
         private List<TableDemoRow> _tableRows = new();
+        private const int VirtualRowCount = 100_000;
+        private long _virtualBuildMs;
         private readonly List<TableDemoRow> _selectionMenuRows = new();
         private readonly HashSet<TableDemoRow> _selectionMenuSelected = new();
         private bool _syncingMenuSelection;
@@ -92,6 +94,7 @@ namespace AntDesign.Wpf.Gallery.Pages
             FilterTable.ItemsSource = _filterRows;
             MatrixTable.ItemsSource = _tableRows;
             UpdatePagedTable();
+            LoadVirtualTable();
 
             CalendarDemo.SelectedDate = new DateTime(2026, 12, 7);
             CalendarText.Text = "已选：2026-12-07";
@@ -806,6 +809,49 @@ namespace AntDesign.Wpf.Gallery.Pages
             UpdatePagedTable();
         }
 
+        /// <summary>
+        /// 生成 10 万行数据喂给虚拟化表格，并统计「生成耗时」与「当前已实例化行数」，
+        /// 用来直观证明行虚拟化生效（实例化行数量级远小于数据总量）。
+        /// </summary>
+        private void LoadVirtualTable()
+        {
+            if (VirtualTable == null) return;
+
+            string[] cities = { "北京", "上海", "广州", "深圳", "杭州", "成都", "武汉", "西安" };
+            string[] states = { "已完成", "处理中", "待付款", "已取消" };
+            var rnd = new Random(20261217);
+            var rows = new List<VirtualRow>(VirtualRowCount);
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            for (int i = 1; i <= VirtualRowCount; i++)
+            {
+                rows.Add(new VirtualRow(
+                    i,
+                    $"AD-{20260000 + i}",
+                    $"客户 {i % 997:D3} 号企业",
+                    cities[i % cities.Length],
+                    "¥ " + (rnd.Next(300, 96000)).ToString("N0") + ".00",
+                    states[i % states.Length]));
+            }
+
+            VirtualTable.ItemsSource = rows;
+            watch.Stop();
+            _virtualBuildMs = watch.ElapsedMilliseconds;
+            UpdateVirtualTableHint();
+
+            // 滚动后已实例化的行会换一批，刷新统计
+            VirtualTable.AddHandler(ScrollViewer.ScrollChangedEvent,
+                new ScrollChangedEventHandler((_, _) => UpdateVirtualTableHint()));
+            VirtualTable.Loaded += (_, _) => Dispatcher.BeginInvoke(new Action(UpdateVirtualTableHint), DispatcherPriority.Background);
+        }
+
+        private void UpdateVirtualTableHint()
+        {
+            if (VirtualTableHint == null || VirtualTable == null) return;
+            int realized = VirtualTable.RealizedRowCount;
+            VirtualTableHint.Text = $"数据量 {VirtualRowCount:N0} 行 · 生成耗时 {_virtualBuildMs} ms · 当前已实例化行 {realized} 个" +
+                                    $" · 虚拟化 {(VirtualTable.EnableVirtualization ? "开" : "关")}（Recycling 复用容器，滚动时实例化行数保持这个量级）";
+        }
+
         private void UpdatePagedTable()
         {
             if (PagedTable == null || TablePager == null) return;
@@ -862,6 +908,30 @@ namespace AntDesign.Wpf.Gallery.Pages
         public string Status { get; }
         public string CreatedAt { get; }
         public string Detail { get; }
+    }
+
+    /// <summary>
+    /// 虚拟化表格的行模型（10 万行演示用，只读属性以配合 Recycling 复用容器）。
+    /// <para>Row model for the virtualized table demo (100k rows, read-only so containers recycle safely).</para>
+    /// </summary>
+    public sealed class VirtualRow
+    {
+        public VirtualRow(int id, string code, string customer, string city, string amount, string state)
+        {
+            Id = id;
+            Code = code;
+            Customer = customer;
+            City = city;
+            Amount = amount;
+            State = state;
+        }
+
+        public int Id { get; }
+        public string Code { get; }
+        public string Customer { get; }
+        public string City { get; }
+        public string Amount { get; }
+        public string State { get; }
     }
 
     public class OrderRow

@@ -1654,6 +1654,7 @@ antd Table 的 WPF 形态：DataGrid + antd 语义属性。 列定义沿用 Data
 | 属性 | 类型 | 默认 | 读写 |
 | --- | --- | --- | --- |
 | `EmptyText` | `string` | `"暂无数据"` | 读写 |
+| `EnableVirtualization` | `bool` | `true` | 读写，行/列 Recycling 虚拟化（antd `virtual`） |
 | `IsBordered` | `bool` | `false` | 读写 |
 | `IsLoading` | `bool` | `false` | 读写 |
 | `IsStickyHeader` | `bool` | `false` | 读写 |
@@ -1662,6 +1663,7 @@ antd Table 的 WPF 形态：DataGrid + antd 语义属性。 列定义沿用 Data
 | `ShowHeader` | `bool` | `true` | 读写 |
 | `ShowSelectionColumn` | `bool` | `false` | 读写 |
 | `TableSize` | `AntSize` | `Large` | 读写 |
+| `RealizedRowCount` | `int` | — | 只读，当前已实例化的行容器数（验证虚拟化用） |
 
 | 附加属性 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
@@ -3010,4 +3012,56 @@ Tooltip 相对目标的位置，对应 antd 的 12 向 placement。
 | `TimelineItemPosition` | `Inherit` / `Left` / `Right` |
 | `TimelineMode` | `Left` / `Right` / `Alternate` |
 | `TriggerMode` | `Click` / `Hover` / `Focus` / `Manual` |
+
+
+## 地图与无障碍（1.1.0 新增）
+
+### AntChoroplethMap
+
+面量地图（antd ChoroplethMap / AreaMap）：把 GeoJSON 的面状要素离线解析后按数值填色。
+
+- 基类：`FrameworkElement`（自绘 `OnRender`，不依赖联网底图与第三方 GIS 库）
+- 类型：类
+
+| 属性 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `GeoJson` | `string` | `""` | FeatureCollection 文本，支持 Polygon / MultiPolygon / GeometryCollection |
+| `Data` | `IEnumerable?` | `null` | 任意行数据集合，字段名由下面两个属性指定 |
+| `NameField` | `string` | `"name"` | 区域名字段；同时匹配 GeoJSON `properties.name` |
+| `ValueField` | `string` | `"value"` | 数值字段，决定色阶位置 |
+| `LowColor` | `string` | `"#E6F0FF"` | 低值端颜色 |
+| `HighColor` | `string` | `"#1677FF"` | 高值端颜色 |
+| `Stroke` | `Brush?` | `null` | 边界画刷，空则用主色描边 |
+| `StrokeThickness` | `double` | `1` | 边界线宽 |
+| `ShowLabel` | `bool` | `false` | 区域名标注 |
+| `LabelMinArea` | `double` | `900` | 屏幕面积小于该值的区域不标注（避免字叠在一起） |
+| `Format` | `string` | `"{0:#,0}"` | 数值格式化，参与图例与提示 |
+| `MapPadding` | `double` | `12` | 画布内边距 |
+| `ShowLegend` | `bool` | `true` | 左下角连续色阶图例 |
+| `LegendTitle` | `string` | `""` | 图例标题 |
+| `TextBrush` | `Brush?` | `null` | 标注与图例文字画刷 |
+
+```csharp
+var map = new AntChoroplethMap { Height = 320, GeoJson = json };
+map.Data = new[] { new { name = "华东", value = 3120.0 } };
+```
+
+### ThemeManager（1.1.0 新增成员）
+
+| 成员 | 类型 | 说明 |
+| --- | --- | --- |
+| `SetCompact(bool)` / `ToggleCompact()` | 方法 | 紧凑模式，等价 antd `compactAlgorithm`；幂等，重复切换不叠加 |
+| `IsCompact` | `bool` | 只读状态 |
+| `SetDirection(FlowDirection)` / `ToggleDirection()` | 方法 | 等价 `ConfigProvider direction="rtl"`，会同步已打开窗口 |
+| `Direction` / `IsRtl` | `FlowDirection` / `bool` | 当前方向与是否 RTL |
+| `DirectionChanged` | 事件 | 方向切换通知 |
+| `ApplyDirectionTo(Window)` | 方法 | 把当前方向套到指定窗口（新建窗口时调用） |
+
+### AntAutomationPeer
+
+| 成员 | 说明 |
+| --- | --- |
+| `GetAutomationControlTypeCore()` | 映射 antd 语义：Gauge/Progress/ProgressRing → `ProgressBar`，Tag/Statistic/Icon → `Text`，各类图表与地图 → `Image`，其余按 `IsTabStop` 区分 |
+| `GetNameCore()` | 依次取 `AutomationProperties.Name` → `Title` → `Text`/`Content`/`Header`，再拼 `Value`/`Percent` |
+| `GetHelpTextCore()` | 取 `AutomationProperties.HelpText`，否则用控件类型名兜底 |
 

@@ -254,6 +254,10 @@ namespace AntDesign.Wpf
     /// <summary>antd Progress(type=circle)：圆环进度，OnRender 直接绘制。<para>English: WPF implementation of the antd Progress Ring component.</para></summary>
     public class AntProgressRing : Control
     {
+        /// <summary>无障碍：进度环按 ProgressBar 语义暴露当前百分比。</summary>
+        protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+            new AntAutomationPeer(this);
+
         public static readonly DependencyProperty ValueProperty = DependencyProperty.Register(
             nameof(Value), typeof(double), typeof(AntProgressRing),
             new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsRender));
@@ -394,6 +398,10 @@ namespace AntDesign.Wpf
     /// <summary>antd Progress：线形 / 圆环 / 仪表盘，支持分段、成功占比与状态色。<para>English: WPF implementation of the antd Progress component.</para></summary>
     public class AntProgress : FrameworkElement
     {
+        /// <summary>无障碍：进度条按 ProgressBar 语义暴露当前百分比。</summary>
+        protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+            new AntAutomationPeer(this);
+
         public static readonly DependencyProperty ValueProperty = DependencyProperty.Register(
             nameof(Value), typeof(double), typeof(AntProgress),
             new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsRender));

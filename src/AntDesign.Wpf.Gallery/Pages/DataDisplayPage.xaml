@@ -1953,6 +1953,27 @@
                                Style="{DynamicResource AntTextTertiary}" Margin="0,12,0,0" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
+
+            <Border Background="{DynamicResource AntBgContainerBrush}" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource AntBorderSecondaryBrush}" Padding="24" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="十万行虚拟化 / Virtualization" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource AntTextBrush}" />
+                    <TextBlock Text="AntTable 的 EnableVirtualization 默认为 true：行、列都走 Recycling 虚拟化，10 万行也只实例化可视区域内的行容器，滚动时复用。下面的表格就是 10 万行真实数据。"
+                               Style="{DynamicResource AntTextSecondary}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    <ant:AntTable x:Name="VirtualTable" Height="320" IsReadOnly="True" IsBordered="True"
+                                  TableSize="Small" EnableVirtualization="True" Margin="0,16,0,0">
+                        <ant:AntTable.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding Id}" Width="80" />
+                            <DataGridTextColumn Header="编号" Binding="{Binding Code}" Width="1.3*" ant:AntTable.ColumnMinWidth="120" />
+                            <DataGridTextColumn Header="客户" Binding="{Binding Customer}" Width="1.2*" ant:AntTable.ColumnMinWidth="110" />
+                            <DataGridTextColumn Header="城市" Binding="{Binding City}" Width="1*" ant:AntTable.ColumnMinWidth="90" />
+                            <DataGridTextColumn Header="金额" Binding="{Binding Amount}" Width="1.1*" ant:AntTable.ColumnMinWidth="100" ant:AntTable.ColumnAlign="Right" />
+                            <DataGridTextColumn Header="状态" Binding="{Binding State}" Width="0.8*" ant:AntTable.ColumnMinWidth="70" />
+                        </ant:AntTable.Columns>
+                    </ant:AntTable>
+                    <TextBlock x:Name="VirtualTableHint" Style="{DynamicResource AntTextTertiary}" Margin="0,12,0,0" TextWrapping="Wrap" Text="正在生成数据…" />
+                </StackPanel>
+            </Border>
         </StackPanel>
 
     </StackPanel>

@@ -15,6 +15,10 @@ namespace AntDesign.Wpf
     /// <para>English: WPF implementation of the antd Gauge component.</para></summary>
     public class AntGauge : FrameworkElement
     {
+        /// <summary>无障碍：仪表按 ProgressBar 语义暴露标题与当前值。</summary>
+        protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+            new AntAutomationPeer(this);
+
         public static readonly DependencyProperty SizeProperty = DependencyProperty.Register(
             nameof(Size), typeof(double), typeof(AntGauge),
             new FrameworkPropertyMetadata(220d,
