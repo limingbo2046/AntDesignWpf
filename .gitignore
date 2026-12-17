@@ -1,0 +1,21 @@
+# 构建产物 / Build output
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+*.nupkg
+*.snupkg
+
+# 打包与本地源 / Packaging output
+artifacts/
+
+# 临时校验工程、备份与截图草稿（约 900 MB，不入库）
+temp/
+
+# 系统与工具
+.DS_Store
+Thumbs.db
+*.log
