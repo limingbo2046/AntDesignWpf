@@ -88,6 +88,13 @@ var chart = new AntLineChart { Height = 260 };
 
 ![环形进度](https://cdn.jsdelivr.net/gh/limingbo2046/AntDesignWpf@main/docs/images/10-progress-ring.png)
 
+> 截图直链（图片打不开时用）：
+> [总览](https://github.com/limingbo2046/AntDesignWpf/blob/main/docs/images/01-overview.png) ·
+> [按钮](https://github.com/limingbo2046/AntDesignWpf/blob/main/docs/images/02b-general-buttons-2.png) ·
+> [数据展示](https://github.com/limingbo2046/AntDesignWpf/blob/main/docs/images/05-data-display.png) ·
+> [面积图](https://github.com/limingbo2046/AntDesignWpf/blob/main/docs/images/09-area-basic.png) ·
+> [环形进度](https://github.com/limingbo2046/AntDesignWpf/blob/main/docs/images/10-progress-ring.png)
+
 ## 许可证 / License
 
 MIT。
