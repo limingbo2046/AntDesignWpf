@@ -2,6 +2,8 @@
 
 ![AntDesign.Wpf 图标](src/AntDesign.Wpf/Assets/icon.png)
 
+[![NuGet](https://img.shields.io/badge/NuGet-AntDesignWpf-004880)](https://www.nuget.org/packages/AntDesignWpf) [![GitHub](https://img.shields.io/badge/GitHub-limingbo2046%2FAntDesignWpf-24292f)](https://github.com/limingbo2046/AntDesignWpf)
+
 一套面向 **WPF + .NET 9** 的 [Ant Design](https://ant.design/) 风格 UI 库。工程结构对标 [MaterialDesignInXamlToolkit](https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit)，组件语义参考 antd 的 React / Vue 实现，零第三方依赖。
 
 ![总览](docs/images/01-overview.png)
@@ -269,6 +271,7 @@ QRCode / Tour、ColorPicker / Mentions、虚拟化 Table、RTL 与紧凑模式�
 
 本项目是 Ant Design 设计语言的 WPF 社区实现，与 Ant Design 官方无隶属关系；antd 的名称与设计版权归其作者所有。
 </content>
+
 
 
 

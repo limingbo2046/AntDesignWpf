@@ -18,7 +18,7 @@
 
     <!-- ============ NuGet 包元数据 / Package metadata ============ -->
     <PackageId>AntDesignWpf</PackageId>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Title>Ant Design for WPF</Title>
     <Authors>limin</Authors>
     <Company>AntDesign.Wpf</Company>
@@ -31,12 +31,15 @@ English: Ant Design implementation for WPF — 114 ready-to-run controls coverin
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>1.0.1：修正包说明中的安装命令（包 ID 为 AntDesignWpf）；补齐 TagColor.Processing 与文档告警。1.0.0：114 个控件全量可用，图表 25 大类，含 Gauge、工业时钟、翻转时钟等；Gallery 提供 C# + XAML 双语言可复制示例；控件类与公共属性 100% 中英双语 XML 注释。
+    <PackageReleaseNotes>1.0.2：补 RepositoryUrl（GitHub 仓库链接），包内附 5 张 Gallery 截图。1.0.1：修正包说明中的安装命令（包 ID 为 AntDesignWpf）；补齐 TagColor.Processing 与文档告警。1.0.0：114 个控件全量可用，图表 25 大类，含 Gauge、工业时钟、翻转时钟等；Gallery 提供 C# + XAML 双语言可复制示例；控件类与公共属性 100% 中英双语 XML 注释。
 English: 1.0.0 — 114 controls, 25 chart categories, gauge / industrial clock / flip clock included; gallery ships copyable C# and XAML samples; 100% bilingual XML docs on controls and public properties.</PackageReleaseNotes>
     <IsPackable>true</IsPackable>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <EnablePackageValidation>false</EnablePackageValidation>
+    <RepositoryUrl>https://github.com/limingbo2046/AntDesignWpf</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>
@@ -45,9 +48,18 @@ English: 1.0.0 — 114 controls, 25 chart categories, gauge / industrial clock /
     <None Update="Assets\icon.png"><Pack>true</Pack><PackagePath>icon.png</PackagePath><Visible>false</Visible></None>
     <None Include="..\..\LICENSE" Pack="true" PackagePath="" Visible="false" />
     <None Include="..\..\nuget\README.nuget.md" Pack="true" PackagePath="README.md" Visible="false" />
+    <!-- 包内截图：NuGet 页面直接展示 Gallery 界面（README 用相对路径引用）
+         Screenshots embedded so the NuGet page shows the gallery UI -->
+    <None Include="..\..\docs\images\01-overview.png" Pack="true" PackagePath="docs/images/01-overview.png" Visible="false" />
+    <None Include="..\..\docs\images\02b-general-buttons-2.png" Pack="true" PackagePath="docs/images/02b-general-buttons-2.png" Visible="false" />
+    <None Include="..\..\docs\images\05-data-display.png" Pack="true" PackagePath="docs/images/05-data-display.png" Visible="false" />
+    <None Include="..\..\docs\images\09-area-basic.png" Pack="true" PackagePath="docs/images/09-area-basic.png" Visible="false" />
+    <None Include="..\..\docs\images\10-progress-ring.png" Pack="true" PackagePath="docs/images/10-progress-ring.png" Visible="false" />
   </ItemGroup>
 
 </Project>
+
+
 
 
 

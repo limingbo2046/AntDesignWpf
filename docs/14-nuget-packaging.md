@@ -138,3 +138,35 @@ dotnet add package AntDesignWpf --version 1.0.1
 
 
 
+
+## 8. GitHub 仓库与代码推送
+
+仓库：<https://github.com/limingbo2046/AntDesignWpf>（公开，MIT）
+
+| 内容 | 说明 |
+| --- | --- |
+| 分支 | `main`，tag `v1.0.1` / `v1.0.2` |
+| 入库范围 | 395 个文件 / 约 32 MB：`src/`（库 + Gallery）、`docs/`（14 篇文档 + 100 余张截图）、`README.md`、`LICENSE`、`nuget/`、`.gitignore` |
+| 排除 | `temp/`（934 MB 校验工程与备份）、`bin/`、`obj/`、`artifacts/`、`*.nupkg` |
+
+**这台机器 `github.com:443` 不通**（`api.github.com:443`、`github.com:22`、`ssh.github.com:443` 均通），所以 `git push` 必然失败，改为走 **Git Data API** 推送：
+
+```text
+POST /git/blobs        逐文件上传（395 次）
+POST /git/trees        建树（首次用全量，后续用 base_tree 增量）
+POST /git/commits      提交（parents 指向远端 HEAD）
+PATCH /git/refs/heads/main   移动分支
+POST /git/refs         refs/tags/vX.Y.Z
+```
+
+脚本：`temp/push_via_api.ps1`（全量）、`temp/push_delta.ps1`（增量）。
+
+> 若以后想恢复标准 `git push`：让 `github.com:443` 可访问（代理），或给 Token 加 **Git SSH keys: Read and write** 把本机 `id_rsa.pub` 注册后走 `ssh.github.com:443`。
+
+## 9. 包版本与仓库对应
+
+| 包版本 | 变更 | 对应仓库提交 |
+| --- | --- | --- |
+| 1.0.0 | 首版 | — |
+| 1.0.1 | 修正包说明安装命令 | `fe6771b` + tag `v1.0.1` |
+| 1.0.2 | `RepositoryUrl`、包内 5 张截图、README 徽章 | 本次提交 + tag `v1.0.2` |

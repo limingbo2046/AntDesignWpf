@@ -75,9 +75,21 @@ var chart = new AntLineChart { Height = 260 };
 
 ## 示例 / Samples
 
-仓库内 `AntDesign.Wpf.Gallery` 是完整演示程序：左侧一级大类 + 二级小节导航，每个小节末尾都带 **C# 与 XAML 双份、可一键复制**的用法示例。
+完整代码与演示程序在 GitHub：[limingbo2046/AntDesignWpf](https://github.com/limingbo2046/AntDesignWpf)。
+`src/AntDesign.Wpf.Gallery` 是可运行的 WinExe 演示：左侧一级大类 + 二级小节导航，每个小节末尾都带 **C# 与 XAML 双份、可一键复制**的用法示例。
+
+![总览](docs/images/01-overview.png)
+
+![按钮](docs/images/02b-general-buttons-2.png)
+
+![数据展示](docs/images/05-data-display.png)
+
+![面积图](docs/images/09-area-basic.png)
+
+![环形进度](docs/images/10-progress-ring.png)
 
 ## 许可证 / License
 
 MIT。
+
 
