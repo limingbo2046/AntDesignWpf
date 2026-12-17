@@ -165,8 +165,26 @@ POST /git/refs         refs/tags/vX.Y.Z
 
 ## 9. 包版本与仓库对应
 
-| 包版本 | 变更 | 对应仓库提交 |
+| 包版本 | 变更 | 备注 |
 | --- | --- | --- |
-| 1.0.0 | 首版 | — |
-| 1.0.1 | 修正包说明安装命令 | `fe6771b` + tag `v1.0.1` |
-| 1.0.2 | `RepositoryUrl`、包内 5 张截图、README 徽章 | 本次提交 + tag `v1.0.2` |
+| 1.0.0 | 首版 | 包说明里安装命令写错成 `AntDesign.Wpf` |
+| 1.0.1 | 修正安装命令 | 仓库提交 `fe6771b` + tag `v1.0.1` |
+| 1.0.2 | 加 `RepositoryUrl`、包内 5 张截图 | 截图用相对路径，页面不显示 |
+| 1.0.4 | 截图改成白名单域 `cdn.jsdelivr.net` | tag `v1.0.4`，NuGet 页面 6 张图全部正常渲染 |
+
+## 10. 坑：NuGet 页面图片只认白名单域
+
+nuget.org 出于安全/隐私，只渲染**白名单域名**的图片，其他域名（含相对路径）会被渲染成 `<img src="">`，即空图占位——包说明看起来「有图但显示不出来」。允许的域名见 Microsoft Learn《Package readme on NuGet.org》，常用的有：
+
+`cdn.jsdelivr.net`、`raw.githubusercontent.com`、`media.githubusercontent.com`、`user-images.githubusercontent.com`、`camo.githubusercontent.com`、`img.shields.io`、`badgen.net`、`dev.azure.com`、`codecov.io`
+
+所以包内截图不要用相对路径（`docs/images/x.png`），也不要用 `gcore.jsdelivr.net`（不是白名单），统一写成：
+
+```text
+https://cdn.jsdelivr.net/gh/<user>/<repo>@main/docs/images/<file>.png
+```
+
+另外两个相关事实：
+
+- 本机 `raw.githubusercontent.com` 与 `cdn.jsdelivr.net` 的 TLS 握手会被拦（`gcore.jsdelivr.net` 可通），但**页面渲染由 NuGet 服务端决定**、图片由读者浏览器加载，因此不影响 nuget.org 上的显示。
+- 用 `dotnet nuget delete` 下架旧版本需要 API key 具备 *Unlist* 权限；本项目 key 只有 Push，返回 403。要下架 1.0.0–1.0.3 只能在 nuget.org 网页端手动 Unlist。
