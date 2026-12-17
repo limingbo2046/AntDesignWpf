@@ -265,9 +265,15 @@ dotnet run --project src/AntDesign.Wpf.Gallery
 | --- | --- |
 | ![对齐](docs/images/02k-space-align.png) | ![暗色间距](docs/images/14-space-dark.png) |
 
+### 1.1.0 新能力
+
+| 十万行虚拟化表格（已实例化 8 行） | 面量地图（连续色阶 / 自定义色阶） |
+| --- | --- |
+| ![虚拟化表格](docs/images/20-table-virtualization.png) | ![面量地图](docs/images/21-choropleth-map.png) |
+
 ### 批量截图
 
-Gallery 支持无交互截图模式（`--shots`）：十个页面首屏各一张，另补通用页分段（按钮 / 图标 / 排版 / 间距）、布局页（Layout、响应式两态、主窗体、页底、分割面板）、导航页、数据录入页浮层、数据展示页、反馈页、暗色主题与图表分类。`docs/images` 现累计 **192 张** PNG，全部由该管线产出，文件名与文档引用一一对应：
+Gallery 支持无交互截图模式（`--shots`）：十个页面首屏各一张，另补通用页分段（按钮 / 图标 / 排版 / 间距）、布局页（Layout、响应式两态、主窗体、页底、分割面板）、导航页、数据录入页浮层、数据展示页、反馈页、暗色主题与图表分类。`docs/images` 现累计 **195 张** PNG，全部由该管线产出，文件名与文档引用一一对应：
 
 ```bash
 AntDesign.Wpf.Gallery.exe --shots <输出目录>
@@ -307,5 +313,6 @@ dotnet run --project src/AntDesign.Wpf.Gallery -c Release
 ## 说明
 
 本项目是 Ant Design 设计语言的 WPF 社区实现，与 Ant Design 官方无隶属关系；antd 的名称与设计版权归其作者所有。
+
 
 
