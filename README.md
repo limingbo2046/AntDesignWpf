@@ -66,7 +66,7 @@ antd 官方 5.x 约 **68–72 个组件**（按「组件 + 子组件 + 变体」
 dotnet add package AntDesignWpf
 ```
 
-已发布：<https://www.nuget.org/packages/AntDesignWpf>（当前 `1.1.1`）。本地产物 `artifacts/nuget/AntDesignWpf.1.1.1.nupkg`，含 `icon.png`、`LICENSE`、包说明与 `.snupkg` 符号包；GitHub 仓库 <https://github.com/limingbo2046/AntDesignWpf> 与 nuget.org 页面通过 `RepositoryUrl` / `PackageProjectUrl` 互相指向；打包与发布流程见 [`docs/14-nuget-packaging.md`](docs/14-nuget-packaging.md)。
+已发布：<https://www.nuget.org/packages/AntDesignWpf>（当前 `1.1.2`）。本地产物 `artifacts/nuget/AntDesignWpf.1.1.2.nupkg`，含 `icon.png`、`LICENSE`、包说明与 `.snupkg` 符号包；GitHub 仓库 <https://github.com/limingbo2046/AntDesignWpf> 与 nuget.org 页面通过 `RepositoryUrl` / `PackageProjectUrl` 互相指向；打包与发布流程见 [`docs/14-nuget-packaging.md`](docs/14-nuget-packaging.md)。
 
 ### 1. 引用工程
 
@@ -123,7 +123,7 @@ ThemeManager.UseDark();          // 切换暗色
 ThemeManager.Toggle();           // 明暗互切
 ThemeManager.SetPrimaryColor("#722ED1"); // 等价于 ConfigProvider 的 colorPrimary
 ThemeManager.ToggleCompact();    // 紧凑模式（等价 compactAlgorithm）：控件高 32→28、内边距/间距同步收紧
-ThemeManager.ToggleDirection();  // RTL（等价 direction="rtl"）：整窗 FlowDirection 镜像，已开窗口一并切换
+ThemeManager.ToggleDirection();  // RTL（等价 direction="rtl"）：整窗 FlowDirection 镜像，已开窗口一并切换；仪表盘/图表等自绘控件自动保持文字正读
 MessageService.Show("保存成功", AlertType.Success);
 ```
 
@@ -264,6 +264,14 @@ dotnet run --project src/AntDesign.Wpf.Gallery
 | 间距 · 交叉轴对齐 | 间距（暗色） |
 | --- | --- |
 | ![对齐](docs/images/02k-space-align.png) | ![暗色间距](docs/images/14-space-dark.png) |
+
+### 1.1.2 新能力：RTL 不再倒置
+
+| RTL 下的仪表盘（数值 / 刻度 / 标题正读） |
+| --- |
+| ![RTL 仪表盘](docs/images/22-rtl-gauge.png) |
+
+`FlowDirection="RightToLeft"` 会把自绘控件（`OnRender` + `DrawingContext`）整体镜像，文字随之倒置。1.1.2 起库内自带镜像保护：这些控件内部固定按 LTR 绘制，布局位置仍跟随窗口从右往左排列。两种用法都生效——`ThemeManager.SetDirection / ToggleDirection`，或直接在窗口 / 容器上写 `FlowDirection="RightToLeft"`。
 
 ### 1.1.0 新能力
 

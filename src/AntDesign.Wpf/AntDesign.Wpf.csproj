@@ -18,7 +18,7 @@
 
     <!-- ============ NuGet 包元数据 / Package metadata ============ -->
     <PackageId>AntDesignWpf</PackageId>
-    <Version>1.1.1</Version>
+    <Version>1.1.2</Version>
     <Title>Ant Design for WPF</Title>
     <Authors>limin</Authors>
     <Company>AntDesign.Wpf</Company>
@@ -31,8 +31,8 @@ English: Ant Design implementation for WPF — 115 ready-to-run controls coverin
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>1.1.1：虚拟化表格改用按行滚动（ScrollUnit=Item），文档补充十万行实测数据。1.1.0：新增虚拟化 Table（AntTable.EnableVirtualization / RealizedRowCount，十万行只实例化可视行）、RTL 与紧凑模式（ThemeManager.SetDirection / ToggleDirection / SetCompact / ToggleCompact）、无障碍（AntAutomationPeer，覆盖 Tag/Statistic/Progress/Gauge/图表/地图）、面量地图 AntChoroplethMap（GeoJSON Polygon / MultiPolygon + 连续色阶 + 区域标注 + 图例）；控件数 114 → 115，公共类 165 → 168。1.0.7：包说明加 NuGet 版本 / 下载量 / 源码 / 许可徽章。1.0.6：补 PackageProjectUrl（NuGet 页面「Project website」指向 GitHub 仓库）；修正包说明中图标数量（996：447 Outlined + 249 Filled + 300 TwoTone）与公共类型数量（165 个类 / 1298 个属性）。1.0.5：截图下补直链。1.0.4：截图改用 cdn.jsdelivr.net，页面正常显示。1.0.2：补 RepositoryUrl。1.0.1：修正安装命令。1.0.0：114 个控件全量可用，图表 25 大类。
-English: 1.1.0 — virtualized Table (100k rows), RTL + compact algorithm, automation peers for accessibility, and AntChoroplethMap (GeoJSON choropleth); 115 controls, 168 public classes.</PackageReleaseNotes>
+    <PackageReleaseNotes>1.1.2：修复 RTL 下面板、仪表盘、图表等自绘控件被整体镜像（文字倒置）的问题——新增 RTL 镜像保护，自绘控件内部固定按从左到右绘制，布局位置仍随窗口 RTL 排列；支持 ThemeManager.SetDirection / ApplyDirectionTo 与直接在窗口写 FlowDirection="RightToLeft" 两种用法。1.1.1：虚拟化表格改用按行滚动（ScrollUnit=Item），文档补充十万行实测数据。1.1.0：新增虚拟化 Table（AntTable.EnableVirtualization / RealizedRowCount，十万行只实例化可视行）、RTL 与紧凑模式（ThemeManager.SetDirection / ToggleDirection / SetCompact / ToggleCompact）、无障碍（AntAutomationPeer，覆盖 Tag/Statistic/Progress/Gauge/图表/地图）、面量地图 AntChoroplethMap（GeoJSON Polygon / MultiPolygon + 连续色阶 + 区域标注 + 图例）；控件数 114 → 115，公共类 165 → 168。1.0.7：包说明加 NuGet 版本 / 下载量 / 源码 / 许可徽章。1.0.6：补 PackageProjectUrl（NuGet 页面「Project website」指向 GitHub 仓库）；修正包说明中图标数量（996：447 Outlined + 249 Filled + 300 TwoTone）与公共类型数量（165 个类 / 1298 个属性）。1.0.5：截图下补直链。1.0.4：截图改用 cdn.jsdelivr.net，页面正常显示。1.0.2：补 RepositoryUrl。1.0.1：修正安装命令。1.0.0：114 个控件全量可用，图表 25 大类。
+English: 1.1.2 — fixes RTL mirroring of custom-drawn controls (gauges, charts, progress rings): their content now always paints left-to-right while the layout still flows right-to-left. 1.1.0 — virtualized Table (100k rows), RTL + compact algorithm, automation peers for accessibility, and AntChoroplethMap (GeoJSON choropleth); 115 controls, 168 public classes.</PackageReleaseNotes>
     <IsPackable>true</IsPackable>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
@@ -56,6 +56,7 @@ English: 1.1.0 — virtualized Table (100k rows), RTL + compact algorithm, autom
     <None Include="..\..\docs\images\05-data-display.png" Pack="true" PackagePath="docs/images/05-data-display.png" Visible="false" />
     <None Include="..\..\docs\images\09-area-basic.png" Pack="true" PackagePath="docs/images/09-area-basic.png" Visible="false" />
     <None Include="..\..\docs\images\10-progress-ring.png" Pack="true" PackagePath="docs/images/10-progress-ring.png" Visible="false" />
+    <None Include="..\..\docs\images\22-rtl-gauge.png" Pack="true" PackagePath="docs/images/22-rtl-gauge.png" Visible="false" />
   </ItemGroup>
 </Project>
 

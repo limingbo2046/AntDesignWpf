@@ -156,7 +156,9 @@ namespace AntDesign.Wpf
         /// <summary>把当前方向应用到某个窗口；窗口构造时调用一次即可让新窗口跟随全局方向。</summary>
         public static void ApplyDirectionTo(Window window)
         {
-            if (window != null) window.FlowDirection = Direction;
+            if (window == null) return;
+            window.FlowDirection = Direction;
+            if (Direction == FlowDirection.RightToLeft) AntFlowDirectionGuard.DisableMirroring(window);
         }
 
         private static void ApplyDirectionToOpenWindows()
@@ -166,6 +168,7 @@ namespace AntDesign.Wpf
             foreach (Window window in app.Windows)
             {
                 window.FlowDirection = Direction;
+                if (Direction == FlowDirection.RightToLeft) AntFlowDirectionGuard.DisableMirroring(window);
             }
         }
 

@@ -3227,6 +3227,12 @@ ThemeManager.ApplyDirectionTo(window);   // 新建窗口时补一次
 
 紧凑模式通过覆盖令牌实现（`AntControlHeightSM/ControlHeight/ControlHeightLG`、`AntPadding*`、`AntSpaceMD/LG/XL/XXL`），关闭时移除覆盖层回到原值，不会层层叠加。
 
+RTL 只镜像**布局**：仪表盘、图表、环形进度等自绘控件内部固定按 LTR 绘制（1.1.2 起的镜像保护），数值、刻度、标题不会倒置；窗口或容器直接写 `FlowDirection="RightToLeft"` 同样生效。
+
+| RTL 下的仪表盘 |
+| --- |
+| ![RTL 仪表盘](images/22-rtl-gauge.png) |
+
 ### 10.3 无障碍
 
 控件默认通过 `AntAutomationPeer` 暴露语义，读屏与自动化测试可直接取：
